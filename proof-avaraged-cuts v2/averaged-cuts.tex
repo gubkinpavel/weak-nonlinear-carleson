@@ -1,0 +1,639 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{24,73,137}
+\definecolor{citegreen}{RGB}{0,104,75}
+\definecolor{urlbrown}{RGB}{128,55,33}
+\usepackage[colorlinks=true,breaklinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlbrown]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\En}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\1}{\mathbf1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\title{The weak nonlinear Carleson conjecture holds }
+% {An endpoint maximal inequality for the \texorpdfstring{$SU(1,1)$}{SU(1,1)} nonlinear Fourier transform}
+% \hypersetup{pdftitle={An endpoint maximal inequality for the SU(1,1) nonlinear Fourier transform}}
+\date{Research draft, 16 December 2026}
+\author{}
+\keywords{Nonlinear Fourier transform, nonlinear Carleson conjecture, Dirac scattering, orthogonal polynomials on the unit circle}
+\begin{document}
+\begin{abstract}
+We prove the weak $L^2$ maximal estimate for the $SU(1,1)$ nonlinear Fourier transform on the real line formulated as Conjecture~1.3 in~\cite{MTT} by Muscalu, Tao and Thiele. The moduli of the scattering coefficients converge almost everywhere as the truncation intervals exhaust the line. As a consequence of the analogous result on the integer lattice, we obtain almost everywhere convergence of the moduli of orthonormal polynomials in the Szeg\H{o} class.
+
+This version of the manuscript was written by AI, and the results were obtained through interaction with AI models. We are revising the manuscript and will improve the exposition in subsequent versions.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+
+\subsection{The nonlinear Fourier transform on the real line}
+
+Scattering for the defocusing Dirac system defines a nonlinear analogue of the Fourier transform with values in $SU(1,1)$. The scattering Plancherel identity (Theorem~1.1 in~\cite{MTT}) identifies the integral of the logarithm of the modulus of the transmission coefficient with a constant multiple of the $L^2$ energy of the potential. Muscalu, Tao and Thiele formulated a weak $L^2$ maximal version of this identity for the continuous scattering equation as Conjecture~1.3 in~\cite{MTT}. Theorem~1.4 in~\cite{MTT} gives a maximal estimate for the corresponding $d$-adic model on a Cantor group.
+
+For $c\in\mathbb C$, set $X(c)=\left(\begin{smallmatrix}0&c\\\bar c&0\end{smallmatrix}\right)$. For $F\in L^2(\mathbb R)$, a bounded interval $[s,t)$, and a real spectral parameter $\xi$, let $G_{[s,t)}(\xi)$ be the value at the right endpoint of the evolution for $F\1_{[s,t)}$:
+\begin{gather}\label{scattering-ode}
+ \partial_u G(u,\xi)=X\bigl(F(u)\1_{[s,t)}(u)e^{2\ii\xi u}\bigr)G(u,\xi),
+ \qquad G(-\infty,\xi)=\Id.
+\end{gather}
+Thus $G=\Id$ to the left of the truncation interval. The same normalization defines the evolution for a potential supported in a right half-line, or for $F\in L^1(\mathbb R)\cap L^2(\mathbb R)$. For general $L^2(\mathbb R)$ potentials we use the family of bounded-interval truncations.
+
+All matrix norms below are Euclidean operator norms. The evolution matrix $G$ belongs to $SU(1,1)$. We write its entries as $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ and denote the entries of $G_{[s,t)}$ by $a_{[s,t)}$ and $b_{[s,t)}$. Then $\|G\|=|a|+|b|$ and $|a|^2-|b|^2=1$, so that $\log|a|=\log\cosh(\log\|G\|)$.
+
+The following theorem proves Conjecture~1.3 in~\cite{MTT} and gives a uniform estimate over all bounded truncation intervals.
+
+\begin{theorem}\label{real-line}
+There is an absolute constant $C$ such that for every $F\in L^2(\mathbb R)$,
+\begin{gather}\label{continuous-max}
+ \left|\left\{\xi\in\mathbb R:
+              \sup_{s<t}\sqrt{\log|a_{[s,t)}(\xi)|}>\lambda
+          \right\}\right|
+ \le C\lambda^{-2}\|F\|_{L^2(\mathbb R)}^2,\qquad \lambda>0.
+\end{gather}
+\end{theorem}
+
+% On the half-line, Poltoratski proves almost everywhere convergence of the reflection coefficient $b_T/a_T$, which determines the positive matrix modulus of the transfer. Applying this result on the two half-lines, with reflection on the left, gives the two-sided limits of $|a_{[s,t)}|$ and $|b_{[s,t)}|$, since the norm of the transfer across $[s,t)$ depends only on the two positive matrix moduli. 
+
+\begin{corollary}\label{real-line-nlft}
+Let $F\in L^2(\mathbb R)$. For almost every $\xi$, the moduli $|a_{[s,t)}(\xi)|$ and $|b_{[s,t)}(\xi)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of $F$ is bounded on the left, the evolution $G(t,\xi)$ normalized by $G(-\infty,\xi)=\Id$ also has a convergent positive matrix modulus $|G(t,\xi)|=(G(t,\xi)^*G(t,\xi))^{1/2}$ as $t\to+\infty$, for almost every $\xi$.
+\end{corollary}
+For real-valued potentials, the convergence assertions in this corollary also follow from Theorem~1 in the paper ~\cite{Poltoratski} by Poltoratski. Here the weak-type estimate in Theorem~\ref{real-line} gives the convergence assertions also for complex-valued potentials.
+ 
+
+
+
+Denisov constructed square-summable data on the lattice and the line for which the complex coefficients $a$ and $b$ of the truncated transforms fail to converge at every spectral parameter (Theorems~1.1 and~1.4 in~\cite{DenisovPointwise}). His real-line examples use symmetric truncations. He also showed that the maximal function of the argument of the transmission coefficient can be unbounded~\cite{DenisovPhase}. For sufficiently lacunary square-summable data on the lattice, the full transform converges in $L^p$ for $2\le p<\infty$ (Theorem~1.1 in~\cite{DenisovSparse}).
+
+\subsection{The nonlinear Fourier transform on the integer lattice}
+
+% The real-line estimate follows from a maximal bound for finite Szeg\H{o} products. 
+We write $\T=\mathbb R/\mathbb Z$ as $[0,1)$ with addition modulo $1$, and denote its normalized Lebesgue measure by $m$. The point $x\in[0,1)$ corresponds to $e(x)=\exp(2\pi\ii x)$ on the unit circle. Its distance from $0$ along the shorter arc, with the circumference normalized to $1$, is
+\begin{gather*}
+ |x|_{\T}=\min\{x,1-x\},\qquad 0\le x<1.
+\end{gather*}
+Let $\D=\{z\in\mathbb C:|z|<1\}$ be the open unit disk and let $\alpha=(\alpha_k)_{k\in\mathbb Z}$ with $\alpha_k\in\D$. For a finite interval $I$ of integers define
+\begin{gather*}
+ T_I(z)=\prod_{k\in I}^{\leftarrow}\rho_k^{-1}
+ \begin{pmatrix}1&-\alpha_k z\\-\bar\alpha_k&z\end{pmatrix},
+ \qquad \rho_k=(1-|\alpha_k|^2)^{1/2},
+ \qquad \En_I=-2\sum_{k\in I}\log\rho_k.
+\end{gather*}
+Larger indices appear on the left. Write $\En=\En_{\mathbb Z}$ for the sum of the energies over all sites and set
+\begin{gather*}
+ d_x(s,t)=\log\|T_{[\min(s,t),\max(s,t))}(e(x))\|.
+\end{gather*}
+On the circle each transfer has determinant of modulus one and hence the same operator norm as its inverse. The composition law then gives the triangle inequality for $d_x$ for any three cuts. For the finite-support proof we place the support in $[0,L)$ and write $g_t(x)=d_x(0,t)$. The logarithmic transfer norm from $-\infty$ is then $g_t$. In particular, $g_t=0$ for $t\le0$ and $g_t=g_L$ for $t\ge L$, since the extra factors outside the support are unitary on the circle. Also $|g_t-g_s|\le d_x(t,s)$.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that, if $\En<\infty$, then
+\begin{gather}\label{discrete-interval-max}
+ m\left\{x:\sup_{\substack{s,t\in\mathbb Z\\s<t}}d_x(s,t)>r\right\}
+ \le \frac{C\En}{\min\{r^2,r\}},\qquad r>0.
+\end{gather}
+For support in $[0,L)$, the estimate for the transfer normalized at $-\infty$ reads
+\begin{gather}\label{max}
+ m\{x:\max_{0\le t\le L}g_t(x)>r\}\le \frac{C\En}{\min\{r^2,r\}},\qquad r>0.
+\end{gather}
+\end{theorem}
+
+\begin{corollary}\label{nlft}
+Suppose $\alpha_k\in\D$ and $\sum_{k\in\mathbb Z}|\alpha_k|^2<\infty$. For $s<t$ define the oscillating product for the sequence truncated to $[s,t)$, normalized to be the identity at $-\infty$, by
+\begin{gather*}
+ G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}
+ \begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix}
+ =\begin{pmatrix}a_{[s,t)}(z)&b_{[s,t)}(z)\\
+ \overline{b_{[s,t)}(z)}&\overline{a_{[s,t)}(z)}\end{pmatrix},
+ \qquad z\in\T .
+\end{gather*}
+For $m$-almost every $z$, the moduli $|a_{[s,t)}(z)|$ and $|b_{[s,t)}(z)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of the sequence is bounded on the left, the positive matrix modulus of $G_n=G_{(-\infty,n)}$ converges in operator norm as $n\to+\infty$, for $m$-almost every $z$.
+\end{corollary}
+
+\begin{corollary}\label{opuc}
+Let $\mu=w\,dm+\mu_s$ be a probability measure on the circle with $\int\log w\dd m>-\infty$. Its orthonormal polynomials with positive leading coefficients satisfy
+\begin{gather*}
+ |\varphi_n|\longrightarrow w^{-1/2}\quad m\text{-almost everywhere}.
+\end{gather*}
+In particular $\sup_n|\varphi_n|$ is finite almost everywhere.
+\end{corollary}
+
+Corollary~\ref{opuc} gives the modulus form of the boundary asymptotics discussed in Section~2 in~\cite{DenisovQuantitative}.
+
+\subsection{Structure of the paper}
+
+Section~\ref{energy} introduces the interval potential, and Section~\ref{selection} establishes the packing estimate for exceptional cells. Sections~\ref{local} and~\ref{chain} contain the local transfer estimates and the first-passage bound. The discrete results are proved in Section~\ref{finish}, and the real-line results in Section~\ref{real-line-proof}.
+
+\subsection*{AI disclosure}
+
+We used Anthropic's Claude Opus and Claude Fable and OpenAI's GPT Sol and GPT Astra to help develop the proofs and prepare the manuscript in November and December 2026. The final steps of the proof were obtained by GPT-6.3 Astra on December 15, 2026.
+
+\section{A superharmonic interval potential}\label{energy}
+
+The constants in $\lesssim$ are absolute unless indicated. We use half-open dyadic cells $Q_i(x)$ of length $N_i^{-1}$, $N_i=2^i$, with midpoint $x_Q$, filtration $\F_i$, and means $E_i$. Put $r_i=\exp(-1/N_i)$ and $z_Q=r_i e(x_Q)$ for a level-$i$ cell. Write $m_Q$ for normalized restriction to $Q$.
+
+Let $H(v)=|v_1|^2-|v_2|^2$ and set
+\begin{gather*}
+ u_I(z)=\log|(T_I(z))_{11}|,\qquad
+ V_I(z)=\inf_{|q|<1}\log\frac{H(T_I(z)(1,q)^t)}{1-|q|^2}.
+\end{gather*}
+Applying one transfer factor changes $H(v)$ by $(1-|z|^2)|v_2|^2$. Thus $(T_I)_{11}$ is zero-free on the closed disk and $u_I$ is nonnegative and harmonic. At zero the factors are triangular and give $2u_I(0)=\En_I$. Testing $q=0$ gives $0\le V_I\le2u_I$.
+
+\begin{lemma}\label{free}
+The function $V_I$ is superharmonic in $\D$. For adjacent intervals $I_1,I_2$,
+\begin{gather*}
+ V_{I_1\cup I_2}\ge V_{I_1}+V_{I_2}.
+\end{gather*}
+If $|z|=\exp(-1/N)$, $N\ge1$, and $s\le t$ are random sites in $I$, each marginal having atoms of mass at most $1/N$, then
+\begin{gather}\label{average}
+ \E u_{[s,t)}(z)\le C V_I(z).
+\end{gather}
+The hypothesis includes the site $t$ just beyond $[s,t)$.
+\end{lemma}
+\begin{proof}
+For a fixed input let $(g,f)^t$ be the output. Since $|g|>|f|$, the identity $\log H((g,f)^t)=2\log|g|+\log(1-|f/g|^2)$ and the analyticity of $f,g$, together with the power series for the second logarithm, show that $\log H((g,f)^t)$ is superharmonic. Applying the Poisson mean inequality to each input gives the same inequality for the infimum. For nonempty $I$, the first factor forces the quotient to tend to infinity as $|q|\uparrow1$, uniformly on compact subsets of the disk. The minimum may therefore be taken locally over a compact set of inputs, which gives continuity. The empty interval has zero cost. For adjacent intervals, normalize the intermediate vector by its first entry and add the two logarithmic ratios to obtain superadditivity.
+
+Fix any input and let $q_j$ be the ratio of the second to the first coordinate just before site $j$. For $U(q)=-\log(1-|q|^2)$ the total log ratio is
+\begin{gather*}
+ D=\sum_{j\in I}\log\left(1+(1-|z|^2)\frac{|q_j|^2}{1-|q_j|^2}\right)
+ \ge(1-|z|^2)\sum_{j\in I}U(q_j)
+\end{gather*}
+by concavity. Put $J=[s,t)$ and $v=(T_J)_{12}/(T_J)_{11}$. On the circle $|v|^2+|1/(T_J)_{11}|^2=1$ since the transfer preserves $H$. Thus $U(v)\le2u_J$ throughout the disk by subharmonicity. The log ratio along $J$ is at most $D$, and equals
+\begin{gather*}
+ 2u_J+2\log|1+vq_s|-U(q_t)+U(q_s)
+ \ge u_J-U(q_s)-U(q_t).
+\end{gather*}
+Indeed $-2\log(1-|vq_s|)\le U(v)/2+2U(q_s)$ by the series and weighted arithmetic-geometric mean. The average of the two endpoint terms is at most $2D/(N(1-|z|^2))\le 2D/(1-e^{-2})$. Now take the infimum over the input.
+\end{proof}
+
+\subsection{Poisson transitions and interval packing}
+Let $X_0$ be uniform and let $X_{i+1}-X_i$ be independent increments, also independent of $X_0$, with densities
+\begin{gather*}
+ P_{r_i/r_{i+1}}(x),\qquad P_r(x)=\frac{1-r^2}{|1-r e(x)|^2}.
+\end{gather*}
+Write $Z_i=r_i e(X_i)$. A decision at time $i$ may use $X_0,\ldots,X_i$. For $j>i$ the conditional densities in both directions are given by
+\begin{gather}\label{density}
+ P_{r_i/r_j}(x-y)\asymp \frac{N_i}{1+N_i^2|x-y|_{\T}^2}.
+\end{gather}
+This follows by convolution, uniform marginals, and $1/(2N_i)\le 1/N_i-1/N_j\le1/N_i$.
+
+\begin{lemma}\label{packing}
+At each time $i$, select subintervals of a fixed finite interval using only the observations up to time $i$. Suppose the time horizon is finite and the selected intervals are pairwise disjoint along each trajectory, including across times. Then
+\begin{gather*}
+ \E\sum_{i,I\ \mathrm{selected}}V_I(Z_i)\le\En.
+\end{gather*}
+\end{lemma}
+\begin{proof}
+The initial expected potential is bounded by twice $u(0)$ for the ambient interval. At each time, superadditivity bounds the sum of the selected potentials and those of the remaining components by the sum of the potentials before selection, all evaluated at the current point. Given the observations so far, the remaining components are fixed. Their expected potentials at the next time cannot increase, by the Poisson inequality in Lemma~\ref{free}. Iterate and use the nonnegativity of the final residual potential.
+\end{proof}
+
+\subsection{Representative cuts}
+For an integer $n$ and $N=N_i$ let
+\begin{gather*}
+ R_i(n)=\{n-11N+1,\ldots,n-10N\},\qquad I_i(n)=[n-22N,n-9N).
+\end{gather*}
+Take $t_i$ independently uniform in $R_i(n)$, independently of any angular variables. Set
+\begin{gather*}
+ H_{n,i}(z)=\E_t u_{[t_{i+1},t_i)}(z),\qquad U_{n,i}(x)=H_{n,i}(z_{Q_i(x)}).
+\end{gather*}
+Both endpoints lie in $I_i(n)$, and each marginal has atom masses at most $1/N$. Hence
+\begin{gather}\label{comparison}
+ U_{n,i}(x)\asymp H_{n,i}(r_i e(x))\lesssim V_{I_i(n)}(r_i e(x)).
+\end{gather}
+The Poisson formula gives the first comparison, since moving the center by at most $1/N$ changes the kernel by a bounded factor. The second is \eqref{average}. The two inequalities allow us to compare centers using $H_{n,i}$ and to pack intervals using $V_{I_i(n)}$.
+
+\section{Selection and packing of exceptional cells}\label{selection}
+
+Use all target indices $10\le n\le L+10$ and levels $0\le i<J$, where $10N_J\ge L+10$. Define
+\begin{gather*}
+ M_i(n,x)=\av_{t\in R_i(n)}g_t(x),\qquad 0\le i\le J.
+\end{gather*}
+In particular, $M_0(n,x)=g_{n-10}(x)$ and $M_J(n,x)=0$.
+
+\subsection{Selection by conditional cost}
+Let $S_{n,i}\in\F_i$ be the active angular set at $(n,i)$, initially $\T$. For the current family of active sets define the conditional remaining cost
+\begin{gather*}
+ \sigma(n,h)=E_h\sum_{i=h}^{J-1}\1_{S_{n,i}}U_{n,i}.
+\end{gather*}
+Set $s_k=4^{-k}$ and choose $k_0\in\mathbb Z$ with $s_{k_0}$ at least as large as every initial value of $\sigma$. At each pass $k\ge k_0$, the selection threshold is $\lambda=s_{k+1}$. Write $S^k$ for the family of active sets at the start of that pass.
+
+Within each pass, process the pairs $(n,h)$ in lexicographic order. At $(n,h)$, select every level-$h$ cell $Q\subseteq S_{n,h}$ on which the current $\sigma(n,h)>\lambda$. We call the triple $T=(n_T,h_T,Q_T)=(n,h,Q)$ a witness. Let $H_T$ be the union of $Q_T$ and its $D$ neighbours on each side in the cyclic grid, where $D$ is a fixed integer to be chosen. For all witnesses at the pair $(n,h)$, simultaneously remove $H_T$ from each set
+\begin{gather}\label{cone}
+ S_{p,j}\quad\text{with}\quad j\ge h_T,\qquad |p-n_T|\le64N_j .
+\end{gather}
+The removal uses the full enlargement $H_T$, including points outside $S_{n,h}$. Since the dyadic grids are nested and the conditions in \eqref{cone} persist as $j$ increases, the sets remain adapted and decreasing in the level. The conditional remaining cost is nonincreasing during a pass. On the cells that remain active, it is at most $\lambda$ once their pair has been processed. Consequently, at the beginning of pass $k$,
+\begin{gather}\label{cap}
+ \sigma^k(n,h)\le s_k=4\lambda\quad\text{on } S^k_{n,h},
+ \qquad U_{n,h}\le s_k\quad\text{there}.
+\end{gather}
+
+\begin{proposition}\label{count}
+For an absolute choice of $D$, the witnesses in each pass satisfy
+$\sum_T m(H_T)\lesssim\En/\lambda$.
+\end{proposition}
+
+\begin{proof}
+Fix a pass. For $i\ge h_T$, write $B_{T,i}=Q_T\cap S_{n_T,i}$ with the sets taken just before the visit. Integrating the selection inequality over each $Q_T$ gives
+\begin{gather}\label{charge}
+ \lambda S\le\sum_{T,i}\int_{B_{T,i}} U_{n_T,i}\dd m,\qquad S=\sum_T m(Q_T).
+\end{gather}
+Whenever $T$ occurs at a strictly earlier visit than $T'$ and $(n_{T'},j)$ satisfies \eqref{cone}, $B_{T',j}$ avoids $H_T$. Simultaneous witnesses have disjoint core cells.
+
+For each pair define the event
+\begin{gather*}
+ F_{T,i}=\{X_{h_T}\in Q_T,\ X_i\in B_{T,i}\}.
+\end{gather*}
+Conditional on $X_i=x\in B_{T,i}$, the probability that $X_{h_T}\in Q_T$ is bounded below by an absolute positive constant, by \eqref{density} integrated over $Q_T$. For $i=h_T$ the probability is one. Uniform marginals, \eqref{comparison} and \eqref{charge} yield
+\begin{gather}\label{lift}
+ \sum_{T,i}\E[\1_{F_{T,i}}H_{n_T,i}(Z_i)]\ge c_0\lambda S.
+\end{gather}
+
+Separate levels by residue modulo four. At a fixed level $i$, overlap of $I_i(n)$ and $I_i(p)$ requires $|p-n|\le13 N_i$. For distinct witnesses the corresponding angular sets are disjoint, by \eqref{cone} for successive visits and by disjointness of the core cells for simultaneous witnesses. For $i<j$ in one residue, overlap of $I_i(n)$ and $I_j(p)$ implies
+\begin{gather}\label{range}
+ 7N_j\le p-n\le22N_j,
+\end{gather}
+because $N_i\le N_j/16$ and $9N_j-22N_i\ge7N_j$. In particular the larger interval is charged at a strictly later visit.
+
+From $F_{T',j}$ remove the event that some witness $T$ satisfies $h_T<j$, $X_{h_T}\in Q_T$, and \eqref{range} with $n=n_T,p=n_{T'}$. The remaining events are measurable at time $j$. Within each residue class the selected intervals are pairwise disjoint along each trajectory, since an overlapping interval selected at an earlier level $i<j$ would have triggered the deletion. Hence by Lemma~\ref{packing} and \eqref{comparison} the total remaining expected cost in \eqref{lift} is at most $C\En$.
+
+Fix a witness $T$ and a residue class. Consider the events that $T$ can remove in this class. All candidate angular sets $B_{T',j}$ for this deletion avoid $H_T$, since their visits are later and satisfy \eqref{cone}. They are also pairwise disjoint. At equal levels their indices differ by at most $15N_j$. At unequal levels $j<j'$ the index at $j'$ is strictly larger since $7N_{j'}>22N_j$, and differs by at most $22N_{j'}$. Its angular set therefore misses the earlier core. These arguments use the order of visits, even for site intervals which do not meet.
+
+Given $X_{h_T}=x\in Q_T$, \eqref{density} with $i=h_T$ gives a common majorant for the later densities. Its integral off $H_T$ is at most $C/D$. On each candidate's angular set its cost is at most $C\lambda$ by \eqref{cap} and \eqref{comparison}. Disjointness bounds the sum of the conditional losses by $C\lambda/D$. Integrating over $Q_T$ and summing over residue classes and witnesses gives, by the union bound,
+\begin{gather*}
+ c_0\lambda S\le C\En+C'\lambda S/D.
+\end{gather*}
+Choose $D$ so $C'/D<c_0/2$ and use $m(H_T)\le(2D+1)m(Q_T)$.
+\end{proof}
+
+\begin{lemma}\label{activity}
+Fix $x,p$. The first pass in which $x$ is removed at $(p,i)$ is nonincreasing in $i$, with value $+\infty$ if $x$ is never removed. Suppose $[a,b]$ is a consecutive segment of levels removed in pass $k$. A witness $T$ removing $(p,a)$ there satisfies
+\begin{gather*}
+ x\in H_T,\quad h_T\le a,\quad |p-n_T|\le64N_a.
+\end{gather*}
+If $b>a$, then $x\in S^k_{n_T,b-1}$.
+\end{lemma}
+\begin{proof}
+Monotonicity follows from the nesting of the active sets. If an earlier pass had removed $(n_T,b-1)$ at $x$, the responsible witness would also remove $(p,b)$, since $64N_{b-1}+64N_a\le64N_b$. This contradicts activity there at the start of pass $k$.
+\end{proof}
+
+\section{Local estimates for the transfer matrices}\label{local}
+
+Write $\theta=2\pi x$, $z=e^{\ii\theta}$ and $D_z=\diag(1,z)$. Primes on boundary functions denote differentiation in $\theta$. For an interval $[s,t)$ of sites define the oscillating product
+\begin{gather*}
+ G_{[s,t)}=D_z^{-t}T_{[s,t)}D_z^s
+ =\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}
+ \begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix}.
+\end{gather*}
+It has the form $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ with $|a|^2-|b|^2=1$. Thus its operator norm is $|a|+|b|$ and
+\begin{gather}\label{norm}
+ u_{[s,t)}(z)=\log\cosh d_x(s,t).
+\end{gather}
+Translating a block leaves the upper left entry unchanged and multiplies the upper right entry by the corresponding power of $z$. For a block of length $d$ starting at zero, $a$ and $z^{-1}b$ are polynomials of degree at most $d-1$. Indeed the switches in a diagonal term give sums of disjoint nonnegative differences of sites. In an upper right term the first switch contributes its site plus one, followed by such differences.
+
+\begin{lemma}\label{block}
+Reindex a block of length $d\le12N$ to start at zero. Put $u=\log|a|$, $\phi=\arg a$ using the analytic logarithm, $q=a/\bar a$. Let $Q$ have length $1/N$ with midpoint $x_Q$, $r=e^{-1/N}$, $v=u(re(x_Q))$, $P(x)=P_r(x-x_Q)$. Then
+\begin{gather}
+ \sup_Q u\lesssim v,\qquad \int P|\phi'|\dd m\lesssim Nv,\label{phase}\\
+ \int_Q(|a'|+|b'|)\dd m\lesssim v+\sqrt v\qquad\text{if } \sup_Q u\le1.\label{var}
+\end{gather}
+The same bound as \eqref{var} holds for the variation of $e^{\ii l\theta} b/\bar a$ on $Q$ for $|l|\le24N$.
+\end{lemma}
+
+\begin{proof}
+Let $(a_k,b_k)$ and $(A_k,B_k)$ be the top rows of $G_{[0,k)}$ and $G_{[k,d)}$, respectively. With $X_k=T_{[0,k)}$ and $P_2=\diag(0,1)$, differentiating the physical product gives
+\begin{gather*}
+ X_d'=\ii\sum_{k<d}X_d X_k^{-1}P_2 X_k,\qquad
+ a'=\ii\sum_{k<d} B_k\bar b_k,\qquad b'=\ii\sum_{k<d} B_k\bar a_k.
+\end{gather*}
+The last two identities use $X_k=D_z^k G_{[0,k)}$ and $X_d X_k^{-1}=D_z^d G_{[k,d)}D_z^{-k}$. Squaring the modulus of $a-B_k\bar b_k=A_k a_k$ gives
+\begin{gather*}
+ 2\phi'=d(1-|a|^{-2})-W,\qquad
+ W=\sum_{k<d}\frac{|B_k|^2+|b_k|^2}{|a|^2}.
+\end{gather*}
+In particular $\phi'\le du$. The harmonic extension of $\phi'$ is $\operatorname{Re}(z(\log a)'(z))$ with complex derivative, so the same upper bound holds in the disk. Along each radius $r\partial_r u\le du$, whence $u(e(x))\le r^{-d}u(re(x))$. Poisson kernel comparison gives the supremum bound.
+
+At $\zeta=re(x_Q)$, Schwarz's lemma applied to $\log a$ after disk and half-plane normalization gives $|(\log a)'(\zeta)|\le 2v/(1-r^2)$. If $v=0$, the function is constant. Thus
+\begin{gather*}
+ \int P W\dd m\le 2dv+4v/(1-r^2)\lesssim Nv.
+\end{gather*}
+The phase identity now gives the remaining assertion of \eqref{phase}. On $Q$, $P\gtrsim N$. If $u\le1$ there, then $\int_Q W\dd m\lesssim v$ and the derivative formulas yield
+$|a'|+|b'|\lesssim W+\sqrt{dW}$ since $|a_k|\le1+|b_k|$. Integration gives $C(v+\sqrt v)$. The estimate for the rotated quotient follows by differentiating the quotient and using $|b|\lesssim\sqrt u$ on $Q$ for the rotation term.
+\end{proof}
+
+\section{First passage for fixed representatives}\label{chain}
+
+Fix $n$, a level-$h$ cell $Q$, and deterministic representatives
+$t_i\in R_i(n)$ for $h\le i\le J$. Set
+\begin{gather*}
+ J_i=[t_{i+1},t_i),\qquad u_i=u_{J_i},\qquad
+ v_i(x)=u_i(z_{Q_i(x)}).
+\end{gather*}
+The block lengths are between $9N_i$ and $12N_i$. Take decreasing unions $C_i\subseteq Q$ of level-$i$ cells, and let $\chi_i=\1_{C_i}$. Set
+\begin{gather*}
+ e_i^2=\int_{C_i}v_i\dd m_Q,\qquad B=\sum_{i=h}^{J-1}e_i^2.
+\end{gather*}
+
+\begin{lemma}\label{passage}
+For $0<y\le1$,
+\begin{gather}\label{first}
+ m_Q\big\{x:\ \exists j\in(h,J],\ x\in C_{j-1},\
+             \sup_{x'\in Q_j(x)}d_{x'}(t_h,t_j)>y\big\}
+ \lesssim B/y^2+\sqrt B/y.
+\end{gather}
+\end{lemma}
+
+\subsection{Phase decomposition and local oscillation}
+Multiply the oscillating transfer matrices for $J_h,\dots,J_{J-1}$ in that order, appending the factor at level $i$ on the right on $C_i$. A common diagonal unitary conjugation changes the site exponent to $k-n$. In this gauge its top row on $J_i$ is $(a_i,z^{t_{i+1}-n}b_i)$, with $a_i,b_i$ the top entries in the gauge with local site exponents $0,\ldots,|J_i|-1$. Their degrees are at most $|J_i|-1$, and $a_i$ is zero-free. Write
+\begin{gather*}
+ w_i=z^{t_{i+1}-n}b_i/\bar a_i,\qquad
+ q_i=a_i/\bar a_i,\qquad
+ \A(f)=\begin{pmatrix}0& f\\\bar f&0\end{pmatrix}.
+\end{gather*}
+The factor for $J_i$ is $e^{u_i}(\Id+\A(w_i))\diag(e^{\ii\arg a_i},e^{-\ii\arg a_i})$.
+Move the diagonal phases to the right and let $P_i$ be the product before step $i$ with this final unitary factor omitted. The norm is unchanged. On $C_i$ all preceding factors were included, so
+\begin{gather*}
+ P_{i+1}=P_i e^{u_i}(\Id+\A(f_i)),\qquad
+ f_i=w_i\prod_{p=h}^{i-1}q_p,\qquad
+ |f_i|\le \min(1,\sqrt{2u_i}).
+\end{gather*}
+Elsewhere $P_{i+1}=P_i$.
+
+Suppose that $\sup u_i\le1$ on each accepted cell and that the prefix norms are bounded by $M_*$. The constants below may depend on $M_*$. By Lemma~\ref{block}, $\sup_{Q_i(x)}u_i\lesssim v_i(x)$, so replacing the increments by $P_i\A(\chi_i f_i)$ incurs a summed $L^1(m_Q)$ error $O(B)$. The same recursion gives $\|P_{i+1}-P_i\|_2\lesssim e_i$. All local norms use $m_Q$. The oscillation estimates are
+\begin{gather}
+ \|\osc_j P_i\|_2\lesssim\sum_{p<i}2^{-(j-p)/2}e_p,\quad j\ge i-1,\label{oscP}\\
+ \|\chi_i(f_i-E_j f_i)\|_2\lesssim\sum_{p\le i}2^{-(j-p)/2}e_p,\quad j\ge i.\label{oscF}
+\end{gather}
+Here $\osc_j$ denotes oscillation within each level-$j$ cell. Use the derivative bounds from the proof of Lemma~\ref{block}. On an individual accepted cell, the linear terms $\sqrt{|J_i|W}$ and $N_i\sqrt{u_i}$ have squared integral in normalized cell measure at most $CN_i^2 v_i$, by the estimate for $W$ in that proof and \eqref{phase}. The quadratic term $W$ and the phase derivative have integral at most $CN_i v_i$. All rotations have speed $O(N_i)$. Summing over accepted cells gives majorants of respective norms $CN_i e_i$ in $L^2(m_Q)$ and $CN_i e_i^2$ in $L^1(m_Q)$. The same estimates apply to the derivative of $w_i$ by the quotient rule, since $|w_i|\le1$ and $|a_i|\ge1$.
+
+Differentiation of a product inserts one differentiated factor at a time. The prefix and suffix multipliers are bounded because matrices of determinant one have equal norms for forward and inverse products. Differentiating the factor used to remove the diagonal phases contributes the sum of the corresponding phase derivatives. For $f_i$ the earlier phase derivatives on $C_i$ are restricted to $C_p$ by nesting.
+
+On a cell where the decisions are constant, bound the oscillation by truncating the integral of each derivative majorant at the bound for the range and summing. A linear majorant $A$ contributes $C 2^{-j}\|A\|_2$ by conditional Jensen. A quadratic majorant $D$ contributes $C2^{-j/2}\|D\|_1^{1/2}$, using $\min(1,x)^2\le x$. These estimates give \eqref{oscP} and \eqref{oscF}, since on each relevant cell the decisions at the earlier levels are constant.
+
+\subsection{Fourier support of the coarse terms}
+For $N=2^i$ choose a nonnegative even trigonometric kernel $K_N$ of mass one, of Fourier width at most $N/8$, such that
+\begin{gather*}
+ K_N(x)\lesssim N(1+N|x|_{\T})^{-4}.
+\end{gather*}
+Take the square of the Fejér kernel of order $1+\lfloor N/16\rfloor$, normalized to mass one. The kernel of order $m$ is $m^{-1}(\sin(\pi m x)/\sin(\pi x))^2$, and by Parseval the integral of its square is comparable to $m$. For small $N$ this gives the constant kernel.
+
+In the coarse expression $E_i(\chi_i f_i)$ alone, replace $q_{i-1}$ by $K_{N_{i-1}}*q_{i-1}$ if $i>h$. Denote the resulting entry by $\widetilde f_i$. The sum of the $L^1(m_Q)$ errors is $O(B)$. Indeed, on an accepted level-$(i-1)$ cell $I$, with $N=N_{i-1}$, integration along arcs gives
+\begin{gather*}
+ \int_I |q_{i-1}-K_N*q_{i-1}|\dd m
+ \lesssim |I|N^{-1}\int P_{r_{i-1}}(x-x_I)|q_{i-1}'(x)|\dd m(x)
+ \lesssim |I|v_{i-1}(x_I).
+\end{gather*}
+For the first bound, the weighted integral over shifts of an arc derivative is dominated by convolution against $C(1+N|x|_{\T})^{-3}$. Its average over $I$ is bounded by $C(1+N\operatorname{dist}(x,I))^{-2}$, which is at most $C P_{r_{i-1}}(x-x_I)/N$. The second bound uses \eqref{phase}. The error bound follows by summing over the cells and using $C_i\subset C_{i-1}$, the commutation of multiplication by $\chi_i$ with $E_i$, and the unit modulus bounds for the other factors.
+
+The smoothed entry satisfies $|\widetilde f_i|\le\min(1,\sqrt{2u_i})$. For $i>h$ its upper Fourier endpoint is bounded by
+\begin{gather*}
+ t_i-1-n+\sum_{p=h}^{i-2}|J_p|+N_{i-1}/8
+ =t_h-1-n-|J_{i-1}|+N_{i-1}/8\le-4N_i .
+\end{gather*}
+This follows from the degrees of the polynomials, since $1/\bar a_p$ has only nonpositive frequencies. At $i=h$ the endpoint is at most $t_h-1-n\le-10N_h$.
+
+Extend the masks by zero off $Q$ and put $\widetilde\chi_i=K_{N_i}*\chi_i$, $F_i=\widetilde\chi_i\widetilde f_i$. Then
+\begin{gather}\label{smoothmask}
+ \sum_i\|\chi_i-\widetilde\chi_i\|_{L^1(m)}\lesssim m(Q),\qquad
+ \int(\chi_i+\widetilde\chi_i)|\widetilde f_i|^2\dd m
+          \lesssim m(Q)e_i^2 .
+\end{gather}
+For the first bound decompose $Q\setminus C_i$ into cells first discarded at levels $p\le i$. The indicator of an interval changes in $L^1$ under a shift $t$ by at most $2|t|_\T$. Thus each removed cell contributes at most $C/N_i$ to the discrepancy at level $i$, with sum over $i\ge p$ bounded by a constant times the removed cell length. The contribution of $Q$ is estimated in the same way, starting at $h$. For the second estimate, use $|\widetilde f_i|^2\le 2u_i$ and move the convolution to $u_i$. The kernel $K_{N_i}$ is bounded by a multiple of $P_{r_i}$, and centering that Poisson kernel anywhere in one cell changes it by at most a constant factor. The term without convolution follows from \eqref{phase}. By weighted Cauchy--Schwarz, replacing $E_i(\chi_i\widetilde f_i)$ by $E_iF_i$ costs $O(\sqrt B)$ in summed $L^1(m_Q)$. Since the masks were smoothed at width at most $N_i/8$, $F_i$ has Fourier support in frequencies $k\le-3N_i$.
+
+\subsection{Martingale estimates and stopping}
+For a function $F$ with frequencies $k\le-K$ and $M=2^j\le K$, taking the discrete Fourier transform of its $M$ consecutive cell means groups its Fourier coefficients in classes modulo $M$. Each coefficient is multiplied by a unit scalar and the cell averaging factor $\sin(\pi k/M)/(\pi k/M)$. For any class the sum of squares of the averaging factors over $k\le-K$ is at most $CM/K$, by the spacing $M$ and the bound $M/|k|$. Cauchy--Schwarz and Parseval give
+\begin{gather*}
+ \|E_j F\|_{L^2(m)}^2\lesssim (M/K)\|F\|_{L^2(m)}^2.
+\end{gather*}
+By trigonometric polynomial approximation the estimate holds for all $F\in L^2(m)$ with this Fourier support. For $F_i$ it gives
+\begin{gather}\label{coarse}
+ \|E_j F_i\|_{L^2(m_Q)}\lesssim 2^{-(i-j)/2}e_i,\qquad h\le j\le i,
+\end{gather}
+since $\|F_i\|_{L^2(m)}^2\lesssim m(Q)e_i^2$ by \eqref{smoothmask} and $E_j$ on $Q$ agrees with the global mean there.
+
+Write $\Delta_j=E_j-E_{j-1}$. Decompose the fine increments using $\chi_i(f_i-E_i f_i)=\sum_{d\ge1}\chi_i\Delta_{i+d} f_i$. For fixed $d$, \eqref{oscF} and the geometric convolution bound give a sum of squared norms at most $C2^{-d}B$. Replacing $P_i$ by $E_{i+d-1}P_i$ gives a sum of squared multiplier errors at most $CB$ by \eqref{oscP}. Thus the summed $L^1$ error of the replacement is $O(2^{-d/2}B)$.
+
+The multipliers and masks are predictable, so the remaining increments are martingale differences at times $i+d$. Orthogonality and Doob's inequality bound the maximal $L^2$ norm by $O(2^{-d/2}\sqrt B)$.
+
+For the coarse part $E_iF_i$, sum the initial means $E_hF_i$ with cost $C\sqrt B$ by \eqref{coarse} and Cauchy--Schwarz. For each fixed $d=i-j\ge0$, $j>h$, use $E_{j-1}P_{j-1}$ as multiplier of $\A(\Delta_j F_i)$. The squared multiplier errors sum to at most $C(d+2)^2B$, by the increments from $j-1$ to $i$ and the bound \eqref{oscP} for the oscillation of $P_{j-1}$ at level $j-1$. By \eqref{coarse} the summed $L^1$ error is at most $C(d+2)2^{-d/2}B$. The maximal $L^2$ norm of the martingale sums is bounded by $C2^{-d/2}\sqrt B$. The matrix estimate follows by applying the scalar estimate entrywise, with an absolute constant. Summing over $d$ and including the quadratic and smoothing errors gives
+\begin{gather}\label{maxlocal}
+ \max_i\|P_i-\Id\|\le X+Y,\qquad
+ \|X\|_2\lesssim\sqrt B,\quad \|Y\|_1\lesssim B+\sqrt B .
+\end{gather}
+
+\begin{proof}[Proof of Lemma~\ref{passage}]
+Stop permanently before step $i$ on any active cell with $\sup u_i>1$ or on any cell where the supremum of the log norm of the preceding prefix exceeds $y$. Test the prefix at level $i$ whenever step $i-1$ was proposed, including at the terminal level. Each stopping set is a union of current cells. The stopped masks remain decreasing and the stopped prefixes have norm at most $\exp(1+\operatorname{arcosh} e)$, since the last accepted step has $u_i\le1$ throughout its cell. By \eqref{phase}, the probability of stopping because $\sup u_i>1$ is at most $CB$. At the first prefix crossing for the proposed masks, the stopped and proposed prefixes agree unless a block with $\sup u_i>1$ has already caused a stop. The prefix oscillation at its current resolution, maximized over checks, has $L^2(m_Q)$ norm at most $C\sqrt B$ by the square sum in \eqref{oscP}. If that oscillation is at most $y/2$, a log norm supremum greater than $y$ forces $\|P_j-\Id\|>y/2$ throughout the crossing cell. Apply \eqref{maxlocal} to the stopped products, whose cost is at most $B$. Chebyshev and Markov give the right side of \eqref{first}, absorbing $CB/y$ into $CB/y^2$. Before stopping, the norm after step $j-1$ agrees throughout the tested cell with the transfer norm for $[t_j,t_h)$, giving \eqref{first}.
+\end{proof}
+
+\section{Proof of the discrete maximal estimate}\label{finish}
+
+\subsection{First passage for the averaged path}
+Let $M_i(n,x)$ be the deterministic averages from Section~\ref{selection}, and put $\Phi(s)=\max\{\sqrt{s},s\}$. On a level-$i$ cell with $U_{n,i}\le s$, Lemma~\ref{block} and \eqref{norm} give, throughout the cell,
+\begin{gather*}
+ \E_{t,v}\log\cosh d_x(t,v)\lesssim s
+ \qquad(t\in R_i(n),\ v\in R_{i+1}(n)).
+\end{gather*}
+Here and below the representatives in different windows are independently uniform. Since $d\lesssim\sqrt{\log\cosh d}+\log\cosh d$ for $d\ge0$, Cauchy--Schwarz bounds the mean distance by $C\Phi(s)$. Thus
+\begin{gather}\label{dev}
+ |M_i-M_{i+1}|+
+ \E_t|g_t-M_i|+\E_v|g_v-M_{i+1}|\lesssim\Phi(s) .
+\end{gather}
+To bound each deviation, compare two cuts in the same window through a cut in the other window. For instance, $\E_t|g_t-M_i|\le \E_{t,t'}|g_t-g_{t'}|\le2\E_{t,v}|g_t-g_v|$.
+
+Fix a cut $n$ and a starting cell $Q$ of level $h$, with decreasing deterministic masks $C_i$ on $Q$. Suppose the conditional remaining cost on every level-$i$ cell $I\subseteq C_i$ satisfies
+\begin{gather}\label{devbudget}
+ \sum_{\ell\ge i}\int_{I\cap C_\ell} U_{n,\ell}\dd m_I\le s,\qquad s>0.
+\end{gather}
+By nesting, a cell outside $C_i$ contributes no later costs. On $I\subseteq C_i$, the $\ell=i$ term of \eqref{devbudget} bounds $U_{n,i}$ by $s$, so \eqref{dev} applies on $I$.
+
+Set
+\begin{gather*}
+ Y_Q(x)=\max_{\substack{h<j\le J\\ x\in C_{j-1}}}
+          \sup_{x'\in Q_j(x)}|M_j(n,x')-M_h(n,x')|,
+\end{gather*}
+with an empty maximum equal to zero.
+
+\begin{lemma}\label{avtail}
+Under \eqref{devbudget},
+\begin{gather}\label{avexp}
+ m_Q\{Y_Q>y\}\le C\exp(-cy/\Phi(s)),\qquad y>0.
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+It suffices to bound the probability of a first crossing at some height $y_0\lesssim\Phi(s)$ by $1/2$ on each active starting cell with the same conditional budget. Restart on each first-crossing cell $Q_j$ with starting average $M_j$, provided a further step is active. The preceding test and \eqref{dev} bound each crossing increment by $y_0+C\Phi(s)$ throughout its crossing cell. A portion ending before the next crossing contributes at most $y_0$. By nesting, the bounds for earlier increments hold throughout each later test cell. The triangle inequality and conditioning on the disjoint restart cells give \eqref{avexp}, since $p$ successive crossings have normalized measure at most $2^{-p}$.
+
+Fix a sufficiently large absolute $A_0$ and then fix $0<\eps\le A_0^{-2}$. For $s\le\eps$, take $y_0=A_0\sqrt{s}\le1$. Test at each level $j>h$ when the preceding step was active, marking each cell on which the supremum of $|M_j-M_h|$ first exceeds $y_0$. The marked cells are disjoint. In each, fix a point realizing a strict crossing before drawing the representatives. At each such point, the expected sum of the two deviations of $g_{t_h},g_{t_j}$ from their means is $O(\sqrt s)$, by \eqref{dev} at $h$ and $j-1$. For sufficiently large $A_0$, Markov's inequality bounds the sum by $y_0/2$ with probability at least $1/2$. On that event $d_x(t_h,t_j)>y_0/2$ at the chosen point and \eqref{first} counts the entire cell. Use the same representatives for all the tests. The expected cost $B$ for the original deterministic masks is at most $s$, and $\E\sqrt B\le\sqrt s$. Averaging \eqref{first} bounds the normalized measure of the first cells by $C(A_0^{-2}+A_0^{-1})\le1/2$.
+
+Now let $s>\eps$. At level $i$ the cost $U_{n,i}$ is known on the current cell. Treat steps with $U_{n,i}>\eps/2$ as singletons. Group the remaining steps in order, ending a piece before a singleton or before adding a step that would raise its cost above $\eps$. On each starting cell, the masks of a grouped piece are decreasing unions of current cells. The cost in the piece is at most $\eps$ on every path. Its conditional remaining cost therefore satisfies \eqref{devbudget} with budget $\eps$ on each active cell.
+
+Integrating the small-budget bound in \eqref{avexp} gives a uniform bound for the expected maximum deviation on a grouped piece, conditional on its starting cell. The maximum uses cell suprema as in $Y_Q$. For a singleton the maximum is at most $C\Phi(U_{n,i})\le C_\eps U_{n,i}$ by \eqref{dev}.
+
+If a grouped piece ends because the next nonsingleton step would exceed the budget, its cost is greater than $\eps/2$. Each piece ending just before a singleton is counted against that singleton. There is at most one final grouped piece. Thus along each path the number of grouped pieces is at most $1+C_\eps\sum_i\1_{C_i}U_{n,i}$.
+
+For a test at level $j$, the decomposition through step $j-1$ is the same at every point of $Q_j(x)$. Hence the triangle inequality bounds $Y_Q(x)$ by the sum of the piece maxima on the path through $x$. Summing the conditional expectations over the starting cells bounds the contribution from grouped pieces by a constant times their expected number. Adding the singleton terms gives $\int Y_Q\,\dd m_Q\lesssim_\eps 1+s$ by \eqref{devbudget} on $Q$. For $s>\eps$ this is at most $C_\eps\Phi(s)$. Markov's inequality gives first-crossing probability at most $1/2$ at height $y_0=A\Phi(s)$ for an absolute $A$. The same bound holds on each restart cell, so the iteration gives \eqref{avexp}.
+\end{proof}
+
+\subsection{Comparison of nearby cuts}
+For any pass $k$ and witness $T$, use the masks $S^k_{n_T,i}$ at the start of the pass on each level-$h_T$ cell in $H_T$. By \eqref{cap} these masks have conditional remaining cost at most $s_k$ at each active restart. Define
+\begin{gather*}
+ Y_T(x)=\max_{h_T<j\le J:\ x\in S^k_{n_T,j-1}}
+                 |M_j(n_T,x)-M_{h_T}(n_T,x)|.
+\end{gather*}
+On each such cell Lemma~\ref{avtail} bounds the distribution of $Y_T$ in normalized measure. The maximum is zero on inactive cells.
+
+Fix a cut $p$ and a point $x$. Let $a,\dots,b$ be a segment of consecutive steps first removed in pass $k$. Lemma~\ref{activity} gives a witness $T$ for removal at $a$, with $x\in H_T$, $h_T\le a$ and $|p-n_T|\le64N_a$. We have
+\begin{gather}\label{compare}
+ |M_{b+1}(p,x)-M_a(p,x)|\le C\Phi(s_k)+2Y_T(x).
+\end{gather}
+If $b\le a+8$, this follows by summing \eqref{dev} on the at most nine steps. Otherwise the witness path is active through $b-1$ by Lemma~\ref{activity}. For $j=a+8,b$, the windows $R_j(p),R_j(n_T)$ have intersection of at least three quarters of their common cardinality, since $64N_a\le N_j/4$. By \eqref{dev} at step $j$ for $p$ and step $j-1$ for $n_T$, both averages have mean deviation $O(\Phi(s_k))$ on their windows. Average the triangle inequality over the intersection to bound the difference of the two means by $O(\Phi(s_k))$. Between the two comparison levels the change on the witness path is at most $2Y_T(x)$. On the original path the first eight steps and the last step contribute $O(\Phi(s_k))$, giving \eqref{compare}.
+
+\subsection{Summation over the selection thresholds}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose an integer $q$. Discard all enlarged witness cells from passes $k<q$. In passes $k\ge q$, discard the part of each $H_T$ where $Y_T>A(1+k-q)\Phi(s_k)$, with $A$ large and absolute. Proposition~\ref{count} and Lemma~\ref{avtail} give total discarded measure at most
+\begin{gather*}
+ C\En 4^q\left(1+\sum_{d\ge0}4^d e^{-cA(1+d)}\right)\lesssim\En 4^q .
+\end{gather*}
+The term $1$ accounts for the geometric sum over earlier passes.
+
+Outside the discarded set each pass forms at most one segment on each cut path by Lemma~\ref{activity}. Steps never removed have zero score by \eqref{cap} for arbitrarily late passes, so their two averages agree. Apply \eqref{compare} on each remaining segment with its witness. Since $\Phi(s_{q+d})\le2^{-d}\Phi(s_q)$, the sum is at most $C_0\Phi(s_q)$ for an absolute $C_0$. Take $q$ least with $C_0\Phi(s_q)\le r$. By minimality and $\Phi(4s)\le4\Phi(s)$ we have $s_q\asymp\min\{r^2,r\}$, with absolute comparison constants. Now $M_J=0$ and $M_0(p,x)=g_{p-10}(x)$, which gives \eqref{max}.
+
+For finite support, the triangle inequality gives $d_x(s,t)\le g_s(x)+g_t(x)$. Hence \eqref{max} at $r/2$ bounds the maximum over both endpoints, since $\min\{(r/2)^2,r/2\}\ge\tfrac14\min\{r^2,r\}$. Translation puts any finite support in $[0,L)$ without changing the physical transfer norms. For an arbitrary sequence with finite energy, apply the resulting bound to the truncation to $[-L,L)$ and to intervals contained in it. The transfers on those intervals are unchanged, and the energy is bounded by $\En$. Let $L\to\infty$ to obtain \eqref{discrete-interval-max}.
+\end{proof}
+
+\subsection{Almost-everywhere convergence and Szeg\H{o} asymptotics}
+Square summability gives $\En<\infty$, since the individual coefficients lie in $\D$ and $-\log(1-t)\lesssim t$ near zero. Choose positive integers $a_\ell\to\infty$ so that the energies on the two tails outside $[-a_\ell,a_\ell)$ are summable in $\ell$. Applying \eqref{discrete-interval-max} to each tail and using Borel--Cantelli at countably many positive thresholds gives
+\begin{gather*}
+ \eta_\ell(x):=\max\left\{
+   \sup_{s<t\le-a_\ell}d_x(s,t),\
+   \sup_{a_\ell\le s<t}d_x(s,t)\right\}\longrightarrow0
+ \qquad\text{for almost every }x ,
+\end{gather*}
+where the suprema are over integer cuts.
+
+\begin{proof}[Proof of Corollary~\ref{nlft}]
+Fix $x$ in this full-measure set and write $z=e(x)$. For $s,s'\le-a_\ell$ and $t,t'\ge a_\ell$, the triangle inequality gives
+\begin{gather*}
+ |d_x(s,t)-d_x(s',t')|\le d_x(s,s')+d_x(t,t')\le 2\eta_\ell(x).
+\end{gather*}
+Since $\log\|G_{[s,t)}\|=d_x(s,t)$, the log norms have a finite common limit as the endpoints tend to opposite infinities. For an $SU(1,1)$ transfer the entry moduli satisfy
+\begin{gather}\label{entry-moduli}
+ |a|=\tfrac12\bigl(\|G\|+\|G\|^{-1}\bigr),\qquad
+ |b|=\tfrac12\bigl(\|G\|-\|G\|^{-1}\bigr).
+\end{gather}
+This proves the assertion about the entry moduli.
+
+Now assume the support is bounded on the left. For $G_n=G_{(-\infty,n)}$, one finite right tail supremum bounds $\|G_n\|$ on that tail after multiplication by the fixed transfer from $-\infty$ to its starting point. For $m\ge n$, put $W=G_mG_n^{-1}$ and $\delta=d_x(n,m)$. The relation between the physical and oscillating products gives $\|W\|=\|W^{-1}\|=e^\delta$. Hence $e^{-2\delta}\Id\le W^*W\le e^{2\delta}\Id$ in the order of Hermitian matrices. Congruence by $G_n$ gives
+\begin{gather}\label{modulus-comparison}
+ e^{-2\delta}G_n^*G_n\le G_m^*G_m\le e^{2\delta}G_n^*G_n .
+\end{gather}
+In particular
+$\|G_m^*G_m-G_n^*G_n\|\le(e^{2\delta}-1)\|G_n\|^2$.
+The factor $e^{2\delta}-1$ tends uniformly to zero on the right tail, and $\|G_n\|$ is bounded there. Thus $G_n^*G_n$ is Cauchy, and continuity of the positive square root gives convergence of $|G_n|$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{opuc}]
+The Szeg\H{o} product formula gives square summability of the Verblunsky coefficients, so the preceding tail estimate applies.
+
+On the circle the forward and inverse Szeg\H{o} transfer inequalities imply
+\begin{gather*}
+ \big|\log|\varphi_n(e(x))|-\log|\varphi_{a_\ell}(e(x))|\big|
+ \le d_x(a_\ell,n),\qquad n\ge a_\ell .
+\end{gather*}
+Indeed the Szeg\H{o} vector $(\varphi_n^*,\varphi_n)^t$ has Euclidean norm $\sqrt2|\varphi_n|$, and the inverse transfer has the same norm as the forward transfer. Thus the log moduli are Cauchy with finite limit almost everywhere.
+
+To identify the limit, let $D$ be the Szeg\H{o} outer function, with $|D|^2=w$ on the circle. The functions $D\varphi_n^*$ belong to $H^2$ and have norm at most one by orthonormality. Their constant terms tend to one by the Szeg\H{o} product formula, or by compact convergence (Theorem~2.4.1 in~\cite{Simon}). Consequently they tend to one in $H^2$, since their squared distance from one is at most $2-2\operatorname{Re}(D(0)\varphi_n^*(0))$. A subsequence converges to one almost everywhere on the boundary. Since $w>0$ almost everywhere, this identifies the existing modulus limit as $w^{-1/2}$.
+\end{proof}
+
+\section{Transference to the real line}\label{real-line-proof}
+
+\begin{proof}[Proof of Theorem~\ref{real-line}]
+First take $F$ supported in $[0,U]$, with $G(-\infty,\xi)=\Id$. For $N\ge1$ set $\Delta=U/N$. On each interval $[k\Delta,(k+1)\Delta)$ replace $F$ by its cell average $c_k/\Delta$ and freeze the phase at the right endpoint, where
+\begin{gather*}
+ c_k=\int_{k\Delta}^{(k+1)\Delta}F(t)\dd t,\qquad
+ z=e^{2\ii\xi\Delta}.
+\end{gather*}
+The cell transfer is $\exp X(c_kz^{k+1})$, the $k$-th factor of the oscillating product in Corollary~\ref{nlft} with
+\begin{gather*}
+ \alpha_k=-\frac{c_k}{|c_k|}\tanh |c_k|\quad(c_k\ne0),\qquad
+ \alpha_k=0\quad(c_k=0),
+\end{gather*}
+since $X(c)^2=|c|^2\Id$. The discrete energy obeys
+\begin{gather*}
+ \En_\Delta=2\sum_k\log\cosh|c_k|
+ \le\sum_k|c_k|^2\le\Delta\|F\|_2^2.
+\end{gather*}
+
+Write $F_\Delta$ for the cell averages of $F$. They converge to $F$ in $L^1([0,U])$, by approximation with continuous functions and $L^1$ contractivity of averaging. The integrated difference of the original and the piecewise constant generators is bounded by
+\begin{gather*}
+ \|F-F_\Delta\|_{L^1([0,U])}+2|\xi|\Delta\|F\|_{L^1([0,U])}.
+\end{gather*}
+Both generators have integrated norm at most $\|F\|_{L^1([0,U])}$. By Duhamel's formula the approximating evolutions converge uniformly on $[0,U]$ and on bounded spectral intervals. At the mesh points the evolutions are the discrete products. Continuity in $t$ therefore gives convergence of their maximal log norm at the mesh points to $\sup_{0\le t\le U}\log\|G(t,\xi)\|$ for each $\xi$.
+
+On any fixed bounded spectral interval $K$, the map $\xi\mapsto e^{2\ii\xi\Delta}$ is injective for sufficiently small $\Delta$ and the circle measure element is $dm=(\Delta/\pi)\dd\xi$. By Theorem~\ref{main} the measure in $K$ of the set where the mesh-endpoint maximum exceeds $r>0$ is at most $C\|F\|_2^2/\min\{r^2,r\}$, after division by $\Delta/\pi$. Where the limiting maximum exceeds $r$, the discrete maximum exceeds $r$ for all sufficiently large $N$. Apply Fatou's lemma on $K$ and then exhaust $\mathbb R$ by bounded intervals. This gives
+\begin{gather*}
+ \left|\left\{\xi:\sup_t\log\|G(t,\xi)\|>r\right\}\right|
+ \le C\|F\|_2^2/\min\{r^2,r\}
+\end{gather*}
+for the compactly supported potential. Translation into $[0,U]$ covers any bounded support, since it only changes the matrices by a fixed unitary diagonal conjugation at each $\xi$.
+
+For compactly supported $F$, the product identity gives $G_{[s,t)}=G(t,\xi)G(s,\xi)^{-1}$. The inverse has the same norm, so
+$\sup_{s<t}\log\|G_{[s,t)}\|\le2\sup_t\log\|G(t,\xi)\|$.
+The compact-support estimate at $r/2$ thus gives the same bound, up to a constant, for all intervals. For general $F\in L^2(\mathbb R)$, apply this to $F\1_{[-R,R)}$ and to intervals contained in $[-R,R)$, then let $R\to\infty$. The supremum over intervals is measurable by continuity in the endpoints and restriction to rational cuts. Take $r=\operatorname{arcosh}(\exp(\lambda^2))$. Since $\min\{r^2,r\}\asymp\log\cosh r=\lambda^2$, this gives \eqref{continuous-max}.
+
+For $F\in L^1\cap L^2$, the normalized evolution satisfies $G(t,\xi)=\lim_{s\to-\infty}G_{[s,t)}(\xi)$ for each finite $t$, by Duhamel's formula. Its maximal function is therefore bounded by the interval maximal function in \eqref{continuous-max}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{real-line-nlft}]
+Apply \eqref{continuous-max} to each of the two tail potentials outside $[-S,S)$. The measures of the sets where the supremum of $\log\|G_{[s,t)}(\xi)\|$ over intervals in the respective tails exceeds $r>0$ are bounded by $C/\min\{r^2,r\}$ times their tail energies. Choose $S_\ell\to\infty$ with both tail energies summable. Borel--Cantelli at countably many thresholds gives, for almost every $\xi$, convergence of both tail suprema to zero.
+
+For two bounded intervals with endpoints in opposite tails, the difference of their log norms is bounded by the sum of the log norms of the transfers joining their left and right endpoints. This follows by composing transfers and using equality of the forward and inverse norms. The same Cauchy argument as on the lattice then gives convergence of the log norms as both endpoints tend to infinity in their respective directions. Formula \eqref{entry-moduli} gives convergence of the coefficient moduli.
+
+If the support is bounded on the left, the transfer from $-\infty$ to any finite $t$ is defined by \eqref{scattering-ode} with the untruncated potential. A finite right tail supremum gives uniform boundedness of $G(t,\xi)$ on that tail. Applying \eqref{modulus-comparison} to this evolution and using the vanishing right tail suprema makes the Gram matrices Cauchy. Continuity of the positive square root gives convergence of the positive matrix modulus.
+\end{proof}
+
+\begin{thebibliography}{7}
+\bibitem{DenisovQuantitative}
+S. A. Denisov,
+\emph{Two quantitative versions of the Nonlinear Carleson Conjecture},
+C. R. Math. Acad. Sci. Paris \textbf{363} (2025), 1533--1541.
+\href{https://doi.org/10.5802/crmath.806}{doi:10.5802/crmath.806}.
+\bibitem{DenisovPhase}
+S. A. Denisov,
+\emph{The strong version of nonlinear Carleson conjecture fails},
+preprint (2026), \href{https://arxiv.org/abs/2605.01658}{arXiv:2605.01658}.
+\bibitem{DenisovPointwise}
+S. A. Denisov,
+\emph{Pointwise behavior of $SU(1,1)$ nonlinear Fourier transform},
+preprint (2026), \href{https://arxiv.org/abs/2605.25108}{arXiv:2605.25108}.
+\bibitem{DenisovSparse}
+S. A. Denisov,
+\emph{Convergence of sparse square-summable NLFT},
+preprint (2026), \href{https://arxiv.org/abs/2606.06661}{arXiv:2606.06661}.
+\bibitem{MTT}
+C. Muscalu, T. Tao, and C. Thiele,
+\emph{A Carleson type theorem for a Cantor group model of the scattering transform},
+Nonlinearity \textbf{16} (2003), no.~1, 219--246.
+\href{https://arxiv.org/abs/math/0205139}{arXiv:math/0205139}.
+\bibitem{Poltoratski}
+A. Poltoratski,
+\emph{Pointwise convergence of the non-linear Fourier transform},
+preprint, \href{https://arxiv.org/abs/2103.13349v14}{arXiv:2103.13349v14}.
+\bibitem{Simon}
+B. Simon, \emph{Orthogonal Polynomials on the Unit Circle. Part 1.
+Classical Theory}, American Mathematical Society Colloquium Publications,
+vol.~54, part~1, American Mathematical Society, Providence, RI, 2005.
+\end{thebibliography}
+\end{document}

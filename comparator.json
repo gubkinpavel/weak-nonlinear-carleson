@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AveragedCuts.discreteMaximalEstimate",
+    "AveragedCuts.lineTransfer_wellPosed",
+    "AveragedCuts.lineWeakMaximalEstimate",
+    "AveragedCuts.lineTransfer_moduli_tendsto",
+    "AveragedCuts.lineTransfer_abs_tendsto",
+    "AveragedCuts.oscProduct_moduli_tendsto",
+    "AveragedCuts.oscProduct_abs_tendsto",
+    "AveragedCuts.opuc_moduli_tendsto_inv_sqrt",
+    "AveragedCuts.opuc_moduli_bddAbove",
+    "AveragedCuts.opuc_exists"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

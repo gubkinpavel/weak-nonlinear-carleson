@@ -158,7 +158,8 @@
 - (выполнено) `Solution.lean`: та же декларация `AveragedCuts.discreteMaximalEstimate`,
   отдельная цель Lake, независимая от `Challenge.lean`.
 - (выполнено) `scripts/verify-comparator.sh`, `#print axioms`, финальный `check-project.sh`.
-- Человеческая проверка формулировок `Challenge.lean` (запись в `formalization.yaml`).
+- Человеческая проверка формулировок `Challenge.lean` (запись в `formalization.yaml`);
+  чек-лист подготовлен: `blueprint/review-checklist.md`.
 - (выполнено) `formalization.yaml`: область формализации, пробелы, роль ИИ; лицензия
   Apache-2.0 (корневой `LICENSE`), мейнтейнер Pavel Gubkin. README: связь с рукописью.
   Лицензия самой рукописи не определена.

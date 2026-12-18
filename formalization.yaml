@@ -77,7 +77,8 @@ review:
   notes: >-
     Lean checks the full proofs of all statements in Challenge. Comparator (scripts/verify-comparator.sh)
     accepts Solution against Challenge with the con-ron, nanoda and default Lean kernels.
-    No human mathematical review of the formal statements is documented yet. The
+    No human mathematical review of the formal statements is documented yet; the checklist
+    for it is blueprint/review-checklist.md. The
     repository licence is Apache-2.0 (root LICENSE); the maintainer is Pavel Gubkin. The
     manuscript source file keeps its own (unknown) licence.
 alignment:

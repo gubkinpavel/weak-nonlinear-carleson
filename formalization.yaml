@@ -18,8 +18,8 @@ sources:
     location: "proof-avaraged-cuts v2/averaged-cuts.tex"
     relationship: "formalizes"
     note: >-
-      Research draft dated 16 December 2026. SHA-256
-      978b982591702d16b2eec8724cd9dc27e04e3e200c66126db1364c54eef95ab3.
+      Research draft dated 19 December 2026. SHA-256
+      f6f8f5b358848c954462b5260359677dd8415f8618c107ea0e842d2b7fc2164d.
       The author field is blank. The abstract credits interaction with AI models
       for the results and AI writing for this version.
     license: "unknown"
@@ -32,7 +32,7 @@ sources:
     note: "Conjecture 1.3 states the weak maximal estimate for the normalized continuous evolution."
 status:
   scope: >-
-    Theorem 1.3 (both inequalities (1.3) and (1.4)) is stated in Challenge and
+    Theorem 1.3 (both inequalities (1.3) and (1.4), for the entry a) is stated in Challenge and
     proved in Solution, with only the axioms propext, Classical.choice and
     Quot.sound. The proof covers Sections 2–6 of the source: transfer identities,
     interval potentials, the averaged-cuts bound, Poisson kernels and packing, the
@@ -89,8 +89,22 @@ alignment:
       module: "Solution"
       status: "proved"
       note: >-
-        Both inequalities are stated in Challenge (proof placeholder) and proved in Solution
-        from discreteMaximalEstimate_of_passageEstimate and passageEstimate.
+        Both inequalities are stated in Challenge (proof placeholder) for the upper left entry
+        a_[s,t)(e(x)) of intervalTransfer (entry 0 0): the outer Haar measure of
+        {x | sup_{s<t} log |a_[s,t)(e(x))| > λ} (supremum in EReal) is at most C λ⁻¹ ℰ,
+        and likewise for the maximum over t ∈ {0, …, L} of log |a_[0,t)(e(x))| when α
+        vanishes outside [0,L). Proved in Solution by entryMaximalEstimate (Theorem13) from
+        the transfer-length form (1.5)–(1.6) (cutLengthMaximalEstimate, i.e.
+        discreteMaximalEstimate_of_passageEstimate with passageEstimate): |a| = cosh d on the
+        circle, and log cosh d > λ forces d > r = max(√λ, λ) with min(r², r) = λ.
+    - source: "Theorem 1.3, transfer-length form, estimates (1.5) and (1.6)"
+      lean: "AveragedCuts.cutLengthMaximalEstimate"
+      module: "AveragedCuts.Theorem13"
+      status: "proved"
+      note: >-
+        Library result, not in Challenge. The bounds C ℰ / min(r², r) for the sets where
+        sup_{s<t} d_x(s,t) (intervalMax) or max_{0≤t≤L} d_x(0,t) (prefixMax) exceeds r. The
+        source proves Theorem 1.3 through them, and the corollaries use this form.
     - source: "Section 3, conditional cost cap"
       lean: "AveragedCuts.selectionStage_cap"
       module: "AveragedCuts.Selection"
@@ -141,7 +155,7 @@ alignment:
         witness path and the bound on Y_T) appear as explicit hypotheses for the steps
         a + 7 and b - 1 and for the levels a + 8 and b.
         The interfaces are proved (blockSupBound, passageEstimate).
-    - source: "Section 6.3, summation over the selection thresholds, inequality (1.4)"
+    - source: "Section 6.3, summation over the selection thresholds, inequality (1.6)"
       lean: "AveragedCuts.boundedPrefixEstimate_of_interfaces"
       module: "AveragedCuts.MainConditional"
       status: "proved"
@@ -175,12 +189,21 @@ alignment:
         CFC.abs (G_[N,n)) holds for every fixed N without the support condition
         (tendsto_abs_oscProduct). Instead of the Loewner-order bound (e^{2δ} − 1)‖G_n‖² the
         proof uses ‖G_m*G_m − G_n*G_n‖ ≤ ‖G_n‖² · 4 sinh δ · e^δ (ModulusBound).
-    - source: "Theorem 1.1, inequality (1.1)"
+    - source: "Theorem 1.1, inequality (1.2)"
+      lean: "AveragedCuts.lineLogMaximalEstimate"
+      module: "AveragedCuts.Theorem11"
+      status: "proved"
+      note: >-
+        Stated in Challenge as AveragedCuts.lineWeakMaximalEstimate, in the form of the source:
+        for every F with MemLp F 2 volume and every λ > 0, the Lebesgue (outer) measure of
+        {ξ | λ < ⨆_{s<t} log ‖a_[s,t)(ξ)‖} (supremum in EReal) is at most C ‖F‖₂² / λ. It is
+        lineMaximalEstimate (next entry) at √λ, with the same constant.
+    - source: "Theorem 1.1, square-root form (Conjecture 1.3 of Muscalu, Tao and Thiele)"
       lean: "AveragedCuts.lineMaximalEstimate"
       module: "AveragedCuts.Theorem11"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.lineWeakMaximalEstimate (with AveragedCuts.lineTransfer_wellPosed). For every F : ℝ → ℂ with
+        Library result; the Challenge form is lineLogMaximalEstimate (with AveragedCuts.lineTransfer_wellPosed). For every F : ℝ → ℂ with
         MemLp F 2 volume and every λ > 0, the Lebesgue (outer) measure of
         {ξ | λ < ⨆_{s<t} √(log ‖a_[s,t)(ξ)‖)} (lineBadSet, supremum in EReal) is at most
         C ‖F‖₂² / λ², with C = π C₁ and C₁ the constant of Theorem 1.3. Measurability of the
@@ -191,7 +214,7 @@ alignment:
         proves existence and uniqueness for F ∈ L², and lineTransfer_eq_truncPot identifies
         it with the evolution of F·1_[s,t) started at 1 on any larger interval, which is the
         normalization G(−∞) = Id of the source. The route differs from Section 7 of the
-        source: dyadic grids on all of ℤ and the interval estimate (1.3) directly, with
+        source: dyadic grids on all of ℤ and the interval estimate (1.5) directly, with
         convergence of the cell products (LineEvolution, FrozenConvergence, DyadicLimit),
         continuity in the endpoints (LineTransfer), the energy bound ℰ ≤ Δ‖F‖₂² (LineEnergy)
         and the scaling ξ ↦ ξΔ/π mod 1 (CircleScaling). The source states that Theorem 1.1

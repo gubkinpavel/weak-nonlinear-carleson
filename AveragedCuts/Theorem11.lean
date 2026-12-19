@@ -194,4 +194,22 @@ theorem lineMaximalEstimate :
   rw [hmonoR.measure_iUnion]
   exact iSup_le hwin
 
+/-- **Theorem 1.1**, estimate (1.2) of the source, without the square root:
+`|{ξ : sup_{s<t} log |a_{[s,t)}(ξ)| > λ}| ≤ C λ⁻¹ ‖F‖₂²`. It is `lineMaximalEstimate` at `√λ`. -/
+theorem lineLogMaximalEstimate :
+    ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume → ∀ lam : ℝ, 0 < lam →
+      volume {ξ : ℝ | (lam : EReal) < ⨆ p : {p : ℝ × ℝ // p.1 < p.2},
+          ((Real.log ‖lineTransfer F p.val.1 p.val.2 ξ 0 0‖ : ℝ) : EReal)} ≤
+        ENNReal.ofReal C * eLpNorm F 2 volume ^ 2 / ENNReal.ofReal lam := by
+  obtain ⟨C, hC, h⟩ := lineMaximalEstimate
+  refine ⟨C, hC, fun F hF lam hlam => ?_⟩
+  have hq : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hlam
+  have hb := h F hF _ hq
+  rw [Real.sq_sqrt hlam.le] at hb
+  refine (measure_mono ?_).trans hb
+  intro ξ hξ
+  simp only [lineBadSet, Set.mem_ofPred_eq, lt_iSup_iff, EReal.coe_lt_coe_iff] at hξ ⊢
+  obtain ⟨p, hp⟩ := hξ
+  exact ⟨p, (Real.lt_sqrt hq.le).mpr (by rwa [Real.sq_sqrt hlam.le])⟩
+
 end AveragedCuts

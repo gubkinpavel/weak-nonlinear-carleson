@@ -8,7 +8,7 @@ public import Mathlib
 Main results of `proof-avaraged-cuts v2/averaged-cuts.tex`.
 
 * Theorem 1.3 (`discreteMaximalEstimate`): the discrete maximal estimate on the integer lattice,
-  equations (1.3) and (1.4).
+  equations (1.3) and (1.4), for the upper left entry `a_{[s,t)}` of the transfer.
 * Theorem 1.1 (`lineWeakMaximalEstimate`): the weak maximal estimate on the real line, with the
   well-posedness of the evolution (`lineTransfer_wellPosed`).
 * Corollary 1.2 (`lineTransfer_moduli_tendsto`, `lineTransfer_abs_tendsto`).
@@ -57,18 +57,6 @@ def potMatrix (c : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![0, c; starRingEnd ℂ
 def lineGen (f : ℝ → ℂ) (ξ v : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   potMatrix (f v * Complex.exp (2 * Complex.I * ξ * v))
 
-/-- The logarithmic transfer length between cuts `s` and `t` at `e(x) = exp(2πix)`. -/
-def cutLength (α : ℤ → ℂ) (x : UnitAddCircle) (s t : ℤ) : ℝ :=
-  Real.log ‖intervalTransfer α (min s t) (max s t) (AddCircle.toCircle x : ℂ)‖
-
-/-- The supremum over all finite nonempty integer intervals, allowing an infinite value. -/
-def intervalMax (α : ℤ → ℂ) (x : UnitAddCircle) : EReal :=
-  ⨆ p : {p : ℤ × ℤ // p.1 < p.2}, (cutLength α x p.val.1 p.val.2 : EReal)
-
-/-- The maximum of the transfer lengths from `0` to a cut in `{0, …, L}`. -/
-def prefixMax (α : ℤ → ℂ) (L : ℕ) (x : UnitAddCircle) : EReal :=
-  ⨆ t : Fin (L + 1), (cutLength α x 0 (t.val : ℤ) : EReal)
-
 /-- The oscillating factor `ρ_k⁻¹ [[1, −α_k z^{k+1}], [−ᾱ_k z^{−k−1}, 1]]` of Corollary 1.4. -/
 def oscFactor (α : ℤ → ℂ) (k : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ((rho (α k) : ℂ)⁻¹) • !![1, -α k * z ^ (k + 1); -(starRingEnd ℂ (α k)) * z ^ (-k - 1), 1]
@@ -108,18 +96,25 @@ def acDensity (μ : Measure UnitAddCircle) (x : UnitAddCircle) : ℝ :=
 
 /-! ### Theorem 1.3 -/
 
-/-- **Theorem 1.3**, equations (1.3) and (1.4). A single absolute constant bounds the weak
-maximal estimate over all integer intervals and the corresponding prefix estimate for data
-supported in `[0,L)`. -/
+/-- **Theorem 1.3**, equations (1.3) and (1.4). Let `a_{[s,t)}(z)` be the upper left entry
+(`0 0`) of `T_{[s,t)}(z)`. For disk coefficients with finite energy `ℰ` and `λ > 0`,
+`m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, and for data supported in `[0,L)`
+also `m{x : max_{0≤t≤L} log |a_{[0,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, with one absolute constant
+`C`. The suprema are taken in `EReal`. -/
 theorem discreteMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
       ∀ α : ℤ → ℂ, (∀ k, ‖α k‖ < 1) → energy α < ⊤ →
-        ∀ r : ℝ, 0 < r →
-          AddCircle.haarAddCircle {x : UnitAddCircle | (r : EReal) < intervalMax α x} ≤
-              ENNReal.ofReal C * energy α / ENNReal.ofReal (min (r ^ 2) r) ∧
+        ∀ lam : ℝ, 0 < lam →
+          AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
+              ⨆ p : {p : ℤ × ℤ // p.1 < p.2}, ((Real.log
+                ‖intervalTransfer α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) : EReal)} ≤
+              ENNReal.ofReal C * energy α / ENNReal.ofReal lam ∧
           ∀ L : ℕ, (∀ k : ℤ, k < 0 ∨ (L : ℤ) ≤ k → α k = 0) →
-            AddCircle.haarAddCircle {x : UnitAddCircle | (r : EReal) < prefixMax α L x} ≤
-              ENNReal.ofReal C * energy α / ENNReal.ofReal (min (r ^ 2) r) := by
+            AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
+                ⨆ t : Fin (L + 1), ((Real.log
+                  ‖intervalTransfer α 0 (t.val : ℤ) (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) :
+                    EReal)} ≤
+              ENNReal.ofReal C * energy α / ENNReal.ofReal lam := by
   sorry
 
 /-! ### Theorem 1.1 and Corollary 1.2 -/
@@ -131,13 +126,15 @@ theorem lineTransfer_wellPosed (F : ℝ → ℂ) (hF : MemLp F 2 volume) (s t ξ
       ∀ H, IsEvolution (lineGen F ξ) s t H → ∀ u ∈ Set.Icc s t, H u = G u := by
   sorry
 
-/-- **Theorem 1.1**, estimate (1.1): for `F ∈ L²(ℝ)` and `λ > 0`,
-`|{ξ : sup_{s<t} √(log |a_{[s,t)}(ξ)|) > λ}| ≤ C λ⁻² ‖F‖₂²`, with Lebesgue outer measure. -/
+/-- **Theorem 1.1**, estimate (1.2): for `F ∈ L²(ℝ)` and `λ > 0`,
+`|{ξ : sup_{s<t} log |a_{[s,t)}(ξ)| > λ}| ≤ C λ⁻¹ ‖F‖₂²`, with Lebesgue outer measure. With `λ²`
+in place of `λ` this is `|{ξ : sup_{s<t} √(log |a_{[s,t)}(ξ)|) > λ}| ≤ C λ⁻² ‖F‖₂²`, the form of
+Conjecture 1.3 of Muscalu, Tao and Thiele. -/
 theorem lineWeakMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume → ∀ lam : ℝ, 0 < lam →
       volume {ξ : ℝ | (lam : EReal) < ⨆ p : {p : ℝ × ℝ // p.1 < p.2},
-          ((Real.sqrt (Real.log ‖lineTransfer F p.val.1 p.val.2 ξ 0 0‖) : ℝ) : EReal)} ≤
-        ENNReal.ofReal C * eLpNorm F 2 volume ^ 2 / ENNReal.ofReal (lam ^ 2) := by
+          ((Real.log ‖lineTransfer F p.val.1 p.val.2 ξ 0 0‖ : ℝ) : EReal)} ≤
+        ENNReal.ofReal C * eLpNorm F 2 volume ^ 2 / ENNReal.ofReal lam := by
   sorry
 
 /-- **Corollary 1.2**, first part: for `F ∈ L²(ℝ)` and almost every `ξ`, `|a_{[s,t)}(ξ)|` and

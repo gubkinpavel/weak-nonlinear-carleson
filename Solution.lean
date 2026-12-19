@@ -1,7 +1,6 @@
 module
 
-public import AveragedCuts.MainConditional
-public import AveragedCuts.PassageProof
+public import AveragedCuts.Theorem13
 public import AveragedCuts.Theorem11
 public import AveragedCuts.Corollary12
 public import AveragedCuts.Corollary14
@@ -27,19 +26,26 @@ namespace AveragedCuts
 
 /-! ### Theorem 1.3 -/
 
-/-- **Theorem 1.3**, equations (1.3) and (1.4). A single absolute constant bounds the weak
-maximal estimate over all integer intervals and the corresponding prefix estimate for data
-supported in `[0,L)`. -/
+/-- **Theorem 1.3**, equations (1.3) and (1.4). Let `a_{[s,t)}(z)` be the upper left entry
+(`0 0`) of `T_{[s,t)}(z)`. For disk coefficients with finite energy `ℰ` and `λ > 0`,
+`m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, and for data supported in `[0,L)`
+also `m{x : max_{0≤t≤L} log |a_{[0,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, with one absolute constant
+`C`. The suprema are taken in `EReal`. -/
 theorem discreteMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
       ∀ α : ℤ → ℂ, (∀ k, ‖α k‖ < 1) → energy α < ⊤ →
-        ∀ r : ℝ, 0 < r →
-          AddCircle.haarAddCircle {x : UnitAddCircle | (r : EReal) < intervalMax α x} ≤
-              ENNReal.ofReal C * energy α / ENNReal.ofReal (min (r ^ 2) r) ∧
+        ∀ lam : ℝ, 0 < lam →
+          AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
+              ⨆ p : {p : ℤ × ℤ // p.1 < p.2}, ((Real.log
+                ‖intervalTransfer α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) : EReal)} ≤
+              ENNReal.ofReal C * energy α / ENNReal.ofReal lam ∧
           ∀ L : ℕ, (∀ k : ℤ, k < 0 ∨ (L : ℤ) ≤ k → α k = 0) →
-            AddCircle.haarAddCircle {x : UnitAddCircle | (r : EReal) < prefixMax α L x} ≤
-              ENNReal.ofReal C * energy α / ENNReal.ofReal (min (r ^ 2) r) := by
-  exact discreteMaximalEstimate_of_passageEstimate passageEstimate passageConst_nonneg
+            AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
+                ⨆ t : Fin (L + 1), ((Real.log
+                  ‖intervalTransfer α 0 (t.val : ℤ) (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) :
+                    EReal)} ≤
+              ENNReal.ofReal C * energy α / ENNReal.ofReal lam := by
+  exact entryMaximalEstimate
 
 /-! ### Theorem 1.1 and Corollary 1.2 -/
 
@@ -50,14 +56,16 @@ theorem lineTransfer_wellPosed (F : ℝ → ℂ) (hF : MemLp F 2 volume) (s t ξ
       ∀ H, IsEvolution (lineGen F ξ) s t H → ∀ u ∈ Set.Icc s t, H u = G u := by
   exact lineEvolution_existsUnique hF hst ξ
 
-/-- **Theorem 1.1**, estimate (1.1): for `F ∈ L²(ℝ)` and `λ > 0`,
-`|{ξ : sup_{s<t} √(log |a_{[s,t)}(ξ)|) > λ}| ≤ C λ⁻² ‖F‖₂²`, with Lebesgue outer measure. -/
+/-- **Theorem 1.1**, estimate (1.2): for `F ∈ L²(ℝ)` and `λ > 0`,
+`|{ξ : sup_{s<t} log |a_{[s,t)}(ξ)| > λ}| ≤ C λ⁻¹ ‖F‖₂²`, with Lebesgue outer measure. With `λ²`
+in place of `λ` this is `|{ξ : sup_{s<t} √(log |a_{[s,t)}(ξ)|) > λ}| ≤ C λ⁻² ‖F‖₂²`, the form of
+Conjecture 1.3 of Muscalu, Tao and Thiele. -/
 theorem lineWeakMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧ ∀ F : ℝ → ℂ, MemLp F 2 volume → ∀ lam : ℝ, 0 < lam →
       volume {ξ : ℝ | (lam : EReal) < ⨆ p : {p : ℝ × ℝ // p.1 < p.2},
-          ((Real.sqrt (Real.log ‖lineTransfer F p.val.1 p.val.2 ξ 0 0‖) : ℝ) : EReal)} ≤
-        ENNReal.ofReal C * eLpNorm F 2 volume ^ 2 / ENNReal.ofReal (lam ^ 2) := by
-  exact lineMaximalEstimate
+          ((Real.log ‖lineTransfer F p.val.1 p.val.2 ξ 0 0‖ : ℝ) : EReal)} ≤
+        ENNReal.ofReal C * eLpNorm F 2 volume ^ 2 / ENNReal.ofReal lam := by
+  exact lineLogMaximalEstimate
 
 /-- **Corollary 1.2**, first part: for `F ∈ L²(ℝ)` and almost every `ξ`, `|a_{[s,t)}(ξ)|` and
 `|b_{[s,t)}(ξ)|` have finite limits as `s → −∞` and `t → +∞`. -/

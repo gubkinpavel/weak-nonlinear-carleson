@@ -9,7 +9,7 @@ public import AveragedCuts.RadialBound
 The end of the proof of Theorem 1.3 in §6.3. Choose the least pass `q` with `C₀ Φ(s_q) ≤ r`,
 so that `4^q ≲ 1 / min(r², r)`. Take `J = L + 10`, so that `M_J = 0` on the visited cuts, and
 start the selection at `k₀ = min(k₀', q)`. Outside the discarded set every prefix length is at
-most `r`. This gives the bounded-support estimate (1.4), and `AveragedCuts.Reduction` gives
+most `r`. This gives the bounded-support estimate (1.6), and `AveragedCuts.Reduction` gives
 Theorem 1.3.
 
 The result is first proved from the interfaces `BlockSupBound` (Lemma 4.1, through
@@ -76,7 +76,7 @@ theorem exists_pass_index {C₀ r : ℝ} (hC₀ : 1 ≤ C₀) (hr : 0 < r) :
       _ ≤ 16 * (C₀ ^ 2 / min (r ^ 2) r) := by linarith
       _ = _ := by ring
 
-/-- The bounded-support estimate (1.4), conditional on Lemma 4.1 and Lemma 5.1. -/
+/-- The bounded-support estimate (1.6), conditional on Lemma 4.1 and Lemma 5.1. -/
 theorem boundedPrefixEstimate_of_interfaces {K₁ K₂ : ℝ} (hK₁ : BlockSupBound K₁)
     (hK₁0 : 0 ≤ K₁) (hK₂ : PassageEstimate K₂) (hK₂0 : 0 ≤ K₂) :
     boundedPrefixEstimate (mainConstant K₁ K₂) := by

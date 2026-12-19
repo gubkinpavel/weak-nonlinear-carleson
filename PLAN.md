@@ -33,7 +33,7 @@
 | §6.1, (6.1) | доказано (интерфейс `BlockSupBound` закрыт `blockSupBound`): `Averages.cutAverage_deviation` |
 | §6.1, лемма 6.1 | доказано (интерфейс `PassageEstimate` закрыт `passageEstimate`): `FirstPassage.firstPassage_tail` |
 | §6.2, (6.4) | доказано (интерфейс `BlockSupBound` закрыт `blockSupBound`): `CutComparison.cutAverage_compare` |
-| §6.3, суммирование, (1.4) и теорема 1.3 | доказано: `PathTelescope`, `Discard`, `ThresholdSum`, `MainConditional.discreteMaximalEstimate_of_passageEstimate` |
+| §6.3, суммирование, (1.6) и теорема 1.3 | доказано: `PathTelescope`, `Discard`, `ThresholdSum`, `MainConditional.discreteMaximalEstimate_of_passageEstimate`; форма через элемент `a` (19.12): `Theorem13.entryMaximalEstimate` |
 | §6, сведение к ограниченному носителю | доказано: `Reduction.discreteMaximalEstimate_of_boundedPrefix` |
 | следствие 1.4 (этап 6) | доказано вне Challenge/Comparator: `EntryModuli`, `OscProduct`, `TailEstimate`, `ModulusBound`, `Corollary14` |
 | теорема 1.1 (этап 6) | доказано вне Challenge/Comparator: `IntegralGronwall`, `LineEvolution`, `EvolutionGlue`, `CellMatrix`, `DiscreteCells`, `FrozenEvolution`, `CellAverages`, `FrozenConvergence`, `DyadicLimit`, `LineTransfer`, `LineEnergy`, `CircleScaling`, `LineEntry`, `Theorem11.lineMaximalEstimate` |
@@ -113,7 +113,7 @@
    при `64 N_a ≤ N_j / 4`; случаи `b ≤ a + 8` и `b > a + 8`.
 4. Суммирование по порогам: отброшенное множество меры `≲ E 4^q`, не больше одного
    сегмента на проход, геометрическая сумма `Φ(s_{q+d}) ≤ 2^{−d} Φ(s_q)`, выбор `q`.
-   Получить (1.4), затем теорему 1.3 через `discreteMaximalEstimate_of_boundedPrefix`.
+   Получить (1.6), затем теорему 1.3 через `discreteMaximalEstimate_of_boundedPrefix`.
 
 Этот этап идет раньше §4–§5: он дешевле, проверяет логику самой рукописи и фиксирует
 точные формулировки, которые потребуются от лемм 4.1 и 5.1.

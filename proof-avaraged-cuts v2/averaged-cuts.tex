@@ -29,7 +29,7 @@
 \title{The weak nonlinear Carleson conjecture holds }
 % {An endpoint maximal inequality for the \texorpdfstring{$SU(1,1)$}{SU(1,1)} nonlinear Fourier transform}
 % \hypersetup{pdftitle={An endpoint maximal inequality for the SU(1,1) nonlinear Fourier transform}}
-\date{Research draft, 16 December 2026}
+\date{Research draft, 19 December 2026}
 \author{}
 \keywords{Nonlinear Fourier transform, nonlinear Carleson conjecture, Dirac scattering, orthogonal polynomials on the unit circle}
 \begin{document}
@@ -61,11 +61,17 @@ The following theorem proves Conjecture~1.3 in~\cite{MTT} and gives a uniform es
 There is an absolute constant $C$ such that for every $F\in L^2(\mathbb R)$,
 \begin{gather}\label{continuous-max}
  \left|\left\{\xi\in\mathbb R:
-              \sup_{s<t}\sqrt{\log|a_{[s,t)}(\xi)|}>\lambda
+              \sup_{s<t}\log|a_{[s,t)}(\xi)|>\lambda
           \right\}\right|
- \le C\lambda^{-2}\|F\|_{L^2(\mathbb R)}^2,\qquad \lambda>0.
+ \le C\lambda^{-1}\|F\|_{L^2(\mathbb R)}^2,\qquad \lambda>0.
 \end{gather}
 \end{theorem}
+With $\lambda^2$ in place of $\lambda$, the estimate reads
+\begin{gather*}
+ \left|\left\{\xi\in\mathbb R:\sup_{s<t}\sqrt{\log|a_{[s,t)}(\xi)|}>\lambda\right\}\right|
+ \le C\lambda^{-2}\|F\|_{L^2(\mathbb R)}^2,\qquad \lambda>0,
+\end{gather*}
+which is the form of Conjecture~1.3 in~\cite{MTT}.
 
 % On the half-line, Poltoratski proves almost everywhere convergence of the reflection coefficient $b_T/a_T$, which determines the positive matrix modulus of the transfer. Applying this result on the two half-lines, with reflection on the left, gives the two-sided limits of $|a_{[s,t)}|$ and $|b_{[s,t)}|$, since the norm of the transfer across $[s,t)$ depends only on the two positive matrix moduli. 
 
@@ -93,23 +99,36 @@ Let $\D=\{z\in\mathbb C:|z|<1\}$ be the open unit disk and let $\alpha=(\alpha_k
  \qquad \rho_k=(1-|\alpha_k|^2)^{1/2},
  \qquad \En_I=-2\sum_{k\in I}\log\rho_k.
 \end{gather*}
-Larger indices appear on the left. Write $\En=\En_{\mathbb Z}$ for the sum of the energies over all sites and set
+Larger indices appear on the left. Write $\En=\En_{\mathbb Z}$ for the sum of the energies over all sites. For integers $s\le t$, let $a_{[s,t)}(z)=(T_{[s,t)}(z))_{11}$ be the upper left entry of the transfer, with $T_\emptyset=\Id$. On the circle, $T_{[s,t)}$ differs from the oscillating product $G_{[s,t)}$ of Corollary~\ref{nlft} by diagonal unitary factors $\diag(1,z^n)$ on both sides, so $a_{[s,t)}$ is also the upper left entry of $G_{[s,t)}$.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that, if $\En<\infty$, then
+\begin{gather}\label{discrete-entry-max}
+ m\left\{x:\sup_{\substack{s,t\in\mathbb Z\\s<t}}\log|a_{[s,t)}(e(x))|>\lambda\right\}
+ \le C\lambda^{-1}\En,\qquad \lambda>0.
+\end{gather}
+For support in $[0,L)$, the estimate for the transfer normalized at $-\infty$ reads
+\begin{gather}\label{entry-max}
+ m\left\{x:\max_{0\le t\le L}\log|a_{[0,t)}(e(x))|>\lambda\right\}\le C\lambda^{-1}\En,\qquad \lambda>0.
+\end{gather}
+\end{theorem}
+
+The proof works with the logarithmic transfer lengths
 \begin{gather*}
  d_x(s,t)=\log\|T_{[\min(s,t),\max(s,t))}(e(x))\|.
 \end{gather*}
 On the circle each transfer has determinant of modulus one and hence the same operator norm as its inverse. The composition law then gives the triangle inequality for $d_x$ for any three cuts. For the finite-support proof we place the support in $[0,L)$ and write $g_t(x)=d_x(0,t)$. The logarithmic transfer norm from $-\infty$ is then $g_t$. In particular, $g_t=0$ for $t\le0$ and $g_t=g_L$ for $t\ge L$, since the extra factors outside the support are unitary on the circle. Also $|g_t-g_s|\le d_x(t,s)$.
 
-\begin{theorem}\label{main}
-There is an absolute constant $C$ such that, if $\En<\infty$, then
+By \eqref{norm} in Section~\ref{local}, $\log|a_{[s,t)}(e(x))|=\log\cosh d_x(s,t)$ for $s\le t$. Section~\ref{finish} proves the estimates
 \begin{gather}\label{discrete-interval-max}
  m\left\{x:\sup_{\substack{s,t\in\mathbb Z\\s<t}}d_x(s,t)>r\right\}
- \le \frac{C\En}{\min\{r^2,r\}},\qquad r>0.
+ \le \frac{C\En}{\min\{r^2,r\}},\qquad r>0,
 \end{gather}
-For support in $[0,L)$, the estimate for the transfer normalized at $-\infty$ reads
+and, for support in $[0,L)$,
 \begin{gather}\label{max}
  m\{x:\max_{0\le t\le L}g_t(x)>r\}\le \frac{C\En}{\min\{r^2,r\}},\qquad r>0.
 \end{gather}
-\end{theorem}
+They imply Theorem~\ref{main} with the same constant. Indeed $\log\cosh d\le\min\{d^2/2,d\}$ for $d\ge0$. Hence $\log\cosh d>\lambda$ forces $d>r$ with $r=\max\{\sqrt\lambda,\lambda\}$, and $\min\{r^2,r\}=\lambda$. Conversely, Theorem~\ref{main} with $\lambda=\log\cosh r$ gives \eqref{discrete-interval-max} and \eqref{max} with a larger absolute constant, since $\log\cosh r\gtrsim\min\{r^2,r\}$.
 
 \begin{corollary}\label{nlft}
 Suppose $\alpha_k\in\D$ and $\sum_{k\in\mathbb Z}|\alpha_k|^2<\infty$. For $s<t$ define the oscillating product for the sequence truncated to $[s,t)$, normalized to be the identity at $-\infty$, by
@@ -510,7 +529,7 @@ The term $1$ accounts for the geometric sum over earlier passes.
 
 Outside the discarded set each pass forms at most one segment on each cut path by Lemma~\ref{activity}. Steps never removed have zero score by \eqref{cap} for arbitrarily late passes, so their two averages agree. Apply \eqref{compare} on each remaining segment with its witness. Since $\Phi(s_{q+d})\le2^{-d}\Phi(s_q)$, the sum is at most $C_0\Phi(s_q)$ for an absolute $C_0$. Take $q$ least with $C_0\Phi(s_q)\le r$. By minimality and $\Phi(4s)\le4\Phi(s)$ we have $s_q\asymp\min\{r^2,r\}$, with absolute comparison constants. Now $M_J=0$ and $M_0(p,x)=g_{p-10}(x)$, which gives \eqref{max}.
 
-For finite support, the triangle inequality gives $d_x(s,t)\le g_s(x)+g_t(x)$. Hence \eqref{max} at $r/2$ bounds the maximum over both endpoints, since $\min\{(r/2)^2,r/2\}\ge\tfrac14\min\{r^2,r\}$. Translation puts any finite support in $[0,L)$ without changing the physical transfer norms. For an arbitrary sequence with finite energy, apply the resulting bound to the truncation to $[-L,L)$ and to intervals contained in it. The transfers on those intervals are unchanged, and the energy is bounded by $\En$. Let $L\to\infty$ to obtain \eqref{discrete-interval-max}.
+For finite support, the triangle inequality gives $d_x(s,t)\le g_s(x)+g_t(x)$. Hence \eqref{max} at $r/2$ bounds the maximum over both endpoints, since $\min\{(r/2)^2,r/2\}\ge\tfrac14\min\{r^2,r\}$. Translation puts any finite support in $[0,L)$ without changing the physical transfer norms. For an arbitrary sequence with finite energy, apply the resulting bound to the truncation to $[-L,L)$ and to intervals contained in it. The transfers on those intervals are unchanged, and the energy is bounded by $\En$. Let $L\to\infty$ to obtain \eqref{discrete-interval-max}. As shown after the statement of Theorem~\ref{main}, \eqref{discrete-interval-max} and \eqref{max} imply \eqref{discrete-entry-max} and \eqref{entry-max}.
 \end{proof}
 
 \subsection{Almost-everywhere convergence and Szeg\H{o} asymptotics}
@@ -582,7 +601,7 @@ Write $F_\Delta$ for the cell averages of $F$. They converge to $F$ in $L^1([0,U
 \end{gather*}
 Both generators have integrated norm at most $\|F\|_{L^1([0,U])}$. By Duhamel's formula the approximating evolutions converge uniformly on $[0,U]$ and on bounded spectral intervals. At the mesh points the evolutions are the discrete products. Continuity in $t$ therefore gives convergence of their maximal log norm at the mesh points to $\sup_{0\le t\le U}\log\|G(t,\xi)\|$ for each $\xi$.
 
-On any fixed bounded spectral interval $K$, the map $\xi\mapsto e^{2\ii\xi\Delta}$ is injective for sufficiently small $\Delta$ and the circle measure element is $dm=(\Delta/\pi)\dd\xi$. By Theorem~\ref{main} the measure in $K$ of the set where the mesh-endpoint maximum exceeds $r>0$ is at most $C\|F\|_2^2/\min\{r^2,r\}$, after division by $\Delta/\pi$. Where the limiting maximum exceeds $r$, the discrete maximum exceeds $r$ for all sufficiently large $N$. Apply Fatou's lemma on $K$ and then exhaust $\mathbb R$ by bounded intervals. This gives
+On any fixed bounded spectral interval $K$, the map $\xi\mapsto e^{2\ii\xi\Delta}$ is injective for sufficiently small $\Delta$ and the circle measure element is $dm=(\Delta/\pi)\dd\xi$. By \eqref{max} the measure in $K$ of the set where the mesh-endpoint maximum exceeds $r>0$ is at most $C\|F\|_2^2/\min\{r^2,r\}$, after division by $\Delta/\pi$. Where the limiting maximum exceeds $r$, the discrete maximum exceeds $r$ for all sufficiently large $N$. Apply Fatou's lemma on $K$ and then exhaust $\mathbb R$ by bounded intervals. This gives
 \begin{gather*}
  \left|\left\{\xi:\sup_t\log\|G(t,\xi)\|>r\right\}\right|
  \le C\|F\|_2^2/\min\{r^2,r\}
@@ -591,7 +610,7 @@ for the compactly supported potential. Translation into $[0,U]$ covers any bound
 
 For compactly supported $F$, the product identity gives $G_{[s,t)}=G(t,\xi)G(s,\xi)^{-1}$. The inverse has the same norm, so
 $\sup_{s<t}\log\|G_{[s,t)}\|\le2\sup_t\log\|G(t,\xi)\|$.
-The compact-support estimate at $r/2$ thus gives the same bound, up to a constant, for all intervals. For general $F\in L^2(\mathbb R)$, apply this to $F\1_{[-R,R)}$ and to intervals contained in $[-R,R)$, then let $R\to\infty$. The supremum over intervals is measurable by continuity in the endpoints and restriction to rational cuts. Take $r=\operatorname{arcosh}(\exp(\lambda^2))$. Since $\min\{r^2,r\}\asymp\log\cosh r=\lambda^2$, this gives \eqref{continuous-max}.
+The compact-support estimate at $r/2$ thus gives the same bound, up to a constant, for all intervals. For general $F\in L^2(\mathbb R)$, apply this to $F\1_{[-R,R)}$ and to intervals contained in $[-R,R)$, then let $R\to\infty$. The supremum over intervals is measurable by continuity in the endpoints and restriction to rational cuts. Take $r=\operatorname{arcosh}(\exp\lambda)$. Since $\min\{r^2,r\}\asymp\log\cosh r=\lambda$, this gives \eqref{continuous-max}.
 
 For $F\in L^1\cap L^2$, the normalized evolution satisfies $G(t,\xi)=\lim_{s\to-\infty}G_{[s,t)}(\xi)$ for each finite $t$, by Duhamel's formula. Its maximal function is therefore bounded by the interval maximal function in \eqref{continuous-max}.
 \end{proof}

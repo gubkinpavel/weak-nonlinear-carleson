@@ -2,33 +2,33 @@
 
 This is a Lean 4 formalization of the following theorem, the weak $`L^2`$ maximal estimate for the $`SU(1,1)`$ nonlinear Fourier transform on the real line.
 
-For $`c\in\mathbb C`$ put $`X(c)=\begin{pmatrix}0&c\\ \bar c&0\end{pmatrix}`$. For $`F\in L^2(\mathbb R)`$, a bounded interval $`[s,t)`$ and $`\xi\in\mathbb R`$, let $`G_{[s,t)}(\xi)`$ be the value at $`t`$ of the solution of
+For $`c\in ℂ`$ put $`X(c)=\begin{pmatrix}0&c\\ \bar c&0\end{pmatrix}`$. For $`F\in L^2(ℝ)`$, a bounded interval $`[s,t)`$ and $`\xi\in ℝ`$, let $`G_{[s,t)}(\xi)`$ be the value at $`t`$ of the solution of
 
 ```math
 \partial_u G(u,\xi)=X\bigl(F(u)e^{2i\xi u}\bigr)G(u,\xi),\qquad G(s,\xi)=\mathrm{Id},
 ```
 
-and let $`a_{[s,t)}(\xi)`$ be its upper left entry. Then there is an absolute constant $`C`$ such that for every $`F\in L^2(\mathbb R)`$
+and let $`a_{[s,t)}(\xi)`$ be its upper left entry. Then there is an absolute constant $`C`$ such that for every $`F\in L^2(ℝ)`$
 
 ```math
-\Bigl|\Bigl\{\xi\in\mathbb R:\ \sup_{s<t}\log|a_{[s,t)}(\xi)|>\lambda\Bigr\}\Bigr|\le \frac{C}{\lambda}\,\|F\|_{L^2(\mathbb R)}^2,\qquad \lambda>0 .
+\Bigl|\Bigl\{\xi\in ℝ:\ \sup_{s\lt t}\log|a_{[s,t)}(\xi)|\gt \lambda\Bigr\}\Bigr|\le \frac{C}{\lambda}\,\|F\|_{L^2(ℝ)}^2,\qquad \lambda\gt 0 .
 ```
 
 With $`\lambda^2`$ in place of $`\lambda`$ this is [Conjecture 1.3 of Muscalu, Tao and Thiele](https://arxiv.org/abs/math/0205139), with the supremum taken over all bounded truncation intervals.
 
-The formalization also covers the analogue on the integer lattice. For $`\alpha_k\in\mathbb D`$, $`k\in\mathbb Z`$, with energy $`\mathcal E=-\sum_k\log(1-|\alpha_k|^2)<\infty`$, let $`a_{[s,t)}(z)`$ be the upper left entry of
+The formalization also covers the analogue on the integer lattice. For $`\alpha_k\in 𝔻`$, $`k\in ℤ`$, with energy $`\mathcal E=-\sum_k\log(1-|\alpha_k|^2)\lt \infty`$, let $`a_{[s,t)}(z)`$ be the upper left entry of
 
 ```math
 T_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\,(1-|\alpha_k|^2)^{-1/2}\begin{pmatrix}1&-\alpha_k z\\-\bar\alpha_k&z\end{pmatrix}.
 ```
 
-Then, with $`m`$ the normalized Lebesgue measure on $`\mathbb T=\mathbb R/\mathbb Z`$ and $`e(x)=e^{2\pi i x}`$,
+Then, with $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=e^{2\pi i x}`$,
 
 ```math
-m\Bigl\{x\in\mathbb T:\ \sup_{s<t}\log|a_{[s,t)}(e(x))|>\lambda\Bigr\}\le\frac{C}{\lambda}\,\mathcal E,\qquad\lambda>0 .
+m\Bigl\{x\in 𝕋:\ \sup_{s\lt t}\log|a_{[s,t)}(e(x))|\gt \lambda\Bigr\}\le\frac{C}{\lambda}\,\mathcal E,\qquad\lambda\gt 0 .
 ```
 
-The consequences are also formalized: almost everywhere convergence of the moduli $`|a_{[s,t)}|`$, $`|b_{[s,t)}|`$ and of the positive matrix modulus on the line and on the lattice, and the convergence $`|\varphi_n|\to w^{-1/2}`$ almost everywhere for the orthonormal polynomials of a probability measure $`\mu=w\,dm+\mu_s`$ on the circle with $`\int\log w\,dm>-\infty`$.
+The consequences are also formalized: almost everywhere convergence of the moduli $`|a_{[s,t)}|`$, $`|b_{[s,t)}|`$ and of the positive matrix modulus on the line and on the lattice, and the convergence $`|\varphi_n|\to w^{-1/2}`$ almost everywhere for the orthonormal polynomials of a probability measure $`\mu=w\,dm+\mu_s`$ on the circle with $`\int\log w\,dm\gt -\infty`$.
 
 The source is the manuscript [The weak nonlinear Carleson conjecture holds](proof-avaraged-cuts%20v2/averaged-cuts.tex) (research draft). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`AveragedCuts/`](AveragedCuts).
 

@@ -1,7 +1,7 @@
 # План формализации averaged-cuts
 
 Рабочий план, составлен 18.12.2026. Цель: доказать в Lean теорему 1.3 рукописи
-`proof-avaraged-cuts v2/averaged-cuts.tex` без `sorry` и оформить подачу в Palomar.
+`weak Carleson/weak Carleson.tex` без `sorry` и оформить подачу в Palomar.
 Ссылки на номера ниже даются по рукописи.
 
 ## Состояние на 18.12.2026 (этап 4 завершён: теорема 1.3 доказана, Comparator принимает)

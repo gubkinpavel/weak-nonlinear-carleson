@@ -15,7 +15,7 @@ classification:
 sources:
   - title: "The weak nonlinear Carleson conjecture holds"
     type: "research draft"
-    location: "proof-avaraged-cuts v2/averaged-cuts.tex"
+    location: "weak Carleson/weak Carleson.tex"
     relationship: "formalizes"
     note: >-
       Undated research draft, version of 19 December 2026. SHA-256

@@ -5,7 +5,7 @@ public import Mathlib
 /-!
 # The weak nonlinear Carleson conjecture: statements
 
-Main results of `proof-avaraged-cuts v2/averaged-cuts.tex`.
+Main results of `weak Carleson/weak Carleson.tex`.
 
 * Theorem 1.3 (`discreteMaximalEstimate`): the discrete maximal estimate on the integer lattice,
   equations (1.3) and (1.4), for the upper left entry `a_{[s,t)}` of the transfer.

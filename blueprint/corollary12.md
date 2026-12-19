@@ -1,6 +1,6 @@
 # Блупринт: следствие 1.2 (сходимость модулей на прямой)
 
-Статус: доказано (`AveragedCuts/Corollary12.lean`: `corollary12_entries`, `corollary12_modulus`).
+Статус: доказано (`WeakCarleson/Corollary12.lean`: `corollary12_entries`, `corollary12_modulus`).
 
 Источник: следствие 1.2 рукописи. Объём подачи не согласован; результат идёт в библиотеку, не в
 `Challenge`/`Comparator`.

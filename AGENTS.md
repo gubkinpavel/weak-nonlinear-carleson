@@ -1,4 +1,4 @@
-# Формализация averaged-cuts для Palomar
+# Формализация weak Carleson для Palomar
 
 Применяй эти инструкции с первого изменения Lean-кода в этом репозитории. Математический источник — `weak Carleson/weak Carleson.tex`. Сверяй формат с действующими правилами и официальным шаблоном при создании проекта и перед подготовкой публичного коммита. [Правила Palomar](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) · [PalomarTemplate](https://github.com/PalomarRegistry/PalomarTemplate)
 

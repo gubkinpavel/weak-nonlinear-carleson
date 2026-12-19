@@ -91,8 +91,8 @@
 
 - [ ] Текст гипотезы: arXiv:math/0205139v1, §1, уравнения (2)–(3) и Conjecture 1.3.
   Генератор `W = [[0, F e^{2ikx}], [F̄ e^{−2ikx}, 0]]` совпадает с `lineGen F k`.
-- [ ] `AveragedCuts.mttConjecture13` (`AveragedCuts/LineMTT.lean`): нормировка
+- [ ] `WeakCarleson.mttConjecture13` (`WeakCarleson/LineMTT.lean`): нормировка
   `G(−∞) = id`, `F` финитна и лежит в `L²`.
-- [ ] `AveragedCuts.mttConjecture13_centered`: нормировка `G(0) = id` для любого
+- [ ] `WeakCarleson.mttConjecture13_centered`: нормировка `G(0) = id` для любого
   `F ∈ L²(ℝ)`, оценка для любого непрерывного решения на `ℝ`; существование —
   `exists_isCenteredEvolution`.

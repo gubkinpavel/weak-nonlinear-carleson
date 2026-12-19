@@ -1,6 +1,6 @@
 # Блупринт: следствие 1.4 (почти всюду сходимость модулей)
 
-Статус: доказано (`AveragedCuts/Corollary14.lean`: `corollary14_entries`,
+Статус: доказано (`WeakCarleson/Corollary14.lean`: `corollary14_entries`,
 `corollary14_modulus`). Отличия от плана: в шаге 5 сходимость `CFC.abs (G_{[N,n)})` доказана для
 любого `N` без условия на носитель (`tendsto_abs_oscProduct`); условие `α_k = 0` при `k < N`
 даёт независимость предела от левого конца `s ≤ N` (`oscProduct_eq_of_left_zero`).

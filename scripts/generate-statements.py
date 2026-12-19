@@ -8,7 +8,7 @@ The single source is scripts/Statements.lean.in. Directives on their own line:
   --@ proof       following lines are the proof (Solution); Challenge gets `  sorry`
   --@ end         back to lines shared by both files
 
-Theorem names are the `theorem` declarations of the template, in namespace AveragedCuts.
+Theorem names are the `theorem` declarations of the template, in namespace WeakCarleson.
 With --check, the script only verifies that the generated files are up to date.
 """
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "scripts/Statements.lean.in"
-NAMESPACE = "AveragedCuts"
+NAMESPACE = "WeakCarleson"
 
 
 def generate():

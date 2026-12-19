@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "Averaged cuts for the weak nonlinear Carleson estimate"
+  name: "The weak nonlinear Carleson conjecture"
   description: >-
     Lean formalization of the weak maximal estimates for the SU(1,1) nonlinear
     Fourier transform on the integer lattice (Theorem 1.3 of the source) and on the
@@ -41,15 +41,15 @@ status:
     passageConst) and the summation of Section 6. Lemma 5.1 is proved through the
     phase-free stopped prefix, estimates (5.2)–(5.5), an abstract martingale
     assembly applied to the entry 01 of the prefix, and stopping. Corollary 1.4 is
-    proved in the library (AveragedCuts.Corollary14). Theorem 1.1, the weak maximal
-    estimate on the real line, is proved in the library (AveragedCuts.Theorem11,
+    proved in the library (WeakCarleson.Corollary14). Theorem 1.1, the weak maximal
+    estimate on the real line, is proved in the library (WeakCarleson.Theorem11,
     lineMaximalEstimate) through dyadic grids and Theorem 1.3, and Corollary 1.2 is
-    proved from it (AveragedCuts.Corollary12). Corollary 1.5 is proved in the library
-    (AveragedCuts.Corollary15), including the hard half of Szegő's theorem
-    (AveragedCuts.SzegoTheorem). These results are stated in Challenge and proved in
+    proved from it (WeakCarleson.Corollary12). Corollary 1.5 is proved in the library
+    (WeakCarleson.Corollary15), including the hard half of Szegő's theorem
+    (WeakCarleson.SzegoTheorem). These results are stated in Challenge and proved in
     Solution; Challenge, Solution and the Comparator theorem list are generated from
     scripts/Statements.lean.in by scripts/generate-statements.py. Conjecture 1.3 of
-    Muscalu, Tao and Thiele (AveragedCuts.LineMTT) is a library result only.
+    Muscalu, Tao and Thiele (WeakCarleson.LineMTT) is a library result only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -82,10 +82,10 @@ review:
     repository licence is Apache-2.0 (root LICENSE); the maintainer is Pavel Gubkin. The
     manuscript source file keeps its own (unknown) licence.
 alignment:
-  namespace: "AveragedCuts"
+  namespace: "WeakCarleson"
   statements:
     - source: "Theorem 1.3, equations (1.3) and (1.4)"
-      lean: "AveragedCuts.discreteMaximalEstimate"
+      lean: "WeakCarleson.discreteMaximalEstimate"
       module: "Solution"
       status: "proved"
       note: >-
@@ -98,46 +98,46 @@ alignment:
         discreteMaximalEstimate_of_passageEstimate with passageEstimate): |a| = cosh d on the
         circle, and log cosh d > λ forces d > r = max(√λ, λ) with min(r², r) = λ.
     - source: "Theorem 1.3, transfer-length form, estimates (1.5) and (1.6)"
-      lean: "AveragedCuts.cutLengthMaximalEstimate"
-      module: "AveragedCuts.Theorem13"
+      lean: "WeakCarleson.cutLengthMaximalEstimate"
+      module: "WeakCarleson.Theorem13"
       status: "proved"
       note: >-
         Library result, not in Challenge. The bounds C ℰ / min(r², r) for the sets where
         sup_{s<t} d_x(s,t) (intervalMax) or max_{0≤t≤L} d_x(0,t) (prefixMax) exceeds r. The
         source proves Theorem 1.3 through them, and the corollaries use this form.
     - source: "Section 3, conditional cost cap"
-      lean: "AveragedCuts.selectionStage_cap"
-      module: "AveragedCuts.Selection"
+      lean: "WeakCarleson.selectionStage_cap"
+      module: "WeakCarleson.Selection"
       status: "proved"
       note: "The active sets in every pass satisfy the cap after choosing the initial scale."
     - source: "Section 3, charging and Poisson lifting"
-      lean: "AveragedCuts.selectionWitnesses_lift"
-      module: "AveragedCuts.PoissonCells"
+      lean: "WeakCarleson.selectionWitnesses_lift"
+      module: "WeakCarleson.PoissonCells"
       status: "proved"
       note: "Gives a lower bound for the full Poisson charge before deleting conflicts."
     - source: "Proposition 3.1"
-      lean: "AveragedCuts.selectionStage_witnessCount"
-      module: "AveragedCuts.WitnessCount"
+      lean: "WeakCarleson.selectionStage_witnessCount"
+      module: "WeakCarleson.WitnessCount"
       status: "proved"
       note: >-
         Stated as λ ∑_T m(H_T) ≤ C ℰ for every pass, with D = 2^31 and an explicit
         absolute constant C.
     - source: "Lemma 3.2"
-      lean: "AveragedCuts.selectionStage_activity"
-      module: "AveragedCuts.Activity"
+      lean: "WeakCarleson.selectionStage_activity"
+      module: "WeakCarleson.Activity"
       status: "proved"
       note: "Monotonicity in the level is selectionStage_antitone_level."
     - source: "Section 6, inequality (6.1)"
-      lean: "AveragedCuts.cutAverage_deviation"
-      module: "AveragedCuts.Averages"
+      lean: "WeakCarleson.cutAverage_deviation"
+      module: "WeakCarleson.Averages"
       status: "proved"
       note: >-
         Conditional. Proved pointwise, with U_{n,i}(x) in place of the budget s, from the
         interface BlockSupBound K (identity (4.1) and the first bound in (4.2)).
         The interfaces are proved (blockSupBound, passageEstimate).
     - source: "Lemma 6.1, inequality (6.3)"
-      lean: "AveragedCuts.firstPassage_tail"
-      module: "AveragedCuts.FirstPassage"
+      lean: "WeakCarleson.firstPassage_tail"
+      module: "WeakCarleson.FirstPassage"
       status: "proved"
       note: >-
         Stated in the geometric form m(Q ∩ {Y > (p+1) A Φ(s)}) ≤ 2^{-p} m(Q) on
@@ -147,8 +147,8 @@ alignment:
         the grouped pieces. The deviations Y are suprema over cells, in ℝ≥0∞.
         The interfaces are proved (blockSupBound, passageEstimate).
     - source: "Section 6.2, inequality (6.4)"
-      lean: "AveragedCuts.cutAverage_compare"
-      module: "AveragedCuts.CutComparison"
+      lean: "WeakCarleson.cutAverage_compare"
+      module: "WeakCarleson.CutComparison"
       status: "proved"
       note: >-
         Conditional on BlockSupBound. The witness hypotheses of (6.4) (activity of the
@@ -156,8 +156,8 @@ alignment:
         a + 7 and b - 1 and for the levels a + 8 and b.
         The interfaces are proved (blockSupBound, passageEstimate).
     - source: "Section 6.3, summation over the selection thresholds, inequality (1.6)"
-      lean: "AveragedCuts.boundedPrefixEstimate_of_interfaces"
-      module: "AveragedCuts.MainConditional"
+      lean: "WeakCarleson.boundedPrefixEstimate_of_interfaces"
+      module: "WeakCarleson.MainConditional"
       status: "proved"
       note: >-
         Conditional on BlockSupBound and PassageEstimate, with the explicit constant
@@ -166,11 +166,11 @@ alignment:
         J = L + 10, so that the averages at level J vanish.
         The interfaces are proved (blockSupBound, passageEstimate).
     - source: "Corollary 1.4, convergence of the entry moduli"
-      lean: "AveragedCuts.corollary14_entries"
-      module: "AveragedCuts.Corollary14"
+      lean: "WeakCarleson.corollary14_entries"
+      module: "WeakCarleson.Corollary14"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.oscProduct_moduli_tendsto. For ‖α_k‖ < 1 and
+        Stated in Challenge as WeakCarleson.oscProduct_moduli_tendsto. For ‖α_k‖ < 1 and
         Σ‖α_k‖² < ∞, for almost every x the moduli ‖G_[s,t)(e(x))₀₀‖ and ‖G_[s,t)(e(x))₀₁‖ of
         the oscillating product (oscProduct) converge along atBot ×ˢ atTop. The tails are
         controlled without Borel–Cantelli: the set where every tail outside [−a,a) carries a
@@ -179,31 +179,31 @@ alignment:
         sinh d with d = log‖T‖ (EntryModuli), and G_[s,t) = D(−t) T_[s,t) D(s) with
         D(m) = diag(1, z^m) (OscProduct).
     - source: "Corollary 1.4, convergence of the matrix modulus"
-      lean: "AveragedCuts.corollary14_modulus"
-      module: "AveragedCuts.Corollary14"
+      lean: "WeakCarleson.corollary14_modulus"
+      module: "WeakCarleson.Corollary14"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.oscProduct_abs_tendsto. If moreover α_k = 0 for k < N, then G_[s,n) = G_[N,n)
+        Stated in Challenge as WeakCarleson.oscProduct_abs_tendsto. If moreover α_k = 0 for k < N, then G_[s,n) = G_[N,n)
         for all s ≤ N, and for almost every x the modulus CFC.abs (G_[s,n)(e(x))) converges in
         the L² operator norm as n → ∞, to a limit independent of s. The convergence of
         CFC.abs (G_[N,n)) holds for every fixed N without the support condition
         (tendsto_abs_oscProduct). Instead of the Loewner-order bound (e^{2δ} − 1)‖G_n‖² the
         proof uses ‖G_m*G_m − G_n*G_n‖ ≤ ‖G_n‖² · 4 sinh δ · e^δ (ModulusBound).
     - source: "Theorem 1.1, inequality (1.2)"
-      lean: "AveragedCuts.lineLogMaximalEstimate"
-      module: "AveragedCuts.Theorem11"
+      lean: "WeakCarleson.lineLogMaximalEstimate"
+      module: "WeakCarleson.Theorem11"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.lineWeakMaximalEstimate, in the form of the source:
+        Stated in Challenge as WeakCarleson.lineWeakMaximalEstimate, in the form of the source:
         for every F with MemLp F 2 volume and every λ > 0, the Lebesgue (outer) measure of
         {ξ | λ < ⨆_{s<t} log ‖a_[s,t)(ξ)‖} (supremum in EReal) is at most C ‖F‖₂² / λ. It is
         lineMaximalEstimate (next entry) at √λ, with the same constant.
     - source: "Theorem 1.1, square-root form (Conjecture 1.3 of Muscalu, Tao and Thiele)"
-      lean: "AveragedCuts.lineMaximalEstimate"
-      module: "AveragedCuts.Theorem11"
+      lean: "WeakCarleson.lineMaximalEstimate"
+      module: "WeakCarleson.Theorem11"
       status: "proved"
       note: >-
-        Library result; the Challenge form is lineLogMaximalEstimate (with AveragedCuts.lineTransfer_wellPosed). For every F : ℝ → ℂ with
+        Library result; the Challenge form is lineLogMaximalEstimate (with WeakCarleson.lineTransfer_wellPosed). For every F : ℝ → ℂ with
         MemLp F 2 volume and every λ > 0, the Lebesgue (outer) measure of
         {ξ | λ < ⨆_{s<t} √(log ‖a_[s,t)(ξ)‖)} (lineBadSet, supremum in EReal) is at most
         C ‖F‖₂² / λ², with C = π C₁ and C₁ the constant of Theorem 1.3. Measurability of the
@@ -223,8 +223,8 @@ alignment:
         arXiv:math/0205139v1, §1; see the next entry. A human reviewer has not yet checked
         this comparison.
     - source: "Conjecture 1.3 of Muscalu, Tao and Thiele (arXiv:math/0205139), via Theorem 1.1"
-      lean: "AveragedCuts.mttConjecture13"
-      module: "AveragedCuts.LineMTT"
+      lean: "WeakCarleson.mttConjecture13"
+      module: "WeakCarleson.LineMTT"
       status: "proved"
       note: >-
         Library result, not in Challenge or Comparator. MTT use G' = WG with
@@ -236,8 +236,8 @@ alignment:
         the constant of lineMaximalEstimate. The source's "additionally controls all bounded
         truncation intervals" is the supremum over all s < t in lineBadSet.
     - source: "Conjecture 1.3 of Muscalu, Tao and Thiele, normalization G(0) = id for F ∈ L²(ℝ)"
-      lean: "AveragedCuts.mttConjecture13_centered, AveragedCuts.exists_isCenteredEvolution"
-      module: "AveragedCuts.LineMTT"
+      lean: "WeakCarleson.mttConjecture13_centered, WeakCarleson.exists_isCenteredEvolution"
+      module: "WeakCarleson.LineMTT"
       status: "proved"
       note: >-
         Library result, not in Challenge or Comparator. MTT propose replacing G(−∞) = id by G(0) = id to define
@@ -248,11 +248,11 @@ alignment:
         reflected potential s ↦ −F(−s) at −k, which has the same L² norm, and Theorem 1.1
         applies again.
     - source: "Corollary 1.2, convergence of the entry moduli"
-      lean: "AveragedCuts.corollary12_entries"
-      module: "AveragedCuts.Corollary12"
+      lean: "WeakCarleson.corollary12_entries"
+      module: "WeakCarleson.Corollary12"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.lineTransfer_moduli_tendsto. For F with MemLp F 2 volume and almost every ξ, the
+        Stated in Challenge as WeakCarleson.lineTransfer_moduli_tendsto. For F with MemLp F 2 volume and almost every ξ, the
         moduli ‖lineTransfer F s t ξ 0 0‖ and ‖lineTransfer F s t ξ 0 1‖ converge along
         atBot ×ˢ atTop. Every transfer preserves J = diag(1, −1) and has
         ‖G‖ = |a| + |b| (LineSU11, as a limit of the oscillating products), so |a| = cosh d,
@@ -260,21 +260,21 @@ alignment:
         intervals. Theorem 1.1 applied to the tails F·1_{(−∞,−a] ∪ [a,∞)}, whose L² norms tend
         to zero, makes d small on the tails for almost every ξ (LineTail.ae_line_tail_small).
     - source: "Corollary 1.2, convergence of the matrix modulus"
-      lean: "AveragedCuts.corollary12_modulus"
-      module: "AveragedCuts.Corollary12"
+      lean: "WeakCarleson.corollary12_modulus"
+      module: "WeakCarleson.Corollary12"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.lineTransfer_abs_tendsto. If moreover F = 0 almost everywhere on (−∞, N), then
+        Stated in Challenge as WeakCarleson.lineTransfer_abs_tendsto. If moreover F = 0 almost everywhere on (−∞, N), then
         G_[s,t) = G_[N,t) for all s ≤ N ≤ t (the normalization G(−∞) = Id), and for almost
         every ξ the modulus CFC.abs (G_[s,t)(ξ)) converges in the L² operator norm as t → +∞,
         to a limit independent of s. The convergence of CFC.abs (G_[N,t)) holds for every
         fixed N without the support condition (tendsto_abs_lineTransfer).
     - source: "Corollary 1.5, boundary asymptotics of orthonormal polynomials"
-      lean: "AveragedCuts.corollary15"
-      module: "AveragedCuts.Corollary15"
+      lean: "WeakCarleson.corollary15"
+      module: "WeakCarleson.Corollary15"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.opuc_moduli_tendsto_inv_sqrt. μ is a probability measure on UnitAddCircle,
+        Stated in Challenge as WeakCarleson.opuc_moduli_tendsto_inv_sqrt. μ is a probability measure on UnitAddCircle,
         w = acDensity μ = (μ.rnDeriv haarAddCircle).toReal. The source hypothesis
         ∫ log w dm > −∞ is stated as 0 < w almost everywhere together with integrability of
         log w; positivity is explicit because Real.log 0 = 0 in Mathlib. φ is any family with
@@ -288,26 +288,26 @@ alignment:
         density of trigonometric polynomials and of bounded continuous functions in
         L¹(μ + m), and truncations of −log w (SzegoTrig, SzegoEntropy).
     - source: "Corollary 1.5, existence and the supremum bound"
-      lean: "AveragedCuts.corollary15_exists, AveragedCuts.corollary15_bddAbove"
-      module: "AveragedCuts.Corollary15"
+      lean: "WeakCarleson.corollary15_exists, WeakCarleson.corollary15_bddAbove"
+      module: "WeakCarleson.Corollary15"
       status: "proved"
       note: >-
-        Stated in Challenge as AveragedCuts.opuc_exists and AveragedCuts.opuc_moduli_bddAbove. Under 0 < w almost everywhere an orthonormal family
+        Stated in Challenge as WeakCarleson.opuc_exists and WeakCarleson.opuc_moduli_bddAbove. Under 0 < w almost everywhere an orthonormal family
         exists (Gram system, OPUCExistence). The "in particular" clause sup_n |φ_n| < ∞
         almost everywhere follows from the convergence of |φ_n| (OPUCConvergence), which
         uses the tail estimate of Corollary 1.4 and the finite energy bound from Szegő's
         easy inequality (OPUCEnergy).
     - source: "Theorem 1.3, conditional form"
-      lean: "AveragedCuts.discreteMaximalEstimate_of_interfaces"
-      module: "AveragedCuts.MainConditional"
+      lean: "WeakCarleson.discreteMaximalEstimate_of_interfaces"
+      module: "WeakCarleson.MainConditional"
       status: "proved"
       note: >-
         The statement of Challenge, with the hypotheses BlockSupBound K₁ and
         PassageEstimate K₂ (Lemmas 4.1 and 5.1) for nonnegative constants.
         The interfaces are proved (blockSupBound, passageEstimate).
     - source: "Lemma 4.1, the supremum bound in (4.2), with identity (4.1)"
-      lean: "AveragedCuts.blockSupBound"
-      module: "AveragedCuts.RadialBound"
+      lean: "WeakCarleson.blockSupBound"
+      module: "WeakCarleson.RadialBound"
       status: "proved"
       note: >-
         Proves the interface BlockSupBound with K = e^12 (1 + 4π)^2. Identity (4.1) is used
@@ -316,8 +316,8 @@ alignment:
         φ' ≤ d u comes from z T' = Σ_k T_[k,t) P₂ T_[s,k) (re_mul_transferDeriv_div_le) and
         extends to the disk by the Poisson formula. The degree of a is not used.
     - source: "Section 5.3, martingale estimates (abstract assembly)"
-      lean: "AveragedCuts.AssemblyHyp.measureReal_le"
-      module: "AveragedCuts.Assembly"
+      lean: "WeakCarleson.AssemblyHyp.measureReal_le"
+      module: "WeakCarleson.Assembly"
       status: "partial"
       note: >-
         An abstract scalar form of the assembly argument behind (5.6). Hypotheses (H1)–(H5)
@@ -328,16 +328,16 @@ alignment:
         applies the assembly directly to the entry 01 of the stopped prefix
         (StopHyp.assemblyHyp, StopHyp.measureReal_entry_le in EntryAssembly).
     - source: "Section 5.1, phase decomposition (gauge)"
-      lean: "AveragedCuts.intervalTransfer_eq_gaugeProd"
-      module: "AveragedCuts.BlockStructure"
+      lean: "WeakCarleson.intervalTransfer_eq_gaugeProd"
+      module: "WeakCarleson.BlockStructure"
       status: "proved"
       note: >-
         On |z| = 1, T_[s,t) = diag(1, z^(t−s)) [[a, b], [b̄, ā]], and for decreasing cuts
         T_[t_i, t_h) = M_h ⋯ M_{i−1} diag(1, z^(t_h − t_i)) with M_p = [[a_p, z^(t_{p+1} − t_h) b_p], [conj, ā_p]].
         The gauge differs from the manuscript's D_z^n by a common diagonal unitary.
     - source: "Section 5.1, estimate (5.2)"
-      lean: "AveragedCuts.StopHyp.integral_osc_prefixP_le_sq"
-      module: "AveragedCuts.PrefixEstimates"
+      lean: "WeakCarleson.StopHyp.integral_osc_prefixP_le_sq"
+      module: "WeakCarleson.PrefixEstimates"
       status: "proved"
       note: >-
         For the phase-free prefix P_i of the stopped masks (prefixP), every entry satisfies
@@ -347,28 +347,28 @@ alignment:
         uses the cell variation through the fundamental theorem of calculus along the circle
         rather than derivatives of the matrix product; each phase enters once.
     - source: "Section 5.3, coarse terms with Fourier support in k ≤ −K"
-      lean: "AveragedCuts.integral_norm_sq_dyadicAverage_le"
-      module: "AveragedCuts.CoarseFourier"
+      lean: "WeakCarleson.integral_norm_sq_dyadicAverage_le"
+      module: "WeakCarleson.CoarseFourier"
       status: "proved"
       note: "‖E_j F‖₂² ≤ (2^j/K) ‖F‖₂² with explicit constant one, for 2^j ≤ K."
     - source: "Section 5.2, the kernel K_N"
-      lean: "AveragedCuts.smoothingKernel_le"
-      module: "AveragedCuts.SmoothingKernel"
+      lean: "WeakCarleson.smoothingKernel_le"
+      module: "WeakCarleson.SmoothingKernel"
       status: "proved"
       note: >-
         Normalized fourth power of the Dirichlet sum of order 1 + 2^i/16 (the square of the
         Fejér kernel), with Fourier width at most 2^i/8 (freqLE_smoothConv) and
         K ≤ 2^26 N (1 + N‖x‖)^{-4}.
     - source: "Theorem 1.3, conditional only on Lemma 5.1"
-      lean: "AveragedCuts.discreteMaximalEstimate_of_passageEstimate"
-      module: "AveragedCuts.MainConditional"
+      lean: "WeakCarleson.discreteMaximalEstimate_of_passageEstimate"
+      module: "WeakCarleson.MainConditional"
       status: "proved"
       note: >-
         The statement of Challenge, with the single hypothesis PassageEstimate K₂ (Lemma 5.1),
         which passageEstimate discharges.
     - source: "Lemma 5.1"
-      lean: "AveragedCuts.passageEstimate"
-      module: "AveragedCuts.PassageProof"
+      lean: "WeakCarleson.passageEstimate"
+      module: "WeakCarleson.PassageProof"
       status: "proved"
       note: >-
         PassageEstimate passageConst with an explicit constant. The cuts outside [h, J] are
@@ -378,41 +378,41 @@ alignment:
         the sets where the cell variation of the prefix exceeds y/2 (Chebyshev with (5.2));
         see passageEvent_subset. For P in SU(1,1), log ‖P‖ > y forces |P₀₁| > sinh y ≥ y.
     - source: "Section 5.1, estimate (5.3)"
-      lean: "AveragedCuts.StopHyp.integral_osc_maskedF_le_sq"
-      module: "AveragedCuts.PhaseOscillation"
+      lean: "WeakCarleson.StopHyp.integral_osc_maskedF_le_sq"
+      module: "WeakCarleson.PhaseOscillation"
       status: "proved"
       note: "For the masked entries g_i = 1_{C_i} f_i, in the form of hypothesis osc_g."
     - source: "Section 5.2, estimate (5.4)"
-      lean: "AveragedCuts.sum_integral_abs_sub_maskSmooth_le"
-      module: "AveragedCuts.MaskTelescope"
+      lean: "WeakCarleson.sum_integral_abs_sub_maskSmooth_le"
+      module: "WeakCarleson.MaskTelescope"
       status: "proved"
       note: >-
         Σ_{h≤i<J} ‖1_{C_i} − K_{2^i} * 1_{C_i}‖₁ ≤ 2^44 m(Q). The energy part of (5.4) is
         integral_maskSmooth_mul_logEntry_le (MaskEnergy), via K_N ≲ Poisson kernel.
     - source: "Section 5.2, smoothing of the phases"
-      lean: "AveragedCuts.norm_phaseSq_sub_smoothConv_le"
-      module: "AveragedCuts.PhaseSmoothing"
+      lean: "WeakCarleson.norm_phaseSq_sub_smoothConv_le"
+      module: "WeakCarleson.PhaseSmoothing"
       status: "proved"
       note: >-
         |q − K_{2^i} * q| ≤ C u(z_cell) for q = a/ā on blocks of length at most 12·2^i. The
         proof bounds the derivative of q by a Poisson integral at a radius chosen by the mean
         value theorem (PoissonArc), instead of the manuscript's pointwise argument.
     - source: "Section 5.2, estimate (5.5)"
-      lean: "AveragedCuts.integral_dyadicAverage_coarseF_le"
-      module: "AveragedCuts.CoarseTerms"
+      lean: "WeakCarleson.integral_dyadicAverage_coarseF_le"
+      module: "WeakCarleson.CoarseTerms"
       status: "proved"
       note: >-
         For F_i = (K_{2^i} * 1_{C_i}) f̃_i the frequencies are at most −4·2^i when i > h
         (freqLE_coarseF, using 1/a analytic in the disk and the lower bound 9·2^{i−1} on the
         block lengths of representative cuts); the case i = h uses the L² contraction.
     - source: "Section 5.2, smoothing errors of the coarse terms"
-      lean: "AveragedCuts.StopHyp.sum_coarse_err_le"
-      module: "AveragedCuts.CoarseError"
+      lean: "WeakCarleson.StopHyp.sum_coarse_err_le"
+      module: "WeakCarleson.CoarseError"
       status: "proved"
       note: "Hypothesis coarse_err of the assembly, by Cauchy–Schwarz over cells and levels."
     - source: "Section 6, reduction from the bounded-support prefix estimate"
-      lean: "AveragedCuts.discreteMaximalEstimate_of_boundedPrefix"
-      module: "AveragedCuts.Reduction"
+      lean: "WeakCarleson.discreteMaximalEstimate_of_boundedPrefix"
+      module: "WeakCarleson.Reduction"
       status: "proved"
       note: "Proves both inequalities conditionally, with constant four times the prefix constant."
 acknowledgements: "Lean, Mathlib, and the Palomar starter repository."

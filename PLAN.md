@@ -1,4 +1,4 @@
-# План формализации averaged-cuts
+# План формализации weak Carleson
 
 Рабочий план, составлен 18.12.2026. Цель: доказать в Lean теорему 1.3 рукописи
 `weak Carleson/weak Carleson.tex` без `sorry` и оформить подачу в Palomar.
@@ -155,7 +155,7 @@
 
 ## Этап 5. Подача
 
-- (выполнено) `Solution.lean`: та же декларация `AveragedCuts.discreteMaximalEstimate`,
+- (выполнено) `Solution.lean`: та же декларация `WeakCarleson.discreteMaximalEstimate`,
   отдельная цель Lake, независимая от `Challenge.lean`.
 - (выполнено) `scripts/verify-comparator.sh`, `#print axioms`, финальный `check-project.sh`.
 - Человеческая проверка формулировок `Challenge.lean` (запись в `formalization.yaml`);

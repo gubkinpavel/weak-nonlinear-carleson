@@ -28,7 +28,7 @@ noncomputable section
 open scoped ENNReal Matrix Matrix.Norms.L2Operator MatrixOrder Polynomial
 open MeasureTheory Filter Topology
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 /-! ### The integer lattice -/
 
@@ -221,4 +221,4 @@ theorem opuc_exists (μ : Measure UnitAddCircle) [IsProbabilityMeasure μ]
         if n = k then 1 else 0 := by
   sorry
 
-end AveragedCuts
+end WeakCarleson

@@ -1,17 +1,17 @@
 module
 
-public import AveragedCuts.Theorem13
-public import AveragedCuts.Theorem11
-public import AveragedCuts.Corollary12
-public import AveragedCuts.Corollary14
-public import AveragedCuts.Corollary15
+public import WeakCarleson.Theorem13
+public import WeakCarleson.Theorem11
+public import WeakCarleson.Corollary12
+public import WeakCarleson.Corollary14
+public import WeakCarleson.Corollary15
 
 /-!
 # Solution
 
 This file is generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`.
 Every theorem has the statement of `Challenge.lean` and is proved from the library
-`AveragedCuts`. The definitions used in the statements come from the library.
+`WeakCarleson`. The definitions used in the statements come from the library.
 -/
 
 @[expose] public section
@@ -21,7 +21,7 @@ noncomputable section
 open scoped ENNReal Matrix Matrix.Norms.L2Operator MatrixOrder Polynomial
 open MeasureTheory Filter Topology
 
-namespace AveragedCuts
+namespace WeakCarleson
 
 
 /-! ### Theorem 1.3 -/
@@ -153,4 +153,4 @@ theorem opuc_exists (μ : Measure UnitAddCircle) [IsProbabilityMeasure μ]
   exact ⟨φ, hφ.natDegree_eq, fun n => ⟨_, hφ.lead_pos n, (hφ.lead_real n).symm⟩,
     hφ.orthonormal⟩
 
-end AveragedCuts
+end WeakCarleson

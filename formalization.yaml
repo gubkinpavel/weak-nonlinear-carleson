@@ -18,8 +18,8 @@ sources:
     location: "proof-avaraged-cuts v2/averaged-cuts.tex"
     relationship: "formalizes"
     note: >-
-      Research draft dated 19 December 2026. SHA-256
-      f6f8f5b358848c954462b5260359677dd8415f8618c107ea0e842d2b7fc2164d.
+      Undated research draft, version of 19 December 2026. SHA-256
+      fc895a212a62ff4da4ee7fa57637684ef4d6b40453b8ce811998490f23845df4.
       The author field is blank. The abstract credits interaction with AI models
       for the results and AI writing for this version.
     license: "unknown"

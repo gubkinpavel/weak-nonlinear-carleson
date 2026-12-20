@@ -35,7 +35,7 @@
 \begin{abstract}
 We prove the weak $L^2$ maximal estimate for the $SU(1,1)$ nonlinear Fourier transform on the real line formulated as Conjecture~1.3 in~\cite{MTT} by Muscalu, Tao and Thiele. The moduli of the scattering coefficients converge almost everywhere as the truncation intervals exhaust the line. As a consequence of the analogous result on the integer lattice, we obtain almost everywhere convergence of the moduli of orthonormal polynomials in the Szeg\H{o} class.
 
-This version of the manuscript was written by AI, and the results were obtained through interaction with AI models. We are revising the manuscript and will improve the exposition in subsequent versions.
+This version of the manuscript was written by AI, and the results were obtained through interaction with AI models. The arguments in the paper have not been verified by a human.
 \end{abstract}
 \maketitle
 
@@ -77,7 +77,12 @@ which is the form of Conjecture~1.3 in~\cite{MTT}.
 \begin{corollary}\label{real-line-nlft}
 Let $F\in L^2(\mathbb R)$. For almost every $\xi$, the moduli $|a_{[s,t)}(\xi)|$ and $|b_{[s,t)}(\xi)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of $F$ is bounded on the left, the evolution $G(t,\xi)$ normalized by $G(-\infty,\xi)=\Id$ also has a convergent positive matrix modulus $|G(t,\xi)|=(G(t,\xi)^*G(t,\xi))^{1/2}$ as $t\to+\infty$, for almost every $\xi$.
 \end{corollary}
-For real-valued potentials, the convergence assertions in this corollary also follow from Theorem~1 in the paper ~\cite{Poltoratski} by Poltoratski. Here the weak-type estimate in Theorem~\ref{real-line} gives the convergence assertions also for complex-valued potentials.
+The weak Carleson conjecture was studied in \cite{Poltoratski}, \cite{PoltoratskiMaximal} by Poltoratski. In~\cite{PoltoratskiMaximal} a weak-type maximal estimate is proved for potentials $F\in L^2(0,\infty)$ on the half-line under the additional assumption that $F$ has bounded dyadic $L^1$ masses,
+\begin{gather*}
+ \sup_{n\ge 0}\int_{2^n}^{2^{n+1}}|F(x)|\,dx<\infty.
+\end{gather*}
+% Theorem \ref{real-line} 
+% For real-valued potentials, the  convergence assertions in this corollary also follow from Theorem~1 in the paper ~\cite{Poltoratski} by Poltoratski. Here the weak-type estimate in Theorem~\ref{real-line} gives the convergence assertions also for complex-valued potentials.
  
 
 
@@ -622,7 +627,7 @@ For two bounded intervals with endpoints in opposite tails, the difference of th
 If the support is bounded on the left, the transfer from $-\infty$ to any finite $t$ is defined by \eqref{scattering-ode} with the untruncated potential. A finite right tail supremum gives uniform boundedness of $G(t,\xi)$ on that tail. Applying \eqref{modulus-comparison} to this evolution and using the vanishing right tail suprema makes the Gram matrices Cauchy. Continuity of the positive square root gives convergence of the positive matrix modulus.
 \end{proof}
 
-\begin{thebibliography}{7}
+\begin{thebibliography}{8}
 \bibitem{DenisovQuantitative}
 S. A. Denisov,
 \emph{Two quantitative versions of the Nonlinear Carleson Conjecture},
@@ -649,6 +654,10 @@ Nonlinearity \textbf{16} (2003), no.~1, 219--246.
 A. Poltoratski,
 \emph{Pointwise convergence of the non-linear Fourier transform},
 preprint, \href{https://arxiv.org/abs/2103.13349v14}{arXiv:2103.13349v14}.
+\bibitem{PoltoratskiMaximal}
+A. Poltoratski,
+\emph{A maximal estimate for the non-linear Fourier transform},
+preprint (2026), \href{https://arxiv.org/abs/2608.24606}{arXiv:2608.24606}.
 \bibitem{Simon}
 B. Simon, \emph{Orthogonal Polynomials on the Unit Circle. Part 1.
 Classical Theory}, American Mathematical Society Colloquium Publications,

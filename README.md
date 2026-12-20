@@ -36,9 +36,9 @@ The source is the manuscript [The weak nonlinear Carleson conjecture holds](weak
 
 | Manuscript | Lean (`Challenge.lean`) |
 |---|---|
-| Theorem 1.1, estimate (1.2) | `lineWeakMaximalEstimate`, with `lineTransfer_wellPosed` for the definition of the evolution |
+| Theorem 1.1 | `lineWeakMaximalEstimate`, with `lineTransfer_wellPosed` for the definition of the evolution |
 | Corollary 1.2 | `lineTransfer_moduli_tendsto`, `lineTransfer_reflection_tendsto` |
-| Theorem 1.3, estimate (1.3) | `discreteMaximalEstimate` |
+| Theorem 1.3 | `discreteMaximalEstimate` |
 | Corollary 1.4 | `oscProduct_moduli_tendsto`, `oscProduct_reflection_tendsto` |
 | Corollary 1.5 | `opuc_moduli_tendsto_inv_sqrt`, `opuc_moduli_bddAbove`, `opuc_exists` (the hypotheses are not vacuous) |
 

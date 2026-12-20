@@ -42,10 +42,6 @@ The source is the manuscript [The weak nonlinear Carleson conjecture holds](weak
 | Corollary 1.4 | `oscProduct_moduli_tendsto`, `oscProduct_reflection_tendsto` |
 | Corollary 1.5 | `opuc_moduli_tendsto_inv_sqrt`, `opuc_moduli_bddAbove`, `opuc_exists` (the hypotheses are not vacuous) |
 
-`Solution.lean` proves the same ten statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.
-
-The statements use normalized Haar measure on the circle, the Euclidean operator norm of the complex transfer matrices, extended nonnegative energy, suprema in `EReal`, and outer measures, so measurability of the exceptional sets is not assumed. Conjecture 1.3 of Muscalu, Tao and Thiele is proved in the library (`WeakCarleson/LineMTT.lean`) but is not part of `Challenge.lean`.
-
 ## AI statement
 
 The results of the manuscript were obtained through interaction with AI models: Anthropic's Claude Opus and Claude Fable and OpenAI's GPT Sol and GPT Astra developed the proofs. The text of the manuscript was also written by AI. The arguments in the manuscript have not been verified by a human.

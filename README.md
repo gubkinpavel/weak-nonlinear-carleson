@@ -28,7 +28,7 @@ Then, with $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=
 m\Bigl\{x\in 𝕋:\ \sup_{s\lt t}\log|a_{[s,t)}(e(x))|\gt \lambda\Bigr\}\le\frac{C}{\lambda}\,\mathcal E,\qquad\lambda\gt 0 .
 ```
 
-The corollaries of the manuscript are also formalized (Corollaries 1.2, 1.4 and 1.5): almost everywhere convergence of the moduli $`|a_{[s,t)}|`$, $`|b_{[s,t)}|`$ and of the positive matrix modulus on the line and on the lattice, and the convergence $`|\varphi_n|\to w^{-1/2}`$ almost everywhere for the orthonormal polynomials of a probability measure $`\mu=w\,dm+\mu_s`$ on the circle with $`\int\log w\,dm\gt -\infty`$.
+The corollaries of the manuscript are also formalized (Corollaries 1.2, 1.4 and 1.5): almost everywhere convergence of the moduli $`|a_{[s,t)}|`$, $`|b_{[s,t)}|`$ and, for support bounded on the left, of the reflection coefficient $`b/a`$ on the line and on the lattice, and the convergence $`|\varphi_n|\to w^{-1/2}`$ almost everywhere for the orthonormal polynomials of a probability measure $`\mu=w\,dm+\mu_s`$ on the circle with $`\int\log w\,dm\gt -\infty`$.
 
 The source is the manuscript [The weak nonlinear Carleson conjecture holds](weak%20Carleson/weak%20Carleson.tex) (research draft, [PDF](weak%20Carleson/weak%20Carleson.pdf)). The Lean statements are in [`Challenge.lean`](Challenge.lean), and the proofs are in [`Solution.lean`](Solution.lean) and the library [`WeakCarleson/`](WeakCarleson).
 
@@ -37,9 +37,9 @@ The source is the manuscript [The weak nonlinear Carleson conjecture holds](weak
 | Manuscript | Lean (`Challenge.lean`) |
 |---|---|
 | Theorem 1.1, estimate (1.2) | `lineWeakMaximalEstimate`, with `lineTransfer_wellPosed` for the definition of the evolution |
-| Corollary 1.2 | `lineTransfer_moduli_tendsto`, `lineTransfer_abs_tendsto` |
+| Corollary 1.2 | `lineTransfer_moduli_tendsto`, `lineTransfer_reflection_tendsto` |
 | Theorem 1.3, estimate (1.3) | `discreteMaximalEstimate` |
-| Corollary 1.4 | `oscProduct_moduli_tendsto`, `oscProduct_abs_tendsto` |
+| Corollary 1.4 | `oscProduct_moduli_tendsto`, `oscProduct_reflection_tendsto` |
 | Corollary 1.5 | `opuc_moduli_tendsto_inv_sqrt`, `opuc_moduli_bddAbove`, `opuc_exists` (the hypotheses are not vacuous) |
 
 `Solution.lean` proves the same ten statements, and Comparator accepts the pair with the `con-ron`, `nanoda` and default Lean kernels. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Challenge.lean`, `Solution.lean` and the theorem list of `comparator.json` are generated from `scripts/Statements.lean.in` by `scripts/generate-statements.py`. To change a statement, edit the template and rerun the script. `formalization.yaml` records the scope, the sources and the known divergences.

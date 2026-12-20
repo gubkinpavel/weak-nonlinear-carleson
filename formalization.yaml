@@ -19,7 +19,7 @@ sources:
     relationship: "formalizes"
     note: >-
       Undated research draft, version of 20 December 2026. SHA-256
-      f2e80f3b7c8e6f9dd9c2aae468b730d8deee1937ff48fd53ea5fd2fcf16190e0.
+      7675cf44f88f75bea64e4002d1d88c92d228cedfc10d0f9741336b8a083721b1.
       The author field is blank. The abstract credits interaction with AI models
       for the results and AI writing for this version, and states that the
       arguments have not been verified by a human.
@@ -42,10 +42,11 @@ status:
     passageConst) and the summation of Section 6. Lemma 5.1 is proved through the
     phase-free stopped prefix, estimates (5.2)–(5.5), an abstract martingale
     assembly applied to the entry 01 of the prefix, and stopping. Corollary 1.4 is
-    proved in the library (WeakCarleson.Corollary14). Theorem 1.1, the weak maximal
+    proved in the library (WeakCarleson.Corollary14, with the reflection coefficient in
+    WeakCarleson.Reflection). Theorem 1.1, the weak maximal
     estimate on the real line, is proved in the library (WeakCarleson.Theorem11,
     lineMaximalEstimate) through dyadic grids and Theorem 1.3, and Corollary 1.2 is
-    proved from it (WeakCarleson.Corollary12). Corollary 1.5 is proved in the library
+    proved from it (WeakCarleson.Corollary12 and WeakCarleson.Reflection). Corollary 1.5 is proved in the library
     (WeakCarleson.Corollary15), including the hard half of Szegő's theorem
     (WeakCarleson.SzegoTheorem). These results are stated in Challenge and proved in
     Solution; Challenge, Solution and the Comparator theorem list are generated from
@@ -183,12 +184,23 @@ alignment:
       module: "WeakCarleson.Corollary14"
       status: "proved"
       note: >-
-        Stated in Challenge as WeakCarleson.oscProduct_abs_tendsto. If moreover α_k = 0 for k < N, then G_[s,n) = G_[N,n)
+        Library result, not in Challenge; it gives the second part of Corollary 1.4 through
+        corollary14_reflection. If moreover α_k = 0 for k < N, then G_[s,n) = G_[N,n)
         for all s ≤ N, and for almost every x the modulus CFC.abs (G_[s,n)(e(x))) converges in
         the L² operator norm as n → ∞, to a limit independent of s. The convergence of
         CFC.abs (G_[N,n)) holds for every fixed N without the support condition
         (tendsto_abs_oscProduct). Instead of the Loewner-order bound (e^{2δ} − 1)‖G_n‖² the
         proof uses ‖G_m*G_m − G_n*G_n‖ ≤ ‖G_n‖² · 4 sinh δ · e^δ (ModulusBound).
+    - source: "Corollary 1.4, convergence of the reflection coefficient"
+      lean: "WeakCarleson.corollary14_reflection"
+      module: "WeakCarleson.Reflection"
+      status: "proved"
+      note: >-
+        Stated in Challenge as WeakCarleson.oscProduct_reflection_tendsto. If moreover α_k = 0
+        for k < N, then for almost every x the ratio b_n/a_n of the entries 0 1 and 0 0 of
+        G_[s,n)(e(x)) converges as n → ∞, to a limit independent of s ≤ N. Proved from
+        corollary14_modulus by the identity b/a = (G*G)_01 / ((G*G)_00 + 1) for J-unitary G
+        (reflection_eq_gram), equation (6.9) of the source, and CFC.abs G * CFC.abs G = G*G.
     - source: "Theorem 1.1, inequality (1.2)"
       lean: "WeakCarleson.lineLogMaximalEstimate"
       module: "WeakCarleson.Theorem11"
@@ -264,11 +276,22 @@ alignment:
       module: "WeakCarleson.Corollary12"
       status: "proved"
       note: >-
-        Stated in Challenge as WeakCarleson.lineTransfer_abs_tendsto. If moreover F = 0 almost everywhere on (−∞, N), then
+        Library result, not in Challenge; it gives the second part of Corollary 1.2 through
+        corollary12_reflection. If moreover F = 0 almost everywhere on (−∞, N), then
         G_[s,t) = G_[N,t) for all s ≤ N ≤ t (the normalization G(−∞) = Id), and for almost
         every ξ the modulus CFC.abs (G_[s,t)(ξ)) converges in the L² operator norm as t → +∞,
         to a limit independent of s. The convergence of CFC.abs (G_[N,t)) holds for every
         fixed N without the support condition (tendsto_abs_lineTransfer).
+    - source: "Corollary 1.2, convergence of the reflection coefficient"
+      lean: "WeakCarleson.corollary12_reflection"
+      module: "WeakCarleson.Reflection"
+      status: "proved"
+      note: >-
+        Stated in Challenge as WeakCarleson.lineTransfer_reflection_tendsto. If moreover F = 0
+        almost everywhere on (−∞, N), then for almost every ξ the ratio b(t,ξ)/a(t,ξ) of the
+        entries 0 1 and 0 0 of G_[s,t)(ξ) converges as t → +∞, to a limit independent of
+        s ≤ N. Proved from corollary12_modulus through reflection_eq_gram, as for
+        Corollary 1.4.
     - source: "Corollary 1.5, boundary asymptotics of orthonormal polynomials"
       lean: "WeakCarleson.corollary15"
       module: "WeakCarleson.Corollary15"

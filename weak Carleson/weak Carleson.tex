@@ -86,7 +86,7 @@ which is the form of Conjecture~1.3 in~\cite{MTT}.
 % On the half-line, Poltoratski proves almost everywhere convergence of the reflection coefficient $b_T/a_T$, which determines the positive matrix modulus of the transfer. Applying this result on the two half-lines, with reflection on the left, gives the two-sided limits of $|a_{[s,t)}|$ and $|b_{[s,t)}|$, since the norm of the transfer across $[s,t)$ depends only on the two positive matrix moduli. 
 
 \begin{corollary}\label{real-line-nlft}
-Let $F\in L^2(\mathbb R)$. For almost every $\xi$, the moduli $|a_{[s,t)}(\xi)|$ and $|b_{[s,t)}(\xi)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of $F$ is bounded on the left, the evolution $G(t,\xi)$ normalized by $G(-\infty,\xi)=\Id$ also has a convergent positive matrix modulus $|G(t,\xi)|=(G(t,\xi)^*G(t,\xi))^{1/2}$ as $t\to+\infty$, for almost every $\xi$.
+Let $F\in L^2(\mathbb R)$. For almost every $\xi$, the moduli $|a_{[s,t)}(\xi)|$ and $|b_{[s,t)}(\xi)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of $F$ is bounded on the left, let $a(t,\xi)$ and $b(t,\xi)$ be the entries of the evolution $G(t,\xi)$ normalized by $G(-\infty,\xi)=\Id$. Then the reflection coefficient $b(t,\xi)/a(t,\xi)$ converges as $t\to+\infty$, for almost every $\xi$.
 \end{corollary}
 The weak Carleson conjecture was studied in \cite{Poltoratski}, \cite{PoltoratskiMaximal} by Poltoratski. In~\cite{PoltoratskiMaximal} a weak-type maximal estimate is proved for potentials $F\in L^2(0,\infty)$ on the half-line under the additional assumption that $F$ has bounded dyadic $L^1$ masses,
 \begin{gather*}
@@ -130,7 +130,7 @@ Suppose $\alpha_k\in\D$ and $\sum_{k\in\mathbb Z}|\alpha_k|^2<\infty$. For $s<t$
  \overline{b_{[s,t)}(z)}&\overline{a_{[s,t)}(z)}\end{pmatrix},
  \qquad z\in\T .
 \end{gather*}
-For $m$-almost every $z$, the moduli $|a_{[s,t)}(z)|$ and $|b_{[s,t)}(z)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of the sequence is bounded on the left, the positive matrix modulus of $G_n=G_{(-\infty,n)}$ converges in operator norm as $n\to+\infty$, for $m$-almost every $z$.
+For $m$-almost every $z$, the moduli $|a_{[s,t)}(z)|$ and $|b_{[s,t)}(z)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of the sequence is bounded on the left, let $a_n$ and $b_n$ be the entries of $G_n=G_{(-\infty,n)}$. Then the reflection coefficient $b_n(z)/a_n(z)$ converges as $n\to+\infty$, for $m$-almost every $z$.
 \end{corollary}
 
 \begin{corollary}\label{opuc}
@@ -572,7 +572,11 @@ Now assume the support is bounded on the left. For $G_n=G_{(-\infty,n)}$, one fi
 \end{gather}
 In particular
 $\|G_m^*G_m-G_n^*G_n\|\le(e^{2\delta}-1)\|G_n\|^2$.
-The factor $e^{2\delta}-1$ tends uniformly to zero on the right tail, and $\|G_n\|$ is bounded there. Thus $G_n^*G_n$ is Cauchy, and continuity of the positive square root gives convergence of $|G_n|$.
+The factor $e^{2\delta}-1$ tends uniformly to zero on the right tail, and $\|G_n\|$ is bounded there. Thus $G_n^*G_n$ is Cauchy. For $G=\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ with $|a|^2-|b|^2=1$ we have $(G^*G)_{11}=|a|^2+|b|^2=2|a|^2-1$ and $(G^*G)_{12}=2\bar ab$, so that
+\begin{gather}\label{reflection-gram}
+ \frac{b}{a}=\frac{(G^*G)_{12}}{(G^*G)_{11}+1}.
+\end{gather}
+The denominator is at least $2$. Hence $b_n/a_n$ converges.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{opuc}]
@@ -632,7 +636,7 @@ Apply \eqref{continuous-max} to each of the two tail potentials outside $[-S,S)$
 
 For two bounded intervals with endpoints in opposite tails, the difference of their log norms is bounded by the sum of the log norms of the transfers joining their left and right endpoints. This follows by composing transfers and using equality of the forward and inverse norms. The same Cauchy argument as on the lattice then gives convergence of the log norms as both endpoints tend to infinity in their respective directions. Formula \eqref{entry-moduli} gives convergence of the coefficient moduli.
 
-If the support is bounded on the left, the transfer from $-\infty$ to any finite $t$ is defined by \eqref{scattering-ode} with the untruncated potential. A finite right tail supremum gives uniform boundedness of $G(t,\xi)$ on that tail. Applying \eqref{modulus-comparison} to this evolution and using the vanishing right tail suprema makes the Gram matrices Cauchy. Continuity of the positive square root gives convergence of the positive matrix modulus.
+If the support is bounded on the left, the transfer from $-\infty$ to any finite $t$ is defined by \eqref{scattering-ode} with the untruncated potential. A finite right tail supremum gives uniform boundedness of $G(t,\xi)$ on that tail. Applying \eqref{modulus-comparison} to this evolution and using the vanishing right tail suprema makes the Gram matrices Cauchy. By \eqref{reflection-gram} the reflection coefficient $b(t,\xi)/a(t,\xi)$ converges.
 \end{proof}
 
 \begin{thebibliography}{Den26a}

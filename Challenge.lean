@@ -11,8 +11,8 @@ Main results of `weak Carleson/weak Carleson.tex`.
   equation (1.3), for the upper left entry `a_{[s,t)}` of the transfer.
 * Theorem 1.1 (`lineWeakMaximalEstimate`): the weak maximal estimate on the real line, with the
   well-posedness of the evolution (`lineTransfer_wellPosed`).
-* Corollary 1.2 (`lineTransfer_moduli_tendsto`, `lineTransfer_abs_tendsto`).
-* Corollary 1.4 (`oscProduct_moduli_tendsto`, `oscProduct_abs_tendsto`).
+* Corollary 1.2 (`lineTransfer_moduli_tendsto`, `lineTransfer_reflection_tendsto`).
+* Corollary 1.4 (`oscProduct_moduli_tendsto`, `oscProduct_reflection_tendsto`).
 * Corollary 1.5 (`opuc_moduli_tendsto_inv_sqrt`, with `opuc_exists` and
   `opuc_moduli_bddAbove`).
 
@@ -140,11 +140,12 @@ theorem lineTransfer_moduli_tendsto (F : ℝ → ℂ) (hF : MemLp F 2 volume) :
 
 /-- **Corollary 1.2**, second part: if `F` vanishes almost everywhere on `(−∞, N)`, then
 `G(t, ξ) = G_{[s,t)}(ξ)` for any `s ≤ N` (the normalization `G(−∞, ξ) = id`), and for almost
-every `ξ` the positive matrix modulus `|G(t, ξ)|` converges as `t → +∞`. -/
-theorem lineTransfer_abs_tendsto (F : ℝ → ℂ) (hF : MemLp F 2 volume) (N : ℝ)
+every `ξ` the reflection coefficient `b(t, ξ) / a(t, ξ)` of `G(t, ξ)` converges as `t → +∞`. -/
+theorem lineTransfer_reflection_tendsto (F : ℝ → ℂ) (hF : MemLp F 2 volume) (N : ℝ)
     (hN : ∀ᵐ v ∂volume, v < N → F v = 0) :
-    ∀ᵐ ξ ∂volume, ∃ M : Matrix (Fin 2) (Fin 2) ℂ, ∀ s ≤ N,
-      Tendsto (fun t : ℝ => CFC.abs (lineTransfer F s t ξ)) atTop (𝓝 M) := by
+    ∀ᵐ ξ ∂volume, ∃ R : ℂ, ∀ s ≤ N,
+      Tendsto (fun t : ℝ => lineTransfer F s t ξ 0 1 / lineTransfer F s t ξ 0 0) atTop
+        (𝓝 R) := by
   sorry
 
 /-! ### Corollary 1.4 -/
@@ -162,13 +163,13 @@ theorem oscProduct_moduli_tendsto (α : ℤ → ℂ) (hα : ∀ k, ‖α k‖ < 
   sorry
 
 /-- **Corollary 1.4**, second part: if moreover `α_k = 0` for `k < N`, then
-`G_n = G_{[s,n)}` for any `s ≤ N`, and for almost every `x` the positive matrix modulus of
-`G_n(e(x))` converges as `n → +∞`. -/
-theorem oscProduct_abs_tendsto (α : ℤ → ℂ) (hα : ∀ k, ‖α k‖ < 1)
+`G_n = G_{[s,n)}` for any `s ≤ N`, and for almost every `x` the reflection coefficient
+`b_n / a_n` of `G_n(e(x))` converges as `n → +∞`. -/
+theorem oscProduct_reflection_tendsto (α : ℤ → ℂ) (hα : ∀ k, ‖α k‖ < 1)
     (hs : Summable fun k => ‖α k‖ ^ 2) (N : ℤ) (hN : ∀ k < N, α k = 0) :
-    ∀ᵐ x ∂(AddCircle.haarAddCircle : Measure UnitAddCircle), ∃ M : Matrix (Fin 2) (Fin 2) ℂ,
-      ∀ s ≤ N, Tendsto (fun n : ℤ => CFC.abs (oscProduct α s n (AddCircle.toCircle x))) atTop
-        (𝓝 M) := by
+    ∀ᵐ x ∂(AddCircle.haarAddCircle : Measure UnitAddCircle), ∃ R : ℂ, ∀ s ≤ N,
+      Tendsto (fun n : ℤ => oscProduct α s n (AddCircle.toCircle x) 0 1 /
+        oscProduct α s n (AddCircle.toCircle x) 0 0) atTop (𝓝 R) := by
   sorry
 
 /-! ### Corollary 1.5

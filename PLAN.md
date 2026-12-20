@@ -176,7 +176,8 @@
 Мускалу–Тао–Тиле.
 
 - (выполнено) Следствие 1.4: `Corollary14.corollary14_entries` и
-  `Corollary14.corollary14_modulus` (блупринт `blueprint/corollary14.md`). Включено в `Challenge` и Comparator.
+  `Corollary14.corollary14_modulus` (блупринт `blueprint/corollary14.md`); вторая часть в форме
+  сходимости `b/a` — `Reflection.corollary14_reflection`. Включено в `Challenge` и Comparator.
 - (выполнено) Теорема 1.1: `Theorem11.lineMaximalEstimate` (блупринт `blueprint/theorem11.md`),
   с `lineEvolution_existsUnique` и `lineTransfer_eq_truncPot` для определения. Включено в `Challenge` и Comparator. Сопоставление с гипотезой 1.3 МТТ
   (arXiv:math/0205139v1, §1) проведено и оформлено как `LineMTT.mttConjecture13`
@@ -184,7 +185,8 @@
   (нормировка `G(0) = id`, любой `F ∈ L²`, существование `exists_isCenteredEvolution`).
   Нужна проверка сопоставления человеком.
 - (выполнено) Следствие 1.2: `Corollary12.corollary12_entries` и
-  `Corollary12.corollary12_modulus` (блупринт `blueprint/corollary12.md`). Включено в `Challenge` и Comparator.
+  `Corollary12.corollary12_modulus` (блупринт `blueprint/corollary12.md`); вторая часть в форме
+  сходимости `b/a` — `Reflection.corollary12_reflection`. Включено в `Challenge` и Comparator.
 - (выполнено) Следствие 1.5: `Corollary15.corollary15`, `corollary15_exists`,
   `corollary15_bddAbove` (блупринт `blueprint/corollary15.md`). Условие `∫ log w > −∞`
   записано как `0 < w` п.в. и интегрируемость `log w`. Отождествление предела идёт не через

@@ -6,9 +6,9 @@
     "WeakCarleson.lineTransfer_wellPosed",
     "WeakCarleson.lineWeakMaximalEstimate",
     "WeakCarleson.lineTransfer_moduli_tendsto",
-    "WeakCarleson.lineTransfer_abs_tendsto",
+    "WeakCarleson.lineTransfer_reflection_tendsto",
     "WeakCarleson.oscProduct_moduli_tendsto",
-    "WeakCarleson.oscProduct_abs_tendsto",
+    "WeakCarleson.oscProduct_reflection_tendsto",
     "WeakCarleson.opuc_moduli_tendsto_inv_sqrt",
     "WeakCarleson.opuc_moduli_bddAbove",
     "WeakCarleson.opuc_exists"

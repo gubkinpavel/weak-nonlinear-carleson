@@ -34,3 +34,10 @@
    `(min s, max t)`), затем `cosh`, `sinh`. Для (b): `‖G_mᴴG_m − G_nᴴG_n‖ ≤ ‖G_n‖² 4 sinh δ e^δ`
    (`norm_conjTranspose_mul_self_sub_one_le`), ограниченность `‖G_n‖` по субмультипликативности,
    полнота и непрерывность `CFC.sqrt`.
+
+## Коэффициент отражения
+
+Рукопись формулирует вторую часть как сходимость `b/a`. Это выводится из (b) в
+`WeakCarleson/Reflection.lean` (`corollary12_reflection`): для `J`-унитарной `G` верно
+`b/a = (G*G)₀₁ / ((G*G)₀₀ + 1)` (`reflection_eq_gram`, формула (6.9) рукописи), знаменатель
+не меньше `2`, а `CFC.abs G * CFC.abs G = G*G`.

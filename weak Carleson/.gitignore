@@ -6,3 +6,4 @@
 *.pdf
 *.synctex.gz
 !weak Carleson.pdf
+*.brf

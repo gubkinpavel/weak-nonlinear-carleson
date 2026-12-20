@@ -5,7 +5,18 @@
 \definecolor{linkblue}{RGB}{24,73,137}
 \definecolor{citegreen}{RGB}{0,104,75}
 \definecolor{urlbrown}{RGB}{128,55,33}
-\usepackage[colorlinks=true,breaklinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlbrown]{hyperref}
+\usepackage[colorlinks=true,breaklinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=urlbrown,pagebackref=true]{hyperref}
+
+% back references in the bibliography
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{%
+  \ifcase #1\relax\or (Cited on page~#2.)\else (Cited on pages~#2.)\fi}
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{ and~}
+\renewcommand*{\backreflastsep}{, and~}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -627,40 +638,23 @@ For two bounded intervals with endpoints in opposite tails, the difference of th
 If the support is bounded on the left, the transfer from $-\infty$ to any finite $t$ is defined by \eqref{scattering-ode} with the untruncated potential. A finite right tail supremum gives uniform boundedness of $G(t,\xi)$ on that tail. Applying \eqref{modulus-comparison} to this evolution and using the vanishing right tail suprema makes the Gram matrices Cauchy. Continuity of the positive square root gives convergence of the positive matrix modulus.
 \end{proof}
 
-\begin{thebibliography}{8}
-\bibitem{DenisovQuantitative}
-S. A. Denisov,
-\emph{Two quantitative versions of the Nonlinear Carleson Conjecture},
-C. R. Math. Acad. Sci. Paris \textbf{363} (2025), 1533--1541.
-\href{https://doi.org/10.5802/crmath.806}{doi:10.5802/crmath.806}.
-\bibitem{DenisovPhase}
-S. A. Denisov,
-\emph{The strong version of nonlinear Carleson conjecture fails},
-preprint (2026), \href{https://arxiv.org/abs/2605.01658}{arXiv:2605.01658}.
-\bibitem{DenisovPointwise}
-S. A. Denisov,
-\emph{Pointwise behavior of $SU(1,1)$ nonlinear Fourier transform},
-preprint (2026), \href{https://arxiv.org/abs/2605.25108}{arXiv:2605.25108}.
-\bibitem{DenisovSparse}
-S. A. Denisov,
-\emph{Convergence of sparse square-summable NLFT},
-preprint (2026), \href{https://arxiv.org/abs/2606.06661}{arXiv:2606.06661}.
-\bibitem{MTT}
-C. Muscalu, T. Tao, and C. Thiele,
-\emph{A Carleson type theorem for a Cantor group model of the scattering transform},
-Nonlinearity \textbf{16} (2003), no.~1, 219--246.
-\href{https://arxiv.org/abs/math/0205139}{arXiv:math/0205139}.
-\bibitem{Poltoratski}
-A. Poltoratski,
-\emph{Pointwise convergence of the non-linear Fourier transform},
-preprint, \href{https://arxiv.org/abs/2103.13349v14}{arXiv:2103.13349v14}.
-\bibitem{PoltoratskiMaximal}
-A. Poltoratski,
-\emph{A maximal estimate for the non-linear Fourier transform},
-preprint (2026), \href{https://arxiv.org/abs/2608.24606}{arXiv:2608.24606}.
-\bibitem{Simon}
-B. Simon, \emph{Orthogonal Polynomials on the Unit Circle. Part 1.
-Classical Theory}, American Mathematical Society Colloquium Publications,
-vol.~54, part~1, American Mathematical Society, Providence, RI, 2005.
+\begin{thebibliography}{Den26a}
+
+\bibitem[Den25]{DenisovQuantitative} S.~A. Denisov, \emph{Two quantitative versions of the Nonlinear Carleson Conjecture}, C. R. Math. Acad. Sci. Paris \textbf{363} (2025), 1533--1541. \doi{10.5802/crmath.806}.
+
+\bibitem[Den26a]{DenisovPhase} S.~A. Denisov, \emph{The strong version of nonlinear Carleson conjecture fails}, preprint (2026), \arxiv{2605.01658}.
+
+\bibitem[Den26b]{DenisovPointwise} S.~A. Denisov, \emph{Pointwise behavior of $\mathrm{SU}(1,1)$ nonlinear Fourier transform}, preprint (2026), \arxiv{2605.25108}.
+
+\bibitem[Den26c]{DenisovSparse} S.~A. Denisov, \emph{Convergence of sparse square-summable NLFT}, preprint (2026), \arxiv{2606.06661}.
+
+\bibitem[MTT03]{MTT} C.~Muscalu, T.~Tao and C.~Thiele, \emph{A Carleson type theorem for a Cantor group model of the scattering transform}, Nonlinearity \textbf{16} (2003), no.~1, 219--246. \doi{10.1088/0951-7715/16/1/314}.
+
+\bibitem[Pol21]{Poltoratski} A.~Poltoratski, \emph{Pointwise convergence of the non-linear Fourier transform}, preprint (2021), \arxiv{2103.13349v14}.
+
+\bibitem[Pol26]{PoltoratskiMaximal} A.~Poltoratski, \emph{A maximal estimate for the non-linear Fourier transform}, preprint (2026), \arxiv{2608.24606}.
+
+\bibitem[Sim05]{Simon} B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle. Part~1: Classical Theory}, American Mathematical Society Colloquium Publications, vol.~54, part~1, American Mathematical Society, Providence, RI, 2005.
+
 \end{thebibliography}
 \end{document}

@@ -18,10 +18,11 @@ sources:
     location: "weak Carleson/weak Carleson.tex"
     relationship: "formalizes"
     note: >-
-      Undated research draft, version of 19 December 2026. SHA-256
-      d78ad8ed62635dfc10e3b85a4501e84dae42bf44bff3f444a0af61e597d1d830.
+      Undated research draft, version of 20 December 2026. SHA-256
+      0af253e17f8d84956a97455aa77311de3d71d4e5d808d6494a4e9dd18789dea1.
       The author field is blank. The abstract credits interaction with AI models
-      for the results and AI writing for this version.
+      for the results and AI writing for this version, and states that the
+      arguments have not been verified by a human.
     license: "unknown"
   - title: "A Carleson type theorem for a Cantor group model of the scattering transform"
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]

@@ -8,7 +8,7 @@ public import WeakCarleson.BlockStructure
 
 Step 1 of `blueprint/corollary14.md`. On `|z| = 1` and for `s ≤ t` the transfer `T = T_{[s,t)}`
 satisfies `‖T‖ = |T₀₀| + |T₀₁|`. Together with `|T₀₀|² − |T₀₁|² = 1` this gives
-`|T₀₀| = cosh d` and `|T₀₁| = sinh d` for `d = log ‖T‖`, identity (6.5) of the source.
+`|T₀₀| = cosh d` and `|T₀₁| = sinh d` for `d = log ‖T‖`, identity (6.7) of the source.
 -/
 
 @[expose] public section

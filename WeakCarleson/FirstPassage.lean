@@ -5,12 +5,12 @@ public import WeakCarleson.LargeInduction
 /-!
 # Lemma 6.1: first passage for the averaged path
 
-Under the conditional budget (6.2), the walk `Y` of the averaged path has a geometric tail
+Under the conditional budget (6.4), the walk `Y` of the averaged path has a geometric tail
 on every starting cell:
 
 `m(Q ∩ {Y > (p + 1) A Φ(s)}) ≤ 2^{-p} m(Q)`.
 
-This is (6.3) in the form used in the summation of Section 6. The constant `A` depends only
+This is (6.5) in the form used in the summation of Section 6. The constant `A` depends only
 on the constants of Lemmas 4.1 and 5.1. For a small budget the first crossing comes from
 `smallBudget_first`. For a large budget it comes from Markov's inequality and the
 expectation bound `setLIntegral_walkMax_le_pathCost`.

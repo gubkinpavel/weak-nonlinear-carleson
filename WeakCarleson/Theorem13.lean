@@ -7,9 +7,9 @@ public import WeakCarleson.EntryModuli
 /-! # Theorem 1.3 in terms of the entry `a`
 
 The source states Theorem 1.3 for the upper left entry `a_{[s,t)}(e(x))` of the transfer:
-`m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, equation (1.3), and the same bound
-for the maximum over `t ∈ {0, …, L}` of `log |a_{[0,t)}(e(x))|` when the data are supported
-in `[0,L)`, equation (1.4). Section 6 proves the estimates (1.5) and (1.6) for the transfer
+`m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, equation (1.3). We also record the
+same bound for the maximum over `t ∈ {0, …, L}` of `log |a_{[0,t)}(e(x))|` when the data are
+supported in `[0,L)`, which is contained in (1.3). Section 6 proves the estimates (6.1) and (6.2) for the transfer
 lengths `d_x(s,t)` (`cutLengthMaximalEstimate`). Since `|a| = cosh d` on the circle
 (`log_norm_intervalTransfer_eq`) and `log cosh d ≤ min(d²/2, d)` for `d ≥ 0`, the bound
 `log |a| > λ` forces `d > r` with `r = max(√λ, λ)`, and `min(r², r) = λ`. So the entry form
@@ -75,7 +75,7 @@ theorem min_sq_max_sqrt (lam : ℝ) (hlam : 0 ≤ lam) :
     have h' : Real.sqrt lam ≤ lam := by nlinarith
     rw [max_eq_right h', min_eq_right (by nlinarith)]
 
-/-- **Estimates (1.5) and (1.6)** of the source, for the transfer lengths `d_x(s,t)`: the form
+/-- **Estimates (6.1) and (6.2)** of the source, for the transfer lengths `d_x(s,t)`: the form
 of Theorem 1.3 proved in Section 6. -/
 theorem cutLengthMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
@@ -88,7 +88,8 @@ theorem cutLengthMaximalEstimate :
               ENNReal.ofReal C * energy α / ENNReal.ofReal (min (r ^ 2) r) :=
   discreteMaximalEstimate_of_passageEstimate passageEstimate passageConst_nonneg
 
-/-- **Theorem 1.3**, equations (1.3) and (1.4), in terms of the entry `a_{[s,t)}(e(x))`. -/
+/-- **Theorem 1.3**, equation (1.3), in terms of the entry `a_{[s,t)}(e(x))`, together with the
+prefix bound for data supported in `[0,L)`, which is contained in (1.3). -/
 theorem entryMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
       ∀ α : ℤ → ℂ, (∀ k, ‖α k‖ < 1) → energy α < ⊤ →

@@ -26,11 +26,10 @@ namespace WeakCarleson
 
 /-! ### Theorem 1.3 -/
 
-/-- **Theorem 1.3**, equations (1.3) and (1.4). Let `a_{[s,t)}(z)` be the upper left entry
+/-- **Theorem 1.3**, equation (1.3). Let `a_{[s,t)}(z)` be the upper left entry
 (`0 0`) of `T_{[s,t)}(z)`. For disk coefficients with finite energy `ℰ` and `λ > 0`,
-`m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, and for data supported in `[0,L)`
-also `m{x : max_{0≤t≤L} log |a_{[0,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, with one absolute constant
-`C`. The suprema are taken in `EReal`. -/
+`m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, with an absolute constant `C`.
+The supremum is taken in `EReal`. -/
 theorem discreteMaximalEstimate :
     ∃ C : ℝ, 0 < C ∧
       ∀ α : ℤ → ℂ, (∀ k, ‖α k‖ < 1) → energy α < ⊤ →
@@ -38,14 +37,9 @@ theorem discreteMaximalEstimate :
           AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
               ⨆ p : {p : ℤ × ℤ // p.1 < p.2}, ((Real.log
                 ‖intervalTransfer α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) : EReal)} ≤
-              ENNReal.ofReal C * energy α / ENNReal.ofReal lam ∧
-          ∀ L : ℕ, (∀ k : ℤ, k < 0 ∨ (L : ℤ) ≤ k → α k = 0) →
-            AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
-                ⨆ t : Fin (L + 1), ((Real.log
-                  ‖intervalTransfer α 0 (t.val : ℤ) (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) :
-                    EReal)} ≤
               ENNReal.ofReal C * energy α / ENNReal.ofReal lam := by
-  exact entryMaximalEstimate
+  obtain ⟨C, hC, h⟩ := entryMaximalEstimate
+  exact ⟨C, hC, fun α hα hE lam hlam => (h α hα hE lam hlam).1⟩
 
 /-! ### Theorem 1.1 and Corollary 1.2 -/
 

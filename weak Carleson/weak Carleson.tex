@@ -119,10 +119,6 @@ There is an absolute constant $C$ such that, if $\En<\infty$, then
  m\left\{x:\sup_{\substack{s,t\in\mathbb Z\\s<t}}\log|a_{[s,t)}(e(x))|>\lambda\right\}
  \le C\lambda^{-1}\En,\qquad \lambda>0.
 \end{gather}
-For support in $[0,L)$, the estimate for the transfer normalized at $-\infty$ reads
-\begin{gather}\label{entry-max}
- m\left\{x:\max_{0\le t\le L}\log|a_{[0,t)}(e(x))|>\lambda\right\}\le C\lambda^{-1}\En,\qquad \lambda>0.
-\end{gather}
 \end{theorem}
 
 \begin{corollary}\label{nlft}
@@ -472,7 +468,7 @@ and, for support in $[0,L)$,
 \begin{gather}\label{max}
  m\{x:\max_{0\le t\le L}g_t(x)>r\}\le \frac{C\En}{\min\{r^2,r\}},\qquad r>0.
 \end{gather}
-They imply Theorem~\ref{main} with the same constant. Indeed $\log\cosh d\le\min\{d^2/2,d\}$ for $d\ge0$. Hence $\log\cosh d>\lambda$ forces $d>r$ with $r=\max\{\sqrt\lambda,\lambda\}$, and $\min\{r^2,r\}=\lambda$. Conversely, Theorem~\ref{main} with $\lambda=\log\cosh r$ gives \eqref{discrete-interval-max} and \eqref{max} with a larger absolute constant, since $\log\cosh r\gtrsim\min\{r^2,r\}$.
+The estimate \eqref{discrete-interval-max} implies Theorem~\ref{main} with the same constant. Indeed $\log\cosh d\le\min\{d^2/2,d\}$ for $d\ge0$. Hence $\log\cosh d>\lambda$ forces $d>r$ with $r=\max\{\sqrt\lambda,\lambda\}$, and $\min\{r^2,r\}=\lambda$. Conversely, Theorem~\ref{main} with $\lambda=\log\cosh r$ gives \eqref{discrete-interval-max}, and hence \eqref{max}, with a larger absolute constant, since $\log\cosh r\gtrsim\min\{r^2,r\}$.
 
 \subsection{First passage for the averaged path}
 Let $M_i(n,x)$ be the deterministic averages from Section~\ref{selection}, and put $\Phi(s)=\max\{\sqrt{s},s\}$. On a level-$i$ cell with $U_{n,i}\le s$, Lemma~\ref{block} and \eqref{norm} give, throughout the cell,
@@ -545,7 +541,7 @@ The term $1$ accounts for the geometric sum over earlier passes.
 
 Outside the discarded set each pass forms at most one segment on each cut path by Lemma~\ref{activity}. Steps never removed have zero score by \eqref{cap} for arbitrarily late passes, so their two averages agree. Apply \eqref{compare} on each remaining segment with its witness. Since $\Phi(s_{q+d})\le2^{-d}\Phi(s_q)$, the sum is at most $C_0\Phi(s_q)$ for an absolute $C_0$. Take $q$ least with $C_0\Phi(s_q)\le r$. By minimality and $\Phi(4s)\le4\Phi(s)$ we have $s_q\asymp\min\{r^2,r\}$, with absolute comparison constants. Now $M_J=0$ and $M_0(p,x)=g_{p-10}(x)$, which gives \eqref{max}.
 
-For finite support, the triangle inequality gives $d_x(s,t)\le g_s(x)+g_t(x)$. Hence \eqref{max} at $r/2$ bounds the maximum over both endpoints, since $\min\{(r/2)^2,r/2\}\ge\tfrac14\min\{r^2,r\}$. Translation puts any finite support in $[0,L)$ without changing the physical transfer norms. For an arbitrary sequence with finite energy, apply the resulting bound to the truncation to $[-L,L)$ and to intervals contained in it. The transfers on those intervals are unchanged, and the energy is bounded by $\En$. Let $L\to\infty$ to obtain \eqref{discrete-interval-max}. As shown at the beginning of this section, \eqref{discrete-interval-max} and \eqref{max} imply \eqref{discrete-entry-max} and \eqref{entry-max}.
+For finite support, the triangle inequality gives $d_x(s,t)\le g_s(x)+g_t(x)$. Hence \eqref{max} at $r/2$ bounds the maximum over both endpoints, since $\min\{(r/2)^2,r/2\}\ge\tfrac14\min\{r^2,r\}$. Translation puts any finite support in $[0,L)$ without changing the physical transfer norms. For an arbitrary sequence with finite energy, apply the resulting bound to the truncation to $[-L,L)$ and to intervals contained in it. The transfers on those intervals are unchanged, and the energy is bounded by $\En$. Let $L\to\infty$ to obtain \eqref{discrete-interval-max}. As shown at the beginning of this section, \eqref{discrete-interval-max} implies \eqref{discrete-entry-max}.
 \end{proof}
 
 \subsection{Almost-everywhere convergence and Szeg\H{o} asymptotics}

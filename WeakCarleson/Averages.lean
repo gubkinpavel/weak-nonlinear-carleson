@@ -4,10 +4,10 @@ public import WeakCarleson.Reduction
 public import WeakCarleson.Selection
 
 /-!
-# Window averages of the transfer lengths and inequality (6.1)
+# Window averages of the transfer lengths and inequality (6.3)
 
 This file defines the averages `M_i(n, x)` of Section 3 and proves the deviation
-inequality (6.1) pointwise, from the interface `BlockSupBound`. That interface packages
+inequality (6.3) pointwise, from the interface `BlockSupBound`. That interface packages
 identity (4.1) with the supremum bound in (4.2), and is proved in Section 4.
 -/
 
@@ -246,7 +246,7 @@ theorem avg_abs_sub_avg_le (hA : 0 < A) (hB : 0 < B) :
 
 end TwoWindows
 
-/-! ## Inequality (6.1) -/
+/-! ## Inequality (6.3) -/
 
 section Deviation
 
@@ -272,7 +272,7 @@ theorem pairAverage_logCosh_le (hK : BlockSupBound K) (hα : ∀ k, ‖α k‖ <
   rw [mul_left_comm]
   exact mul_le_mul_of_nonneg_left hle (by positivity)
 
-/-- The constant in (6.1) obtained from the block constant. -/
+/-- The constant in (6.3) obtained from the block constant. -/
 def deviationConstant (K : ℝ) : ℝ := 3 * √K + 4 * K
 
 private theorem weighted_sqrt_le {ι : Type*} (s : Finset ι) (w W : ι → ℝ)
@@ -337,7 +337,7 @@ theorem cutAverage_succ (α : ℤ → ℂ) (n : ℤ) (i : ℕ) (x : UnitAddCircl
   unfold cutAverage
   rw [pow_succ']
 
-/-- **Inequality (6.1)**, pointwise: the step of the averaged path and the mean deviations of
+/-- **Inequality (6.3)**, pointwise: the step of the averaged path and the mean deviations of
 the two windows from their averages are bounded by `C Φ(U_{n,i}(x))`. -/
 theorem cutAverage_deviation (hK : BlockSupBound K) (hK0 : 0 ≤ K) (hα : ∀ k, ‖α k‖ < 1)
     (n : ℤ) (i : ℕ) (x : UnitAddCircle) :

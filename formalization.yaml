@@ -19,7 +19,7 @@ sources:
     relationship: "formalizes"
     note: >-
       Undated research draft, version of 20 December 2026. SHA-256
-      e527db82470885349f940eb0f88e228414d84a8ce582dc06fc20802b7a56ee7c.
+      f2e80f3b7c8e6f9dd9c2aae468b730d8deee1937ff48fd53ea5fd2fcf16190e0.
       The author field is blank. The abstract credits interaction with AI models
       for the results and AI writing for this version, and states that the
       arguments have not been verified by a human.
@@ -33,7 +33,7 @@ sources:
     note: "Conjecture 1.3 states the weak maximal estimate for the normalized continuous evolution."
 status:
   scope: >-
-    Theorem 1.3 (both inequalities (1.3) and (1.4), for the entry a) is stated in Challenge and
+    Theorem 1.3 (inequality (1.3), for the entry a) is stated in Challenge and
     proved in Solution, with only the axioms propext, Classical.choice and
     Quot.sound. The proof covers Sections 2–6 of the source: transfer identities,
     interval potentials, the averaged-cuts bound, Poisson kernels and packing, the
@@ -85,20 +85,19 @@ review:
 alignment:
   namespace: "WeakCarleson"
   statements:
-    - source: "Theorem 1.3, equations (1.3) and (1.4)"
+    - source: "Theorem 1.3, equation (1.3)"
       lean: "WeakCarleson.discreteMaximalEstimate"
       module: "Solution"
       status: "proved"
       note: >-
-        Both inequalities are stated in Challenge (proof placeholder) for the upper left entry
+        Stated in Challenge (proof placeholder) for the upper left entry
         a_[s,t)(e(x)) of intervalTransfer (entry 0 0): the outer Haar measure of
-        {x | sup_{s<t} log |a_[s,t)(e(x))| > λ} (supremum in EReal) is at most C λ⁻¹ ℰ,
-        and likewise for the maximum over t ∈ {0, …, L} of log |a_[0,t)(e(x))| when α
-        vanishes outside [0,L). Proved in Solution by entryMaximalEstimate (Theorem13) from
-        the transfer-length form (1.5)–(1.6) (cutLengthMaximalEstimate, i.e.
+        {x | sup_{s<t} log |a_[s,t)(e(x))| > λ} (supremum in EReal) is at most C λ⁻¹ ℰ.
+        Proved in Solution by the first part of entryMaximalEstimate (Theorem13), from
+        the transfer-length form (6.1)–(6.2) (cutLengthMaximalEstimate, i.e.
         discreteMaximalEstimate_of_passageEstimate with passageEstimate): |a| = cosh d on the
         circle, and log cosh d > λ forces d > r = max(√λ, λ) with min(r², r) = λ.
-    - source: "Theorem 1.3, transfer-length form, estimates (1.5) and (1.6)"
+    - source: "Theorem 1.3, transfer-length form, estimates (6.1) and (6.2)"
       lean: "WeakCarleson.cutLengthMaximalEstimate"
       module: "WeakCarleson.Theorem13"
       status: "proved"
@@ -128,7 +127,7 @@ alignment:
       module: "WeakCarleson.Activity"
       status: "proved"
       note: "Monotonicity in the level is selectionStage_antitone_level."
-    - source: "Section 6, inequality (6.1)"
+    - source: "Section 6, inequality (6.3)"
       lean: "WeakCarleson.cutAverage_deviation"
       module: "WeakCarleson.Averages"
       status: "proved"
@@ -136,27 +135,27 @@ alignment:
         Conditional. Proved pointwise, with U_{n,i}(x) in place of the budget s, from the
         interface BlockSupBound K (identity (4.1) and the first bound in (4.2)).
         The interfaces are proved (blockSupBound, passageEstimate).
-    - source: "Lemma 6.1, inequality (6.3)"
+    - source: "Lemma 6.1, inequality (6.5)"
       lean: "WeakCarleson.firstPassage_tail"
       module: "WeakCarleson.FirstPassage"
       status: "proved"
       note: >-
         Stated in the geometric form m(Q ∩ {Y > (p+1) A Φ(s)}) ≤ 2^{-p} m(Q) on
-        every cell of every level a ≥ h, which implies (6.3). Conditional: proved from the
+        every cell of every level a ≥ h, which implies (6.5). Conditional: proved from the
         interfaces BlockSupBound and PassageEstimate (Lemma 5.1). The large-budget
         case uses backward induction on the starting level in place of counting
         the grouped pieces. The deviations Y are suprema over cells, in ℝ≥0∞.
         The interfaces are proved (blockSupBound, passageEstimate).
-    - source: "Section 6.2, inequality (6.4)"
+    - source: "Section 6.2, inequality (6.6)"
       lean: "WeakCarleson.cutAverage_compare"
       module: "WeakCarleson.CutComparison"
       status: "proved"
       note: >-
-        Conditional on BlockSupBound. The witness hypotheses of (6.4) (activity of the
+        Conditional on BlockSupBound. The witness hypotheses of (6.6) (activity of the
         witness path and the bound on Y_T) appear as explicit hypotheses for the steps
         a + 7 and b - 1 and for the levels a + 8 and b.
         The interfaces are proved (blockSupBound, passageEstimate).
-    - source: "Section 6.3, summation over the selection thresholds, inequality (1.6)"
+    - source: "Section 6.3, summation over the selection thresholds, inequality (6.2)"
       lean: "WeakCarleson.boundedPrefixEstimate_of_interfaces"
       module: "WeakCarleson.MainConditional"
       status: "proved"
@@ -215,7 +214,7 @@ alignment:
         proves existence and uniqueness for F ∈ L², and lineTransfer_eq_truncPot identifies
         it with the evolution of F·1_[s,t) started at 1 on any larger interval, which is the
         normalization G(−∞) = Id of the source. The route differs from Section 7 of the
-        source: dyadic grids on all of ℤ and the interval estimate (1.5) directly, with
+        source: dyadic grids on all of ℤ and the interval estimate (6.1) directly, with
         convergence of the cell products (LineEvolution, FrozenConvergence, DyadicLimit),
         continuity in the endpoints (LineTransfer), the energy bound ℰ ≤ Δ‖F‖₂² (LineEnergy)
         and the scaling ξ ↦ ξΔ/π mod 1 (CircleScaling). The source states that Theorem 1.1

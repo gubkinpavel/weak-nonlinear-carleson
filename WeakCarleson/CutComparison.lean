@@ -3,11 +3,11 @@ module
 public import WeakCarleson.SmallBudget
 
 /-!
-# Comparison of nearby cuts, inequality (6.4)
+# Comparison of nearby cuts, inequality (6.6)
 
 Two windows `R_j(p)` and `R_j(n)` with `4 |p - n| ≤ N_j` share at least `3 N_j / 4` sites.
 Averaging the triangle inequality over the shared sites compares their means through the
-mean deviations (`abs_windowAverage_sub_le`). With (6.1) this gives (6.4):
+mean deviations (`abs_windowAverage_sub_le`). With (6.3) this gives (6.6):
 
 `|M_{b+1}(p, x) - M_a(p, x)| ≤ C Φ(s) + 2 Y`,
 
@@ -110,11 +110,11 @@ theorem abs_windowAverage_sub_le (g : ℤ → ℝ) {n p : ℤ} {N : ℕ} (hN : 0
   rw [le_div_iff₀ (by positivity)]
   linarith
 
-/-! ## Inequality (6.4) -/
+/-! ## Inequality (6.6) -/
 
 variable {K : ℝ} {α : ℤ → ℂ}
 
-/-- Summing (6.1) along consecutive steps of one path. -/
+/-- Summing (6.3) along consecutive steps of one path. -/
 theorem abs_cutAverage_steps_le (hK : BlockSupBound K) (hK0 : 0 ≤ K) (hα : ∀ k, ‖α k‖ < 1)
     (p : ℤ) (x : UnitAddCircle) {s : ℝ} {a c : ℕ} (hac : a ≤ c)
     (hU : ∀ i ∈ Ico a c, dyadicCost α p i x ≤ s) :
@@ -138,10 +138,10 @@ theorem abs_cutAverage_steps_le (hK : BlockSupBound K) (hK0 : 0 ≤ K) (hα : �
     rw [hcast]
     nlinarith
 
-/-- The constant in (6.4). -/
+/-- The constant in (6.6). -/
 def compareConstant (K : ℝ) : ℝ := 20 * deviationConstant K
 
-/-- Comparison of the windows at level `j` for two nearby cuts, through (6.1). -/
+/-- Comparison of the windows at level `j` for two nearby cuts, through (6.3). -/
 theorem abs_cutAverage_sub_of_near (hK : BlockSupBound K) (hK0 : 0 ≤ K) (hα : ∀ k, ‖α k‖ < 1)
     {n p : ℤ} {j : ℕ} (hj : 0 < j) (hd : 4 * |p - n| ≤ 2 ^ j) (x : UnitAddCircle) {s : ℝ}
     (hUp : dyadicCost α p j x ≤ s) (hUn : dyadicCost α n (j - 1) x ≤ s) :
@@ -159,7 +159,7 @@ theorem abs_cutAverage_sub_of_near (hK : BlockSupBound K) (hK0 : 0 ≤ K) (hα :
   unfold cutAverage at hp hn ⊢
   linarith
 
-/-- **Inequality (6.4).** Let the steps `a, …, b` of the path of `p` have cost at most `s`.
+/-- **Inequality (6.6).** Let the steps `a, …, b` of the path of `p` have cost at most `s`.
 Let the witness path `n` be within the removal cone of `p` at level `a`, and have cost at
 most `s` at the steps `a + 7` and `b - 1`. If the witness path moves by at most `Y` from its
 first level `h` to the levels `a + 8` and `b`, then the path of `p` moves by at most

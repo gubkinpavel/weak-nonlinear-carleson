@@ -118,7 +118,7 @@ theorem intervalEstimate_of_boundedSupport (C : ℝ)
   rw [div_eq_mul_inv, div_eq_mul_inv]
   gcongr
 
-/-- The finite-support prefix estimate (1.6) with a specified constant. -/
+/-- The finite-support prefix estimate (6.2) with a specified constant. -/
 def boundedPrefixEstimate (C : ℝ) : Prop :=
   ∀ (α : ℤ → ℂ) (L : ℕ), (∀ k, ‖α k‖ < 1) → energy α < ⊤ →
     (∀ k : ℤ, k < 0 ∨ (L : ℤ) ≤ k → α k = 0) →

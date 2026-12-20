@@ -30,10 +30,10 @@
 | §5.2, ошибки сглаживания (`coarse_err`) | доказано: `CoarseError.StopHyp.sum_coarse_err_le` |
 | §5.3, сборка для элемента `01` | доказано: `PrefixStep`, `EntryAssembly.StopHyp.measureReal_entry_le` |
 | §5, остановка и лемма 5.1 | доказано: `StopCuts`, `StopMasks`, `StopEvent`, `PassageProof.passageEstimate` |
-| §6.1, (6.1) | доказано (интерфейс `BlockSupBound` закрыт `blockSupBound`): `Averages.cutAverage_deviation` |
+| §6.1, (6.3) | доказано (интерфейс `BlockSupBound` закрыт `blockSupBound`): `Averages.cutAverage_deviation` |
 | §6.1, лемма 6.1 | доказано (интерфейс `PassageEstimate` закрыт `passageEstimate`): `FirstPassage.firstPassage_tail` |
-| §6.2, (6.4) | доказано (интерфейс `BlockSupBound` закрыт `blockSupBound`): `CutComparison.cutAverage_compare` |
-| §6.3, суммирование, (1.6) и теорема 1.3 | доказано: `PathTelescope`, `Discard`, `ThresholdSum`, `MainConditional.discreteMaximalEstimate_of_passageEstimate`; форма через элемент `a` (19.12): `Theorem13.entryMaximalEstimate` |
+| §6.2, (6.6) | доказано (интерфейс `BlockSupBound` закрыт `blockSupBound`): `CutComparison.cutAverage_compare` |
+| §6.3, суммирование, (6.2) и теорема 1.3 | доказано: `PathTelescope`, `Discard`, `ThresholdSum`, `MainConditional.discreteMaximalEstimate_of_passageEstimate`; форма через элемент `a` (19.12): `Theorem13.entryMaximalEstimate` |
 | §6, сведение к ограниченному носителю | доказано: `Reduction.discreteMaximalEstimate_of_boundedPrefix` |
 | следствие 1.4 (этап 6) | доказано вне Challenge/Comparator: `EntryModuli`, `OscProduct`, `TailEstimate`, `ModulusBound`, `Corollary14` |
 | теорема 1.1 (этап 6) | доказано вне Challenge/Comparator: `IntegralGronwall`, `LineEvolution`, `EvolutionGlue`, `CellMatrix`, `DiscreteCells`, `FrozenEvolution`, `CellAverages`, `FrozenConvergence`, `DyadicLimit`, `LineTransfer`, `LineEnergy`, `CircleScaling`, `LineEntry`, `Theorem11.lineMaximalEstimate` |
@@ -104,16 +104,16 @@
 Шаги:
 
 1. Средние `M_i(n,x)`, функция `Φ(s) = max(√s, s)`, неравенство
-   `d ≲ √(log cosh d) + log cosh d`. Из (4.1) и `BlockSupBound` вывести (6.1).
+   `d ≲ √(log cosh d) + log cosh d`. Из (4.1) и `BlockSupBound` вывести (6.3).
 2. Лемма 6.1 (avtail): случай малого бюджета (`s ≤ ε`) через `PassageEstimate`
    и неравенство Маркова; случай большого бюджета (группировка шагов в куски и
    одиночные шаги); перезапуск на клетках первого пересечения дает хвост
-   `C exp(−c y / Φ(s))`, то есть (6.3).
-3. Неравенство (6.4) (compare): пересечение окон `R_j(p)` и `R_j(n_T)` не меньше `3/4`
+   `C exp(−c y / Φ(s))`, то есть (6.5).
+3. Неравенство (6.6) (compare): пересечение окон `R_j(p)` и `R_j(n_T)` не меньше `3/4`
    при `64 N_a ≤ N_j / 4`; случаи `b ≤ a + 8` и `b > a + 8`.
 4. Суммирование по порогам: отброшенное множество меры `≲ E 4^q`, не больше одного
    сегмента на проход, геометрическая сумма `Φ(s_{q+d}) ≤ 2^{−d} Φ(s_q)`, выбор `q`.
-   Получить (1.6), затем теорему 1.3 через `discreteMaximalEstimate_of_boundedPrefix`.
+   Получить (6.2), затем теорему 1.3 через `discreteMaximalEstimate_of_boundedPrefix`.
 
 Этот этап идет раньше §4–§5: он дешевле, проверяет логику самой рукописи и фиксирует
 точные формулировки, которые потребуются от лемм 4.1 и 5.1.
@@ -122,7 +122,7 @@
 
 1. Осциллирующее произведение `G_{[s,t)} = D_z^{−t} T_{[s,t)} D_z^s`. Форма
    `[[a, b], [b̄, ā]]` и `|a|² − |b|² = 1` на окружности. Норма `|a| + |b|`.
-   Тождество (4.1) `u = log cosh d`. Формулы (6.5) для модулей элементов
+   Тождество (4.1) `u = log cosh d`. Формулы (6.7) для модулей элементов
    (пригодятся для следствия 1.4).
 2. Полиномиальная структура: `a` и `z^{−1} b` — многочлены степени не выше `d − 1`.
    Сдвиг блока меняет только фазу `b`.

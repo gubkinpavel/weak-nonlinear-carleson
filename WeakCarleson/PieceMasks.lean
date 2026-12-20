@@ -36,7 +36,7 @@ theorem dyadicCost_congr (α : ℤ → ℂ) (n : ℤ) {i : ℕ} {x y : UnitAddCi
   unfold dyadicCost
   rw [hxy]
 
-/-- One step of the averaged path, using (6.1) throughout the next cell. -/
+/-- One step of the averaged path, using (6.3) throughout the next cell. -/
 theorem cellDev_step_le {K : ℝ} (hK : BlockSupBound K) (hK0 : 0 ≤ K) {α : ℤ → ℂ}
     (hα : ∀ k, ‖α k‖ < 1) (n : ℤ) (i : ℕ) (x : UnitAddCircle) :
     cellDev (cutAverage α n) i (i + 1) x ≤

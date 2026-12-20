@@ -11,9 +11,9 @@ The pointwise part of the proof of Theorem 1.3 in §6.3. Outside the discarded s
 levels `0` and `J`, where `q = k₀ + M`.
 
 The path is telescoped over the passes of first removal (`WeakCarleson.PathTelescope`). A step
-which is never removed has zero cost by the cap (3.2) at arbitrarily late passes, so by (6.1) its
+which is never removed has zero cost by the cap (3.2) at arbitrarily late passes, so by (6.3) its
 two averages agree. A segment first removed in pass `m < M` lies in a discarded enlarged witness
-cell, so it does not occur. A segment first removed in pass `M + d` is bounded by (6.4), with the
+cell, so it does not occur. A segment first removed in pass `M + d` is bounded by (6.6), with the
 witness walk below the discarding height. Since `Φ(s_{q+d}) ≤ 2^{-d} Φ(s_q)`, the sum is at most
 `C₀ Φ(s_q)`.
 -/

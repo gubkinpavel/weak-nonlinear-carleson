@@ -103,10 +103,7 @@ Denisov constructed square-summable data on the lattice and the line for which t
 \subsection{The nonlinear Fourier transform on the integer lattice}
 
 % The real-line estimate follows from a maximal bound for finite Szeg\H{o} products. 
-We write $\T=\mathbb R/\mathbb Z$ as $[0,1)$ with addition modulo $1$, and denote its normalized Lebesgue measure by $m$. The point $x\in[0,1)$ corresponds to $e(x)=\exp(2\pi\ii x)$ on the unit circle. Its distance from $0$ along the shorter arc, with the circumference normalized to $1$, is
-\begin{gather*}
- |x|_{\T}=\min\{x,1-x\},\qquad 0\le x<1.
-\end{gather*}
+We write $\T=\mathbb R/\mathbb Z$ as $[0,1)$ with addition modulo $1$, and denote its normalized Lebesgue measure by $m$. The point $x\in[0,1)$ corresponds to $e(x)=\exp(2\pi\ii x)$ on the unit circle.
 Let $\D=\{z\in\mathbb C:|z|<1\}$ be the open unit disk and let $\alpha=(\alpha_k)_{k\in\mathbb Z}$ with $\alpha_k\in\D$. For a finite interval $I$ of integers define
 \begin{gather*}
  T_I(z)=\prod_{k\in I}^{\leftarrow}\rho_k^{-1}
@@ -218,7 +215,11 @@ Let $X_0$ be uniform and let $X_{i+1}-X_i$ be independent increments, also indep
 \begin{gather*}
  P_{r_i/r_{i+1}}(x),\qquad P_r(x)=\frac{1-r^2}{|1-r e(x)|^2}.
 \end{gather*}
-Write $Z_i=r_i e(X_i)$. A decision at time $i$ may use $X_0,\ldots,X_i$. For $j>i$ the conditional densities in both directions are given by
+Write $Z_i=r_i e(X_i)$. A decision at time $i$ may use $X_0,\ldots,X_i$. The distance of $x\in\T$ from $0$ along the shorter arc, with the circumference normalized to $1$, is
+\begin{gather*}
+ |x|_{\T}=\min\{x,1-x\},\qquad 0\le x<1.
+\end{gather*}
+For $j>i$ the conditional densities in both directions are given by
 \begin{gather}\label{density}
  P_{r_i/r_j}(x-y)\asymp \frac{N_i}{1+N_i^2|x-y|_{\T}^2}.
 \end{gather}

@@ -5,3 +5,4 @@
 *.out
 *.pdf
 *.synctex.gz
+!weak Carleson.pdf

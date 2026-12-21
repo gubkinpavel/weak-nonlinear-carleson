@@ -7,7 +7,8 @@ project:
     Fourier transform on the integer lattice (Theorem 1.3 of the source) and on the
     real line (Theorem 1.1), with Corollaries 1.2, 1.4 and 1.5. All of them are
     stated in Challenge and proved in Solution; Comparator accepts the pair.
-  authors: ["Pavel Gubkin (maintainer)", "OpenAI Codex (AI formalization agent)", "Claude Code (AI formalization agent)"]
+  authors: ["Pavel Gubkin", "Sergey Denisov"]
+  responsible_maintainers: ["Pavel Gubkin", "Sergey Denisov"]
   license: "Apache-2.0"
 classification:
   arxiv: ["math.CA"]
@@ -81,7 +82,7 @@ review:
     accepts Solution against Challenge with the con-ron, nanoda and default Lean kernels.
     No human mathematical review of the formal statements is documented yet; the checklist
     for it is blueprint/review-checklist.md. The
-    repository licence is Apache-2.0 (root LICENSE); the maintainer is Pavel Gubkin. The
+    repository licence is Apache-2.0 (root LICENSE); the maintainers are Pavel Gubkin and Sergey Denisov. The
     manuscript source file keeps its own (unknown) licence.
 alignment:
   namespace: "WeakCarleson"

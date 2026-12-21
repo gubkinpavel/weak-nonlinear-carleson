@@ -111,11 +111,12 @@ theorem norm_oscProduct_eq (α : ℤ → ℂ) {s t : ℤ} (hst : s ≤ t) {z : �
   have hz0 : z ≠ 0 := by intro h; simp [h] at hz
   refine le_antisymm (norm_oscProduct_le α hst hz) ?_
   have hT : intervalTransfer α s t z =
-      diagOne (z ^ t) * oscProduct α s t z * diagOne (z ^ (-s)) := by
+      diagOne (z ^ (t - 1)) * oscProduct α s t z * diagOne (z ^ (1 - s)) := by
     rw [oscProduct_eq α hst hz0]
     simp only [mul_assoc]
-    rw [diagOne_zpow_mul hz0, add_neg_cancel, zpow_zero, diagOne_one, mul_one,
-      ← mul_assoc, diagOne_zpow_mul hz0, add_neg_cancel, zpow_zero, diagOne_one, one_mul]
+    rw [diagOne_zpow_mul hz0, show s - 1 + (1 - s) = 0 by ring, zpow_zero, diagOne_one, mul_one,
+      ← mul_assoc, diagOne_zpow_mul hz0, show t - 1 + (1 - t) = 0 by ring, zpow_zero,
+      diagOne_one, one_mul]
   rw [hT]
   exact norm_diagOne_mul_mul_le (norm_zpow_of_norm_eq_one hz _) (norm_zpow_of_norm_eq_one hz _) _
 

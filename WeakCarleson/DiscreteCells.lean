@@ -4,8 +4,8 @@ public import WeakCarleson.CellMatrix
 
 /-! # From cell integrals to disk coefficients
 
-Step 3 of `blueprint/theorem11.md`. A cell with integral `c` and frozen phase `z^{k+1}` has
-the cell matrix `exp X(c z^{k+1})`. It equals the oscillating factor of Corollary 1.4 with the
+Step 3 of `blueprint/theorem11.md`. A cell with integral `c` and frozen phase `z^k` has
+the cell matrix `exp X(c z^k)`. It equals the oscillating factor of equation (1.3) with the
 disk coefficient `α = −(c/|c|) tanh |c|`, whose energy is `2 log cosh |c| ≤ |c|²`.
 -/
 
@@ -60,24 +60,23 @@ theorem cellMatrix_apply (w : ℂ) (τ : ℝ) :
 /-- **The cell matrix is the oscillating factor.** -/
 theorem cellMatrix_eq_oscFactor {α : ℤ → ℂ} {c z : ℂ} (hz : ‖z‖ = 1) {Δ : ℝ} (hΔ : 0 < Δ)
     {k : ℤ} (hα : α k = discAlpha c) :
-    cellMatrix ((c / (Δ : ℂ)) * z ^ (k + 1)) Δ = oscFactor α k z := by
+    cellMatrix ((c / (Δ : ℂ)) * z ^ k) Δ = oscFactor α k z := by
   have hz0 : z ≠ 0 := by intro h; simp [h] at hz
-  have hzk : ‖z ^ (k + 1)‖ = 1 := norm_zpow_of_norm_eq_one hz _
-  have hconj : conj (z ^ (k + 1)) = z ^ (-k - 1) := by
-    rw [map_zpow₀, ← Complex.inv_eq_conj hz, inv_zpow',
-      show -(k + 1) = -k - 1 by ring]
+  have hzk : ‖z ^ k‖ = 1 := norm_zpow_of_norm_eq_one hz _
+  have hconj : conj (z ^ k) = z ^ (-k) := by
+    rw [map_zpow₀, ← Complex.inv_eq_conj hz, inv_zpow']
   by_cases hc : c = 0
   · have h0 : α k = 0 := by rw [hα]; simp [discAlpha, hc]
     rw [cellMatrix_apply]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [oscFactor, h0, rho, hc, sinhDiv]
   have ha : 0 < ‖c‖ := norm_pos_iff.2 hc
-  have hw : ‖(c / (Δ : ℂ)) * z ^ (k + 1)‖ = ‖c‖ / Δ := by
+  have hw : ‖(c / (Δ : ℂ)) * z ^ k‖ = ‖c‖ / Δ := by
     rw [norm_mul, hzk, mul_one, norm_div, Complex.norm_real, Real.norm_of_nonneg hΔ.le]
-  have hwΔ : ‖(c / (Δ : ℂ)) * z ^ (k + 1)‖ * Δ = ‖c‖ := by
+  have hwΔ : ‖(c / (Δ : ℂ)) * z ^ k‖ * Δ = ‖c‖ := by
     rw [hw]; field_simp
-  have hs : sinhDiv ‖(c / (Δ : ℂ)) * z ^ (k + 1)‖ Δ = Real.sinh ‖c‖ * Δ / ‖c‖ := by
-    have hne : ‖(c / (Δ : ℂ)) * z ^ (k + 1)‖ ≠ 0 := by rw [hw]; positivity
+  have hs : sinhDiv ‖(c / (Δ : ℂ)) * z ^ k‖ Δ = Real.sinh ‖c‖ * Δ / ‖c‖ := by
+    have hne : ‖(c / (Δ : ℂ)) * z ^ k‖ ≠ 0 := by rw [hw]; positivity
     simp only [sinhDiv, hne, ↓reduceIte]
     rw [hwΔ, hw]
     field_simp

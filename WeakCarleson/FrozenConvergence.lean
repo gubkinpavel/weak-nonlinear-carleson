@@ -5,7 +5,7 @@ public import WeakCarleson.CellAverages
 /-! # The frozen generators converge in `L¹`
 
 Step 4 of `blueprint/theorem11.md`. With `z = e^{2iξΔ}` the frozen generator on the cell `k`
-is `X((c_k/Δ) e^{2iξ(k+1)Δ})`, while the scattering generator is `X(f(v) e^{2iξv})`. Their
+is `X((c_k/Δ) e^{2iξkΔ})`, while the scattering generator is `X(f(v) e^{2iξv})`. Their
 difference is at most `|avg f − f| + 2|ξ|Δ |f|`, which tends to zero in `L¹(p,q)`.
 -/
 
@@ -64,7 +64,7 @@ theorem intervalIntegrable_lineGen {f : ℝ → ℂ} {p q : ℝ} (hf : IntervalI
     exact norm_lineGen_le f ξ v
 
 theorem frozenGen_eq (f : ℝ → ℂ) (Δ : ℝ) (z : ℂ) (v : ℝ) :
-    frozenGen f Δ z v = potMatrix (cellAvg f Δ v * z ^ (⌊v / Δ⌋ + 1)) := rfl
+    frozenGen f Δ z v = potMatrix (cellAvg f Δ v * z ^ ⌊v / Δ⌋) := rfl
 
 /-- The pointwise comparison of the frozen and the scattering generator. -/
 theorem norm_frozenGen_sub_lineGen_le (f : ℝ → ℂ) {Δ : ℝ} (hΔ : 0 < Δ) (ξ v : ℝ) :
@@ -73,7 +73,7 @@ theorem norm_frozenGen_sub_lineGen_le (f : ℝ → ℂ) {Δ : ℝ} (hΔ : 0 < Δ
   rw [frozenGen_eq, lineGen, potMatrix_sub]
   refine (norm_potMatrix_le _).trans ?_
   set k := ⌊v / Δ⌋
-  set Z := gridPhase ξ Δ ^ (k + 1)
+  set Z := gridPhase ξ Δ ^ k
   set Ev := Complex.exp (2 * Complex.I * ξ * v)
   have hZ : ‖Z‖ = 1 := norm_zpow_of_norm_eq_one (norm_gridPhase ξ Δ) _
   have hid : cellAvg f Δ v * Z - f v * Ev = (cellAvg f Δ v - f v) * Z + f v * (Z - Ev) := by ring
@@ -85,10 +85,10 @@ theorem norm_frozenGen_sub_lineGen_le (f : ℝ → ℂ) {Δ : ℝ} (hΔ : 0 < Δ
     simp only [Z, Ev]
     rw [gridPhase_zpow, exp_two_I_mul, exp_two_I_mul]
     refine (norm_exp_sub_exp_le _ _).trans ?_
-    have hpos : 0 ≤ ((k : ℝ) + 1) * Δ - v := by linarith
-    have hle : ((k : ℝ) + 1) * Δ - v ≤ Δ := by nlinarith
-    rw [show 2 * ξ * (((k + 1 : ℤ) : ℝ) * Δ) - 2 * ξ * v = 2 * ξ * ((((k : ℝ) + 1) * Δ) - v) by
-      push_cast; ring, abs_mul, abs_mul, abs_two, abs_of_nonneg hpos]
+    have hneg : (k : ℝ) * Δ - v ≤ 0 := by linarith
+    have hle : v - (k : ℝ) * Δ ≤ Δ := by nlinarith
+    rw [show 2 * ξ * ((k : ℝ) * Δ) - 2 * ξ * v = 2 * ξ * ((k : ℝ) * Δ - v) by ring,
+      abs_mul, abs_mul, abs_two, abs_of_nonpos hneg, neg_sub]
     exact mul_le_mul_of_nonneg_left hle (by positivity)
   rw [hid]
   refine (norm_add_le _ _).trans ?_

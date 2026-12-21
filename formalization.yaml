@@ -179,7 +179,7 @@ alignment:
         controlled without Borel–Cantelli: the set where every tail outside [−a,a) carries a
         transfer length above r lies in the superlevel sets of Theorem 1.3 for all tails, whose
         measures tend to zero (TailEstimate.ae_tail_small). The entry moduli are cosh d and
-        sinh d with d = log‖T‖ (EntryModuli), and G_[s,t) = D(−t) T_[s,t) D(s) with
+        sinh d with d = log‖T‖ (EntryModuli), and G_[s,t) = D(1−t) T_[s,t) D(s−1) with
         D(m) = diag(1, z^m) (OscProduct).
     - source: "Corollary 1.4, convergence of the matrix modulus"
       lean: "WeakCarleson.corollary14_modulus"

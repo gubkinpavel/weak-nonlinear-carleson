@@ -5,9 +5,9 @@ public import WeakCarleson.EntryModuli
 /-! # The oscillating product
 
 Step 2 of `blueprint/corollary14.md`. The oscillating factor
-`ρ_k⁻¹ [[1, −α_k z^{k+1}], [−ᾱ_k z^{−k−1}, 1]]` of Corollary 1.4 equals
-`D(−k−1) · P_k · D(k)` with the physical factor `P_k` and `D(m) = diag(1, z^m)`. Hence
-`G_{[s,t)} = D(−t) T_{[s,t)} D(s)`: on the circle `|G₀₀| = |T₀₀|`, `|G₀₁| = |T₀₁|` and
+`ρ_k⁻¹ [[1, −α_k z^k], [−ᾱ_k z^{−k}, 1]]` of equation (1.3) equals
+`D(−k) · P_k · D(k−1)` with the physical factor `P_k` and `D(m) = diag(1, z^m)`. Hence
+`G_{[s,t)} = D(1−t) T_{[s,t)} D(s−1)`: on the circle `|G₀₀| = |T₀₀|`, `|G₀₁| = |T₀₁|` and
 `‖G‖ = ‖T‖`.
 -/
 
@@ -19,9 +19,9 @@ open scoped Matrix ComplexConjugate Matrix.Norms.L2Operator
 
 namespace WeakCarleson
 
-/-- The oscillating factor `ρ_k⁻¹ [[1, −α_k z^{k+1}], [−ᾱ_k z^{−k−1}, 1]]`. -/
+/-- The oscillating factor `ρ_k⁻¹ [[1, −α_k z^k], [−ᾱ_k z^{−k}, 1]]`. -/
 def oscFactor (α : ℤ → ℂ) (k : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  ((rho (α k) : ℂ)⁻¹) • !![1, -α k * z ^ (k + 1); -(starRingEnd ℂ (α k)) * z ^ (-k - 1), 1]
+  ((rho (α k) : ℂ)⁻¹) • !![1, -α k * z ^ k; -(starRingEnd ℂ (α k)) * z ^ (-k), 1]
 
 /-- The oscillating product `G_{[s,t)}` over `[s,t)`, larger indices on the left. -/
 def oscProduct (α : ℤ → ℂ) (s t : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -45,29 +45,31 @@ theorem diagOne_zpow_mul {z : ℂ} (hz : z ≠ 0) (m m' : ℤ) :
   rw [diagOne_mul, zpow_add₀ hz]
 
 theorem oscFactor_eq (α : ℤ → ℂ) (k : ℤ) {z : ℂ} (hz : z ≠ 0) :
-    oscFactor α k z = diagOne (z ^ (-k - 1)) * transferFactor (α k) z * diagOne (z ^ k) := by
+    oscFactor α k z = diagOne (z ^ (-k)) * transferFactor (α k) z * diagOne (z ^ (k - 1)) := by
   have hk : z ^ k ≠ 0 := zpow_ne_zero k hz
   unfold oscFactor transferFactor diagOne
-  rw [show (-k - 1 : ℤ) = -(k + 1) by ring, zpow_neg, zpow_add_one₀ hz]
+  rw [zpow_neg, zpow_sub_one₀ hz]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
 
-/-- `G_{[s,t)} = D(−t) T_{[s,t)} D(s)`. -/
+/-- `G_{[s,t)} = D(1−t) T_{[s,t)} D(s−1)`. -/
 theorem oscProduct_eq (α : ℤ → ℂ) {s t : ℤ} (hst : s ≤ t) {z : ℂ} (hz : z ≠ 0) :
-    oscProduct α s t z = diagOne (z ^ (-t)) * intervalTransfer α s t z * diagOne (z ^ s) := by
+    oscProduct α s t z =
+      diagOne (z ^ (1 - t)) * intervalTransfer α s t z * diagOne (z ^ (s - 1)) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, t = s + n := ⟨(t - s).toNat, by omega⟩
   clear hst
   induction n with
   | zero =>
     simp only [Nat.cast_zero, add_zero, oscProduct_self, intervalTransfer_self, mul_one,
-      diagOne_zpow_mul hz, neg_add_cancel, zpow_zero, diagOne_one]
+      diagOne_zpow_mul hz]
+    rw [show 1 - s + (s - 1) = 0 by ring, zpow_zero, diagOne_one]
   | succ n ih =>
     push_cast
     rw [← add_assoc, oscProduct_succ α (by omega), intervalTransfer_succ α (by omega), ih,
       oscFactor_eq α _ hz]
     simp only [mul_assoc]
-    rw [← mul_assoc (diagOne (z ^ (s + n))), diagOne_zpow_mul hz, add_neg_cancel, zpow_zero,
-      diagOne_one, one_mul]
+    rw [← mul_assoc (diagOne (z ^ (s + n - 1))), diagOne_zpow_mul hz,
+      show s + n - 1 + (1 - (s + n)) = 0 by ring, zpow_zero, diagOne_one, one_mul]
     congr 2
     ring_nf
 
@@ -77,7 +79,7 @@ theorem oscProduct_zero_zero (α : ℤ → ℂ) {s t : ℤ} (hst : s ≤ t) {z :
   simp [diagOne, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
 theorem oscProduct_zero_one (α : ℤ → ℂ) {s t : ℤ} (hst : s ≤ t) {z : ℂ} (hz : z ≠ 0) :
-    oscProduct α s t z 0 1 = intervalTransfer α s t z 0 1 * z ^ s := by
+    oscProduct α s t z 0 1 = intervalTransfer α s t z 0 1 * z ^ (s - 1) := by
   rw [oscProduct_eq α hst hz]
   simp [diagOne, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 

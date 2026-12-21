@@ -19,7 +19,7 @@ With $`\lambda^2`$ in place of $`\lambda`$ this is [Conjecture 1.3 of Muscalu, T
 The formalization also covers the analogue on the integer lattice. For $`\alpha_k\in 𝔻`$, $`k\in ℤ`$, with energy $`\mathcal E=-\sum_k\log(1-|\alpha_k|^2)\lt \infty`$, let $`a_{[s,t)}(z)`$ be the upper left entry of the product, with larger indices on the left,
 
 ```math
-G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\,(1-|\alpha_k|^2)^{-1/2}\begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix},\qquad |z|=1 .
+G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\,(1-|\alpha_k|^2)^{-1/2}\begin{pmatrix}1&-\alpha_k z^{k}\\-\bar\alpha_k z^{-k}&1\end{pmatrix},\qquad |z|=1 .
 ```
 
 Then, with $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=e^{2\pi i x}`$,

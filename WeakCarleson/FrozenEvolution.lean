@@ -5,8 +5,8 @@ public import WeakCarleson.DiscreteCells
 /-! # Frozen evolutions on a grid
 
 Step 3 of `blueprint/theorem11.md`. On the grid `ΔZ`, replace the potential on the cell
-`[kΔ,(k+1)Δ)` by its average `c_k/Δ` and freeze the phase at `z^{k+1}`. The resulting
-piecewise-constant evolution from `jΔ` is a product of cell matrices; at the grid point
+`[kΔ,(k+1)Δ)` by its average `c_k/Δ` and freeze the phase at its left endpoint, `z^k`. The
+resulting piecewise-constant evolution from `jΔ` is a product of cell matrices; at the grid point
 `(j+m)Δ` it equals the oscillating product of the disk coefficients `discAlpha c_k`.
 -/
 
@@ -22,9 +22,9 @@ namespace WeakCarleson
 /-- The integral of `f` over the cell `[kΔ,(k+1)Δ]`. -/
 def cellInt (f : ℝ → ℂ) (Δ : ℝ) (k : ℤ) : ℂ := ∫ v in (k : ℝ) * Δ..((k : ℝ) + 1) * Δ, f v
 
-/-- The frozen generator: on the cell `k` it is `X((c_k/Δ) z^{k+1})`. -/
+/-- The frozen generator: on the cell `k` it is `X((c_k/Δ) z^k)`. -/
 def frozenGen (f : ℝ → ℂ) (Δ : ℝ) (z : ℂ) (v : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  potMatrix ((cellInt f Δ ⌊v / Δ⌋ / (Δ : ℂ)) * z ^ (⌊v / Δ⌋ + 1))
+  potMatrix ((cellInt f Δ ⌊v / Δ⌋ / (Δ : ℂ)) * z ^ ⌊v / Δ⌋)
 
 /-- The disk coefficients of the cells. -/
 def cellAlpha (f : ℝ → ℂ) (Δ : ℝ) (k : ℤ) : ℂ := discAlpha (cellInt f Δ k)
@@ -75,7 +75,7 @@ theorem exists_frozenEvolution (f : ℝ → ℂ) {Δ : ℝ} (hΔ : 0 < Δ) {z : 
   | succ m ih =>
     obtain ⟨H, hH, hint, hval, hbound⟩ := ih
     set k : ℤ := j + m with hk
-    set w : ℂ := (cellInt f Δ k / (Δ : ℂ)) * z ^ (k + 1) with hw
+    set w : ℂ := (cellInt f Δ k / (Δ : ℂ)) * z ^ k with hw
     have hk1 : ((j + (m + 1 : ℕ) : ℤ) : ℝ) = (k : ℝ) + 1 := by push_cast [hk]; ring
     have hkle : (k : ℝ) * Δ ≤ ((k : ℝ) + 1) * Δ := by nlinarith
     have hjk : (j : ℝ) * Δ ≤ (k : ℝ) * Δ := by
@@ -94,7 +94,7 @@ theorem exists_frozenEvolution (f : ℝ → ℂ) {Δ : ℝ} (hΔ : 0 < Δ) {z : 
         filter_upwards [ae_restrict_mem measurableSet_Ioc,
           (countable_singleton (((k : ℝ) + 1) * Δ)).ae_notMem _] with v hv hv'
         exact hgen v ⟨hv.1.le, lt_of_le_of_ne hv.2 hv'⟩)
-    have hzk : ‖z ^ (k + 1)‖ = 1 := norm_zpow_of_norm_eq_one hz _
+    have hzk : ‖z ^ k‖ = 1 := norm_zpow_of_norm_eq_one hz _
     have hwΔ : ‖w‖ * Δ = ‖cellInt f Δ k‖ := by
       rw [hw, norm_mul, hzk, mul_one, norm_div, Complex.norm_real, Real.norm_of_nonneg hΔ.le]
       field_simp

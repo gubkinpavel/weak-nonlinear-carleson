@@ -75,8 +75,8 @@ theorem oscProduct_mem_suSet {α : ℤ → ℂ} (hα : ∀ k, ‖α k‖ < 1) {s
     (hz : ‖z‖ = 1) : oscProduct α s t z ∈ suSet := by
   have hz0 : z ≠ 0 := by intro h; rw [h, norm_zero] at hz; exact zero_ne_one hz
   obtain ⟨hT₁, hT₂⟩ := intervalTransfer_signMatrix hα s t hz
-  obtain ⟨hD₁, hD₂⟩ := signMatrix_diagOne (norm_zpow_of_norm_eq_one hz (-t))
-  obtain ⟨hE₁, hE₂⟩ := signMatrix_diagOne (norm_zpow_of_norm_eq_one hz s)
+  obtain ⟨hD₁, hD₂⟩ := signMatrix_diagOne (norm_zpow_of_norm_eq_one hz (1 - t))
+  obtain ⟨hE₁, hE₂⟩ := signMatrix_diagOne (norm_zpow_of_norm_eq_one hz (s - 1))
   obtain ⟨h₁, h₂⟩ := signMatrix_mul hD₁ hD₂ hT₁ hT₂
   obtain ⟨k₁, k₂⟩ := signMatrix_mul h₁ h₂ hE₁ hE₂
   refine ⟨?_, ?_, ?_⟩

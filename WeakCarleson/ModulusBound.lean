@@ -102,8 +102,8 @@ theorem oscProduct_append (α : ℤ → ℂ) {s t u : ℤ} (hst : s ≤ t) (htu 
   rw [oscProduct_eq α (hst.trans htu) hz, oscProduct_eq α htu hz, oscProduct_eq α hst hz,
     intervalTransfer_append α hst htu]
   simp only [mul_assoc]
-  rw [← mul_assoc (diagOne (z ^ t)), diagOne_zpow_mul hz, add_neg_cancel, zpow_zero,
-    diagOne_one, one_mul]
+  rw [← mul_assoc (diagOne (z ^ (t - 1))), diagOne_zpow_mul hz,
+    show t - 1 + (1 - t) = 0 by ring, zpow_zero, diagOne_one, one_mul]
 
 /-- Factors with vanishing coefficient are the identity, so the product does not see them. -/
 theorem oscProduct_eq_of_left_zero {N : ℤ} (hN : ∀ k < N, α k = 0) {s n : ℤ} (hs : s ≤ N)
@@ -124,15 +124,15 @@ theorem oscProduct_eq_of_left_zero {N : ℤ} (hN : ∀ k < N, α k = 0) {s n : �
 theorem star_oscProduct_mul_self_sub_one (α : ℤ → ℂ) {s t : ℤ} (hst : s ≤ t) {z : ℂ}
     (hz : ‖z‖ = 1) :
     star (oscProduct α s t z) * oscProduct α s t z - 1 =
-      star (diagOne (z ^ s)) * ((intervalTransfer α s t z)ᴴ * intervalTransfer α s t z - 1) *
-        diagOne (z ^ s) := by
+      star (diagOne (z ^ (s - 1))) *
+        ((intervalTransfer α s t z)ᴴ * intervalTransfer α s t z - 1) * diagOne (z ^ (s - 1)) := by
   have hz0 : z ≠ 0 := by intro h; simp [h] at hz
-  have hu := star_diagOne_mul_self (norm_zpow_of_norm_eq_one hz (-t))
-  have hs := star_diagOne_mul_self (norm_zpow_of_norm_eq_one hz s)
+  have hu := star_diagOne_mul_self (norm_zpow_of_norm_eq_one hz (1 - t))
+  have hs := star_diagOne_mul_self (norm_zpow_of_norm_eq_one hz (s - 1))
   rw [oscProduct_eq α hst hz0]
   simp only [star_mul, mul_sub, sub_mul, mul_one, mul_assoc, Matrix.star_eq_conjTranspose]
   rw [Matrix.star_eq_conjTranspose] at hu hs
-  rw [← mul_assoc (diagOne (z ^ (-t)))ᴴ, hu, one_mul, hs]
+  rw [← mul_assoc (diagOne (z ^ (1 - t)))ᴴ, hu, one_mul, hs]
 
 /-- `‖G*G − 1‖ ≤ 4 |T₀₁| ‖T‖` for the oscillating product `G = G_{[s,t)}` on the circle. -/
 theorem norm_star_oscProduct_mul_self_sub_one_le (hα : ∀ k, ‖α k‖ < 1) {s t : ℤ}
@@ -140,11 +140,11 @@ theorem norm_star_oscProduct_mul_self_sub_one_le (hα : ∀ k, ‖α k‖ < 1) {
     ‖star (oscProduct α s t z) * oscProduct α s t z - 1‖ ≤
       4 * ‖intervalTransfer α s t z 0 1‖ * ‖intervalTransfer α s t z‖ := by
   obtain ⟨h₁, h₂⟩ := intervalTransfer_signMatrix hα s t hz
-  have hD := norm_zpow_of_norm_eq_one hz s
+  have hD := norm_zpow_of_norm_eq_one hz (s - 1)
   rw [star_oscProduct_mul_self_sub_one α hst hz, norm_intervalTransfer_eq hα hst hz]
   set X := (intervalTransfer α s t z)ᴴ * intervalTransfer α s t z - 1
-  calc ‖star (diagOne (z ^ s)) * X * diagOne (z ^ s)‖
-      ≤ ‖star (diagOne (z ^ s))‖ * ‖X‖ * ‖diagOne (z ^ s)‖ :=
+  calc ‖star (diagOne (z ^ (s - 1))) * X * diagOne (z ^ (s - 1))‖
+      ≤ ‖star (diagOne (z ^ (s - 1)))‖ * ‖X‖ * ‖diagOne (z ^ (s - 1))‖ :=
         (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (norm_mul_le _ _) (norm_nonneg _))
     _ ≤ 1 * ‖X‖ * 1 := by
         gcongr

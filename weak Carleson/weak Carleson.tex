@@ -107,7 +107,7 @@ We write $\T=\mathbb R/\mathbb Z$ as $[0,1)$ with addition modulo $1$, and denot
 Let $\D=\{z\in\mathbb C:|z|<1\}$ be the open unit disk and let $\alpha=(\alpha_k)_{k\in\mathbb Z}$ with $\alpha_k\in\D$. Put $\rho_k=(1-|\alpha_k|^2)^{1/2}$ and, for an interval $I$ of integers, $\En_I=-2\sum_{k\in I}\log\rho_k$. Write $\En=\En_{\mathbb Z}$ for the sum of the energies over all sites. For integers $s\le t$ and $|z|=1$ define the oscillating product for the sequence truncated to $[s,t)$, normalized to be the identity at $-\infty$, and its entries by
 \begin{gather}\label{oscillating-product}
  G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}
- \begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix}
+ \begin{pmatrix}1&-\alpha_k z^{k}\\-\bar\alpha_k z^{-k}&1\end{pmatrix}
  =\begin{pmatrix}a_{[s,t)}(z)&b_{[s,t)}(z)\\
  \overline{b_{[s,t)}(z)}&\overline{a_{[s,t)}(z)}\end{pmatrix},
 \end{gather}
@@ -153,7 +153,7 @@ For a finite interval $I$ of integers define the transfer
  \begin{pmatrix}1&-\alpha_k z\\-\bar\alpha_k&z\end{pmatrix},
  \qquad T_\emptyset=\Id,
 \end{gather*}
-with larger indices on the left. Its entries are polynomials in $z$. With $D_z=\diag(1,z)$, the oscillating product \eqref{oscillating-product} satisfies $G_{[s,t)}=D_z^{-t}T_{[s,t)}D_z^s$ on the circle. Hence $(T_{[s,t)})_{11}=a_{[s,t)}$ there, and $T_{[s,t)}$ and $G_{[s,t)}$ have the same norm.
+with larger indices on the left. Its entries are polynomials in $z$. With $D_z=\diag(1,z)$, the oscillating product \eqref{oscillating-product} satisfies $G_{[s,t)}=D_z^{1-t}T_{[s,t)}D_z^{s-1}$ on the circle. Hence $(T_{[s,t)})_{11}=a_{[s,t)}$ there, and $T_{[s,t)}$ and $G_{[s,t)}$ have the same norm.
 
 Let $H(v)=|v_1|^2-|v_2|^2$ and set
 \begin{gather*}
@@ -311,11 +311,11 @@ Monotonicity follows from the nesting of the active sets. If an earlier pass had
 
 \section{Local estimates for the transfer matrices}\label{local}
 
-Write $\theta=2\pi x$ and $z=e^{\ii\theta}$. Primes on boundary functions denote differentiation in $\theta$. Recall from Section~\ref{energy} that the oscillating product \eqref{oscillating-product} satisfies $G_{[s,t)}=D_z^{-t}T_{[s,t)}D_z^s$. It has the form $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ with $|a|^2-|b|^2=1$. Thus its operator norm is $|a|+|b|$ and
+Write $\theta=2\pi x$ and $z=e^{\ii\theta}$. Primes on boundary functions denote differentiation in $\theta$. Recall from Section~\ref{energy} that the oscillating product \eqref{oscillating-product} satisfies $G_{[s,t)}=D_z^{1-t}T_{[s,t)}D_z^{s-1}$. It has the form $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ with $|a|^2-|b|^2=1$. Thus its operator norm is $|a|+|b|$ and
 \begin{gather}\label{norm}
  u_{[s,t)}(z)=\log\cosh d_x(s,t).
 \end{gather}
-Translating a block leaves the upper left entry unchanged and multiplies the upper right entry by the corresponding power of $z$. For a block of length $d$ starting at zero, $a$ and $z^{-1}b$ are polynomials of degree at most $d-1$. Indeed the switches in a diagonal term give sums of disjoint nonnegative differences of sites. In an upper right term the first switch contributes its site plus one, followed by such differences.
+Translating a block leaves the upper left entry unchanged and multiplies the upper right entry by the corresponding power of $z$. For a block of length $d$ starting at zero, $a$ and $b$ are polynomials of degree at most $d-1$. Indeed the switches in a diagonal term give sums of disjoint nonnegative differences of sites. In an upper right term the first switch contributes its site, followed by such differences.
 
 \begin{lemma}\label{block}
 Reindex a block of length $d\le12N$ to start at zero. Put $u=\log|a|$, $\phi=\arg a$ using the analytic logarithm, $q=a/\bar a$. Let $Q$ have length $1/N$ with midpoint $x_Q$, $r=e^{-1/N}$, $v=u(re(x_Q))$, $P(x)=P_r(x-x_Q)$. Then
@@ -330,9 +330,9 @@ The same bound as \eqref{var} holds for the variation of $e^{\ii l\theta} b/\bar
 Let $(a_k,b_k)$ and $(A_k,B_k)$ be the top rows of $G_{[0,k)}$ and $G_{[k,d)}$, respectively. With $X_k=T_{[0,k)}$ and $P_2=\diag(0,1)$, differentiating the physical product gives
 \begin{gather*}
  X_d'=\ii\sum_{k<d}X_d X_k^{-1}P_2 X_k,\qquad
- a'=\ii\sum_{k<d} B_k\bar b_k,\qquad b'=\ii\sum_{k<d} B_k\bar a_k.
+ a'=\ii\sum_{k<d} B_k\bar b_k,\qquad b'=\ii\sum_{0<k<d} B_k\bar a_k.
 \end{gather*}
-The last two identities use $X_k=D_z^k G_{[0,k)}$ and $X_d X_k^{-1}=D_z^d G_{[k,d)}D_z^{-k}$. Squaring the modulus of $a-B_k\bar b_k=A_k a_k$ gives
+The last two identities use $X_k=D_z^{k-1}G_{[0,k)}D_z$ and $X_d X_k^{-1}=D_z^{d-1}G_{[k,d)}D_z^{1-k}$. For $b'$ we also use $(X_d)_{12}=zb$ and $B_0\bar a_0=b$. Squaring the modulus of $a-B_k\bar b_k=A_k a_k$ gives
 \begin{gather*}
  2\phi'=d(1-|a|^{-2})-W,\qquad
  W=\sum_{k<d}\frac{|B_k|^2+|b_k|^2}{|a|^2}.
@@ -589,12 +589,12 @@ To identify the limit, let $D$ be the Szeg\H{o} outer function, with $|D|^2=w$ o
 \section{Transference to the real line}\label{real-line-proof}
 
 \begin{proof}[Proof of Theorem~\ref{real-line}]
-First take $F$ supported in $[0,U]$, with $G(-\infty,\xi)=\Id$. For $N\ge1$ set $\Delta=U/N$. On each interval $[k\Delta,(k+1)\Delta)$ replace $F$ by its cell average $c_k/\Delta$ and freeze the phase at the right endpoint, where
+First take $F$ supported in $[0,U]$, with $G(-\infty,\xi)=\Id$. For $N\ge1$ set $\Delta=U/N$. On each interval $[k\Delta,(k+1)\Delta)$ replace $F$ by its cell average $c_k/\Delta$ and freeze the phase at the left endpoint, where
 \begin{gather*}
  c_k=\int_{k\Delta}^{(k+1)\Delta}F(t)\dd t,\qquad
  z=e^{2\ii\xi\Delta}.
 \end{gather*}
-The cell transfer is $\exp X(c_kz^{k+1})$, the $k$-th factor of the oscillating product \eqref{oscillating-product} with
+The cell transfer is $\exp X(c_kz^{k})$, the $k$-th factor of the oscillating product \eqref{oscillating-product} with
 \begin{gather*}
  \alpha_k=-\frac{c_k}{|c_k|}\tanh |c_k|\quad(c_k\ne0),\qquad
  \alpha_k=0\quad(c_k=0),

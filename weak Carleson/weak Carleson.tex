@@ -104,14 +104,14 @@ Denisov constructed square-summable data on the lattice and the line for which t
 
 % The real-line estimate follows from a maximal bound for finite Szeg\H{o} products. 
 We write $\T=\mathbb R/\mathbb Z$ as $[0,1)$ with addition modulo $1$, and denote its normalized Lebesgue measure by $m$. The point $x\in[0,1)$ corresponds to $e(x)=\exp(2\pi\ii x)$ on the unit circle.
-Let $\D=\{z\in\mathbb C:|z|<1\}$ be the open unit disk and let $\alpha=(\alpha_k)_{k\in\mathbb Z}$ with $\alpha_k\in\D$. For a finite interval $I$ of integers define
-\begin{gather*}
- T_I(z)=\prod_{k\in I}^{\leftarrow}\rho_k^{-1}
- \begin{pmatrix}1&-\alpha_k z\\-\bar\alpha_k&z\end{pmatrix},
- \qquad \rho_k=(1-|\alpha_k|^2)^{1/2},
- \qquad \En_I=-2\sum_{k\in I}\log\rho_k.
-\end{gather*}
-Larger indices appear on the left. Write $\En=\En_{\mathbb Z}$ for the sum of the energies over all sites. For integers $s\le t$, let $a_{[s,t)}(z)=(T_{[s,t)}(z))_{11}$ be the upper left entry of the transfer, with $T_\emptyset=\Id$. On the circle, $T_{[s,t)}$ differs from the oscillating product $G_{[s,t)}$ of Corollary~\ref{nlft} by diagonal unitary factors $\diag(1,z^n)$ on both sides, so $a_{[s,t)}$ is also the upper left entry of $G_{[s,t)}$.
+Let $\D=\{z\in\mathbb C:|z|<1\}$ be the open unit disk and let $\alpha=(\alpha_k)_{k\in\mathbb Z}$ with $\alpha_k\in\D$. Put $\rho_k=(1-|\alpha_k|^2)^{1/2}$ and, for an interval $I$ of integers, $\En_I=-2\sum_{k\in I}\log\rho_k$. Write $\En=\En_{\mathbb Z}$ for the sum of the energies over all sites. For integers $s\le t$ and $|z|=1$ define the oscillating product for the sequence truncated to $[s,t)$, normalized to be the identity at $-\infty$, and its entries by
+\begin{gather}\label{oscillating-product}
+ G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}
+ \begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix}
+ =\begin{pmatrix}a_{[s,t)}(z)&b_{[s,t)}(z)\\
+ \overline{b_{[s,t)}(z)}&\overline{a_{[s,t)}(z)}\end{pmatrix},
+\end{gather}
+with $G_{[s,s)}=\Id$. Larger indices appear on the left.
 
 \begin{theorem}\label{main}
 There is an absolute constant $C$ such that, if $\En<\infty$, then
@@ -122,15 +122,7 @@ There is an absolute constant $C$ such that, if $\En<\infty$, then
 \end{theorem}
 
 \begin{corollary}\label{nlft}
-Suppose $\alpha_k\in\D$ and $\sum_{k\in\mathbb Z}|\alpha_k|^2<\infty$. For $s<t$ define the oscillating product for the sequence truncated to $[s,t)$, normalized to be the identity at $-\infty$, by
-\begin{gather*}
- G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}
- \begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix}
- =\begin{pmatrix}a_{[s,t)}(z)&b_{[s,t)}(z)\\
- \overline{b_{[s,t)}(z)}&\overline{a_{[s,t)}(z)}\end{pmatrix},
- \qquad z\in\T .
-\end{gather*}
-For $m$-almost every $z$, the moduli $|a_{[s,t)}(z)|$ and $|b_{[s,t)}(z)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of the sequence is bounded on the left, let $a_n$ and $b_n$ be the entries of $G_n=G_{(-\infty,n)}$. Then the reflection coefficient $b_n(z)/a_n(z)$ converges as $n\to+\infty$, for $m$-almost every $z$.
+Suppose $\alpha_k\in\D$ and $\sum_{k\in\mathbb Z}|\alpha_k|^2<\infty$. For $m$-almost every $z$, the moduli $|a_{[s,t)}(z)|$ and $|b_{[s,t)}(z)|$ have finite limits as $s\to-\infty$ and $t\to+\infty$. If the support of the sequence is bounded on the left, let $a_n$ and $b_n$ be the entries of $G_n=G_{(-\infty,n)}$. Then the reflection coefficient $b_n(z)/a_n(z)$ converges as $n\to+\infty$, for $m$-almost every $z$.
 \end{corollary}
 
 \begin{corollary}\label{opuc}
@@ -154,6 +146,14 @@ The results of the manuscript were obtained through interaction with AI models: 
 \section{A superharmonic interval potential}\label{energy}
 
 The constants in $\lesssim$ are absolute unless indicated. We use half-open dyadic cells $Q_i(x)$ of length $N_i^{-1}$, $N_i=2^i$, with midpoint $x_Q$, filtration $\F_i$, and means $E_i$. Put $r_i=\exp(-1/N_i)$ and $z_Q=r_i e(x_Q)$ for a level-$i$ cell. Write $m_Q$ for normalized restriction to $Q$.
+
+For a finite interval $I$ of integers define the transfer
+\begin{gather*}
+ T_I(z)=\prod_{k\in I}^{\leftarrow}\rho_k^{-1}
+ \begin{pmatrix}1&-\alpha_k z\\-\bar\alpha_k&z\end{pmatrix},
+ \qquad T_\emptyset=\Id,
+\end{gather*}
+with larger indices on the left. Its entries are polynomials in $z$. With $D_z=\diag(1,z)$, the oscillating product \eqref{oscillating-product} satisfies $G_{[s,t)}=D_z^{-t}T_{[s,t)}D_z^s$ on the circle. Hence $(T_{[s,t)})_{11}=a_{[s,t)}$ there, and $T_{[s,t)}$ and $G_{[s,t)}$ have the same norm.
 
 Let $H(v)=|v_1|^2-|v_2|^2$ and set
 \begin{gather*}
@@ -311,13 +311,7 @@ Monotonicity follows from the nesting of the active sets. If an earlier pass had
 
 \section{Local estimates for the transfer matrices}\label{local}
 
-Write $\theta=2\pi x$, $z=e^{\ii\theta}$ and $D_z=\diag(1,z)$. Primes on boundary functions denote differentiation in $\theta$. For an interval $[s,t)$ of sites define the oscillating product
-\begin{gather*}
- G_{[s,t)}=D_z^{-t}T_{[s,t)}D_z^s
- =\prod_{k=s}^{t-1}{}^{\leftarrow}\rho_k^{-1}
- \begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix}.
-\end{gather*}
-It has the form $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ with $|a|^2-|b|^2=1$. Thus its operator norm is $|a|+|b|$ and
+Write $\theta=2\pi x$ and $z=e^{\ii\theta}$. Primes on boundary functions denote differentiation in $\theta$. Recall from Section~\ref{energy} that the oscillating product \eqref{oscillating-product} satisfies $G_{[s,t)}=D_z^{-t}T_{[s,t)}D_z^s$. It has the form $\left(\begin{smallmatrix}a&b\\\bar b&\bar a\end{smallmatrix}\right)$ with $|a|^2-|b|^2=1$. Thus its operator norm is $|a|+|b|$ and
 \begin{gather}\label{norm}
  u_{[s,t)}(z)=\log\cosh d_x(s,t).
 \end{gather}
@@ -600,7 +594,7 @@ First take $F$ supported in $[0,U]$, with $G(-\infty,\xi)=\Id$. For $N\ge1$ set 
  c_k=\int_{k\Delta}^{(k+1)\Delta}F(t)\dd t,\qquad
  z=e^{2\ii\xi\Delta}.
 \end{gather*}
-The cell transfer is $\exp X(c_kz^{k+1})$, the $k$-th factor of the oscillating product in Corollary~\ref{nlft} with
+The cell transfer is $\exp X(c_kz^{k+1})$, the $k$-th factor of the oscillating product \eqref{oscillating-product} with
 \begin{gather*}
  \alpha_k=-\frac{c_k}{|c_k|}\tanh |c_k|\quad(c_k\ne0),\qquad
  \alpha_k=0\quad(c_k=0),

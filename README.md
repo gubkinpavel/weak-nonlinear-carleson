@@ -1,6 +1,6 @@
 # The weak nonlinear Carleson conjecture
 
-This is a Lean 4 formalization of the following theorem, the weak $`L^2`$ maximal estimate for the $`SU(1,1)`$ nonlinear Fourier transform on the real line.
+This is a Lean 4 formalization of the weak $`L^2`$ maximal estimate for the $`SU(1,1)`$ nonlinear Fourier transform on the real line.
 
 For $`c\in ℂ`$ put $`X(c)=\begin{pmatrix}0&c\\ \bar c&0\end{pmatrix}`$. For $`F\in L^2(ℝ)`$, a bounded interval $`[s,t)`$ and $`\xi\in ℝ`$, let $`G_{[s,t)}(\xi)`$ be the value at $`t`$ of the solution of
 

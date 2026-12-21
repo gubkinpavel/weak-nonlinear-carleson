@@ -8,7 +8,7 @@ public import Mathlib
 Main results of `weak Carleson/weak Carleson.tex`.
 
 * Theorem 1.3 (`discreteMaximalEstimate`): the discrete maximal estimate on the integer lattice,
-  equation (1.3), for the upper left entry `a_{[s,t)}` of the transfer.
+  inequality (1.4), for the upper left entry `a_{[s,t)}` of the oscillating product (1.3).
 * Theorem 1.1 (`lineWeakMaximalEstimate`): the weak maximal estimate on the real line, with the
   well-posedness of the evolution (`lineTransfer_wellPosed`).
 * Corollary 1.2 (`lineTransfer_moduli_tendsto`, `lineTransfer_reflection_tendsto`).
@@ -35,20 +35,23 @@ namespace WeakCarleson
 /-- The Szegő normalization factor `ρ = √(1 - |a|²)` for a disk coefficient `a`. -/
 def rho (a : ℂ) : ℝ := Real.sqrt (1 - ‖a‖ ^ 2)
 
-/-- One Szegő transfer factor `ρ⁻¹ [[1, -a z], [-conj a, z]]`. -/
-def transferFactor (a z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  ((rho a : ℂ)⁻¹) • !![1, -a * z; -(starRingEnd ℂ a), z]
-
-/-- The transfer over `[s,t)`, with larger site indices on the left.
-It is the identity when `t ≤ s`. -/
-def intervalTransfer (α : ℤ → ℂ) (s t : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  let offsets := (List.range (t - s).toNat).reverse
-  (offsets.map fun i : ℕ => transferFactor (α (s + (i : ℤ))) z).prod
-
 /-- Total energy `∑ₖ -2 log ρₖ`. For disk coefficients each summand is nonnegative.
 The extended nonnegative sum can be infinite. -/
 def energy (α : ℤ → ℂ) : ℝ≥0∞ :=
   ∑' k : ℤ, ENNReal.ofReal (-2 * Real.log (rho (α k)))
+
+/-- The oscillating factor `ρ_k⁻¹ [[1, −α_k z^{k+1}], [−ᾱ_k z^{−k−1}, 1]]` of equation (1.3). -/
+def oscFactor (α : ℤ → ℂ) (k : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  ((rho (α k) : ℂ)⁻¹) • !![1, -α k * z ^ (k + 1); -(starRingEnd ℂ (α k)) * z ^ (-k - 1), 1]
+
+/-- The oscillating product `G_{[s,t)}` of equation (1.3), with larger indices on the left.
+Its entries are `a_{[s,t)}` (entry `0 0`) and `b_{[s,t)}` (entry `0 1`). It is the identity
+when `t ≤ s`. -/
+def oscProduct (α : ℤ → ℂ) (s t : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  let offsets := (List.range (t - s).toNat).reverse
+  (offsets.map fun i : ℕ => oscFactor α (s + (i : ℤ)) z).prod
+
+/-! ### The real line -/
 
 /-- The matrix `X(c) = [[0, c], [c̄, 0]]`. -/
 def potMatrix (c : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![0, c; starRingEnd ℂ c, 0]
@@ -56,17 +59,6 @@ def potMatrix (c : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![0, c; starRingEnd ℂ
 /-- The generator `X(f(v) e^{2iξv})` of the evolution on the real line. -/
 def lineGen (f : ℝ → ℂ) (ξ v : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   potMatrix (f v * Complex.exp (2 * Complex.I * ξ * v))
-
-/-- The oscillating factor `ρ_k⁻¹ [[1, −α_k z^{k+1}], [−ᾱ_k z^{−k−1}, 1]]` of Corollary 1.4. -/
-def oscFactor (α : ℤ → ℂ) (k : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  ((rho (α k) : ℂ)⁻¹) • !![1, -α k * z ^ (k + 1); -(starRingEnd ℂ (α k)) * z ^ (-k - 1), 1]
-
-/-- The oscillating product `G_{[s,t)}` over `[s,t)`, larger indices on the left. -/
-def oscProduct (α : ℤ → ℂ) (s t : ℤ) (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  let offsets := (List.range (t - s).toNat).reverse
-  (offsets.map fun i : ℕ => oscFactor α (s + (i : ℤ)) z).prod
-
-/-! ### The real line -/
 
 section Evolution
 
@@ -96,8 +88,8 @@ def acDensity (μ : Measure UnitAddCircle) (x : UnitAddCircle) : ℝ :=
 
 /-! ### Theorem 1.3 -/
 
-/-- **Theorem 1.3**, equation (1.3). Let `a_{[s,t)}(z)` be the upper left entry
-(`0 0`) of `T_{[s,t)}(z)`. For disk coefficients with finite energy `ℰ` and `λ > 0`,
+/-- **Theorem 1.3**, inequality (1.4). Let `a_{[s,t)}(z)` be the upper left entry
+(`0 0`) of the oscillating product `G_{[s,t)}(z)`. For disk coefficients with finite energy `ℰ` and `λ > 0`,
 `m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, with an absolute constant `C`.
 The supremum is taken in `EReal`. -/
 theorem discreteMaximalEstimate :
@@ -106,7 +98,7 @@ theorem discreteMaximalEstimate :
         ∀ lam : ℝ, 0 < lam →
           AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
               ⨆ p : {p : ℤ × ℤ // p.1 < p.2}, ((Real.log
-                ‖intervalTransfer α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) : EReal)} ≤
+                ‖oscProduct α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) : EReal)} ≤
               ENNReal.ofReal C * energy α / ENNReal.ofReal lam := by
   sorry
 

@@ -16,10 +16,10 @@ and let $`a_{[s,t)}(\xi)`$ be its upper left entry. Then there is an absolute co
 
 With $`\lambda^2`$ in place of $`\lambda`$ this is [Conjecture 1.3 of Muscalu, Tao and Thiele](https://arxiv.org/abs/math/0205139), with the supremum taken over all bounded truncation intervals.
 
-The formalization also covers the analogue on the integer lattice. For $`\alpha_k\in 𝔻`$, $`k\in ℤ`$, with energy $`\mathcal E=-\sum_k\log(1-|\alpha_k|^2)\lt \infty`$, let $`a_{[s,t)}(z)`$ be the upper left entry of
+The formalization also covers the analogue on the integer lattice. For $`\alpha_k\in 𝔻`$, $`k\in ℤ`$, with energy $`\mathcal E=-\sum_k\log(1-|\alpha_k|^2)\lt \infty`$, let $`a_{[s,t)}(z)`$ be the upper left entry of the product, with larger indices on the left,
 
 ```math
-T_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\,(1-|\alpha_k|^2)^{-1/2}\begin{pmatrix}1&-\alpha_k z\\-\bar\alpha_k&z\end{pmatrix}.
+G_{[s,t)}(z)=\prod_{k=s}^{t-1}{}^{\leftarrow}\,(1-|\alpha_k|^2)^{-1/2}\begin{pmatrix}1&-\alpha_k z^{k+1}\\-\bar\alpha_k z^{-k-1}&1\end{pmatrix},\qquad |z|=1 .
 ```
 
 Then, with $`m`$ the normalized Lebesgue measure on $`𝕋=ℝ/ℤ`$ and $`e(x)=e^{2\pi i x}`$,

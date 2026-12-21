@@ -25,8 +25,8 @@ namespace WeakCarleson
 
 /-! ### Theorem 1.3 -/
 
-/-- **Theorem 1.3**, equation (1.3). Let `a_{[s,t)}(z)` be the upper left entry
-(`0 0`) of `T_{[s,t)}(z)`. For disk coefficients with finite energy `ℰ` and `λ > 0`,
+/-- **Theorem 1.3**, inequality (1.4). Let `a_{[s,t)}(z)` be the upper left entry
+(`0 0`) of the oscillating product `G_{[s,t)}(z)`. For disk coefficients with finite energy `ℰ` and `λ > 0`,
 `m{x : sup_{s<t} log |a_{[s,t)}(e(x))| > λ} ≤ C λ⁻¹ ℰ`, with an absolute constant `C`.
 The supremum is taken in `EReal`. -/
 theorem discreteMaximalEstimate :
@@ -35,10 +35,15 @@ theorem discreteMaximalEstimate :
         ∀ lam : ℝ, 0 < lam →
           AddCircle.haarAddCircle {x : UnitAddCircle | (lam : EReal) <
               ⨆ p : {p : ℤ × ℤ // p.1 < p.2}, ((Real.log
-                ‖intervalTransfer α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) : EReal)} ≤
+                ‖oscProduct α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0‖ : ℝ) : EReal)} ≤
               ENNReal.ofReal C * energy α / ENNReal.ofReal lam := by
   obtain ⟨C, hC, h⟩ := entryMaximalEstimate
-  exact ⟨C, hC, fun α hα hE lam hlam => (h α hα hE lam hlam).1⟩
+  refine ⟨C, hC, fun α hα hE lam hlam => ?_⟩
+  have hset : ∀ x : UnitAddCircle, ∀ p : {p : ℤ × ℤ // p.1 < p.2},
+      oscProduct α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0 =
+        intervalTransfer α p.val.1 p.val.2 (AddCircle.toCircle x : ℂ) 0 0 :=
+    fun x p => oscProduct_zero_zero α p.2.le (Circle.coe_ne_zero _)
+  simpa only [hset] using (h α hα hE lam hlam).1
 
 /-! ### Theorem 1.1 and Corollary 1.2 -/
 

@@ -33,7 +33,7 @@ sources:
     note: "Conjecture 1.3 states the weak maximal estimate for the normalized continuous evolution."
 status:
   scope: >-
-    Theorem 1.3 (inequality (1.3), for the entry a) is stated in Challenge and
+    Theorem 1.3 (inequality (1.4), for the entry a of the oscillating product (1.3)) is stated in Challenge and
     proved in Solution, with only the axioms propext, Classical.choice and
     Quot.sound. The proof covers Sections 2–6 of the source: transfer identities,
     interval potentials, the averaged-cuts bound, Poisson kernels and packing, the
@@ -86,15 +86,17 @@ review:
 alignment:
   namespace: "WeakCarleson"
   statements:
-    - source: "Theorem 1.3, equation (1.3)"
+    - source: "Theorem 1.3, inequality (1.4)"
       lean: "WeakCarleson.discreteMaximalEstimate"
       module: "Solution"
       status: "proved"
       note: >-
         Stated in Challenge (proof placeholder) for the upper left entry
-        a_[s,t)(e(x)) of intervalTransfer (entry 0 0): the outer Haar measure of
-        {x | sup_{s<t} log |a_[s,t)(e(x))| > λ} (supremum in EReal) is at most C λ⁻¹ ℰ.
-        Proved in Solution by the first part of entryMaximalEstimate (Theorem13), from
+        a_[s,t)(e(x)) of the oscillating product oscProduct (entry 0 0), as in (1.3): the
+        outer Haar measure of {x | sup_{s<t} log |a_[s,t)(e(x))| > λ} (supremum in EReal) is
+        at most C λ⁻¹ ℰ. Proved in Solution by the first part of entryMaximalEstimate
+        (Theorem13), stated for the Szegő transfer intervalTransfer, whose entry 0 0 agrees
+        with that of oscProduct on the circle (oscProduct_zero_zero). That estimate follows from
         the transfer-length form (6.1)–(6.2) (cutLengthMaximalEstimate, i.e.
         discreteMaximalEstimate_of_passageEstimate with passageEstimate): |a| = cosh d on the
         circle, and log cosh d > λ forces d > r = max(√λ, λ) with min(r², r) = λ.

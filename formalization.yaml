@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "The weak nonlinear Carleson conjecture holds"
+  name: "Formalization of the weak nonlinear Carleson conjecture"
   description: >-
     Lean formalization of the proof of the weak maximal estimates for the
     SU(1,1) nonlinear Fourier transform on the integer lattice and on the real

@@ -20,14 +20,20 @@ classification:
 sources:
   - title: "The weak nonlinear Carleson conjecture holds"
     type: "research draft"
-    location: "weak Carleson/weak Carleson.tex"
+    location: "https://github.com/gubkinpavel/weak-nonlinear-carleson/blob/1bde1fcf84d927d62cdc8daf94cc9dee25c15fc0/weak%20Carleson/weak%20Carleson.tex"
     relationship: "formalizes"
     note: >-
-      Undated research draft, version of 20 December 2026. SHA-256
-      4c286f5fb7c4d99fa08bb00fbb4f197bb369114539cdb63437de6d8e64031bf4.
-      The author field is blank. The abstract credits interaction with AI models
-      for the results and AI writing for this version, and states that the
-      arguments have not been verified by a human.
+      Undated research draft, version of 21 December 2026, from commit
+      1bde1fcf84d927d62cdc8daf94cc9dee25c15fc0 of this repository, where it is
+      weak Carleson/weak Carleson.tex. The formalization follows this version;
+      the manuscript and the Lean sources have not changed since that commit.
+      SHA-256 of the TeX source
+      e2296ce7b03c33a5b9440aa593dc025ba7d15b639903d06dbace7f549334aa34. The PDF
+      next to it is compiled from this source, SHA-256
+      ec6ed779dc6f75a957e5b5771a675d73d9485077ca1c44ef7cb885afbc8fe2e9.
+      The author field is blank. Its section "AI disclosure" states that AI
+      models developed the proofs and wrote the text, and that the arguments
+      have not been verified by a human.
     license: "unknown"
   - title: "A Carleson type theorem for a Cantor group model of the scattering transform"
     authors: ["Camil Muscalu", "Terence Tao", "Christoph Thiele"]
